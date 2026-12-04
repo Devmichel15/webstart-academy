@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, CheckCircle2, Circle, Clock, FlaskConical, HelpCircle, PlayCircle, Trophy, LockKeyhole } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Circle, Clock, HelpCircle, PlayCircle, Trophy, LockKeyhole } from 'lucide-react'
 import { SEO } from '../components/seo/SEO'
 import { Header } from '../components/layout/Header'
 import { Card } from '../components/ui/Card'
@@ -14,6 +14,7 @@ import { getModuleProgressPercent, isModuleComplete } from '../services/progress
 import { XP_LESSON, XP_MODULE } from '../utils/xp.js'
 import { getVideoLessonsByCourse } from '../data/lessons/index.js'
 import { isLessonUnlockedInSequence } from '../utils/lessonSequence.js'
+import { formatLessonDuration } from '../utils/duration.js'
 
 
 export default function ModuleDetail() {
@@ -51,7 +52,7 @@ export default function ModuleDetail() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Módulo não encontrado</h1>
-        <Link to="/trilhas" className="mt-4 inline-block font-bold text-brand-600 underline">Voltar às trilhas</Link>
+        <Link to="/cursos" className="mt-4 inline-block font-bold text-brand-600 underline">Voltar aos cursos</Link>
       </div>
     )
   }
@@ -64,9 +65,9 @@ export default function ModuleDetail() {
 
   return (
     <>
-    <SEO title={module.title} description={`Módulo ${module.title} do curso ${course.title}. Aprenda ${module.title} na WebStart Academy.`} url={`/trilhas/${courseId}/modulo/${moduleId}`} />
+    <SEO title={module.title} description={`Módulo ${module.title} do curso ${course.title}. Aprenda ${module.title} na WebStart Academy.`} url={`/cursos/${courseId}/modulo/${moduleId}`} />
     <div>
-      <Link to={`/trilhas/${courseId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline">
+      <Link to={`/cursos/${courseId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline">
         <ArrowLeft size={16} />
         Voltar para {course.title}
       </Link>
@@ -74,7 +75,7 @@ export default function ModuleDetail() {
       <motion.section
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-6 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-6 text-white shadow-[6px_6px_0_0_#064e3b] dark:border-brand-400 dark:shadow-[6px_6px_0_0_#34d399]"
+        className="mb-6 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-6 text-white shadow-brand-lg dark:border-brand-400"
       >
         <Badge className="mb-3 !border-white/30 !bg-white/20 !text-white">Módulo {module.order}</Badge>
         <h1 className="mb-2 text-2xl font-black md:text-3xl">{module.title}</h1>
@@ -111,11 +112,8 @@ export default function ModuleDetail() {
               quiz {quizCompleted ? 'concluído' : 'pendente'}
             </span>
           )}
-          {module.lab && (
-            <span className="text-teal-600 dark:text-teal-400">lab disponível</span>
-          )}
           {module.miniProject && (
-            <span className="text-purple-600 dark:text-purple-400">mini projeto disponível</span>
+            <span className="text-accent">mini projeto disponível</span>
           )}
         </div>
       </div>
@@ -148,7 +146,7 @@ export default function ModuleDetail() {
                       ) : (
                         <span className="flex items-center gap-1 text-xs font-semibold text-brand-600">
                           <Clock size={12} />
-                          {lesson.duration} min
+                          {formatLessonDuration(lesson.duration)}
                         </span>
                       )}
                       <span className="text-xs font-semibold text-brand-600">+{XP_LESSON} XP</span>
@@ -195,7 +193,7 @@ export default function ModuleDetail() {
 
       <div className="grid gap-4 sm:grid-cols-3">
         {module.quiz && (
-          <Link to={`/trilhas/${courseId}/modulo/${moduleId}/quiz`}>
+          <Link to={`/cursos/${courseId}/modulo/${moduleId}/quiz`}>
             <Card hover className={`h-full ${quizCompleted ? '!border-green-500' : '!border-amber-500 dark:!border-amber-400'}`}>
               <div className="flex flex-col items-center gap-3 text-center">
                 <div className={`flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-[3px_3px_0_0_#92400e] ${quizCompleted ? 'bg-gradient-to-br from-green-500 to-green-700 shadow-[3px_3px_0_0_#166534]' : 'bg-gradient-to-br from-amber-500 to-amber-700'}`}>
@@ -210,32 +208,16 @@ export default function ModuleDetail() {
           </Link>
         )}
 
-        {module.lab && (
-          <Link to={`/trilhas/${courseId}/modulo/${moduleId}/lab`}>
-            <Card hover className="h-full !border-teal-500 dark:!border-teal-400">
-              <div className="flex flex-col items-center gap-3 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-teal-700 text-white shadow-[3px_3px_0_0_#115e59]">
-                  <FlaskConical size={24} />
-                </div>
-                <div>
-                  <h3 className="font-black">Laboratório</h3>
-                  <p className="text-sm text-brand-700 dark:text-brand-300">Prática guiada</p>
-                </div>
-              </div>
-            </Card>
-          </Link>
-        )}
-
         {module.miniProject && (
-          <Link to={`/trilhas/${courseId}/modulo/${moduleId}/mini-projeto`}>
-            <Card hover className="h-full !border-purple-500 dark:!border-purple-400">
+          <Link to={`/cursos/${courseId}/modulo/${moduleId}/mini-projeto`}>
+            <Card hover className="h-full !border-accent">
               <div className="flex flex-col items-center gap-3 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-purple-700 text-white shadow-[3px_3px_0_0_#581c87]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-hover text-white shadow-accent">
                   <Trophy size={24} />
                 </div>
                 <div>
                   <h3 className="font-black">Mini Projeto</h3>
-                  <p className="text-sm text-brand-700 dark:text-brand-300">Construa algo real</p>
+                  <p className="text-sm text-secondary">Construa algo real</p>
                 </div>
               </div>
             </Card>

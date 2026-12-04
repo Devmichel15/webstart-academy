@@ -42,8 +42,8 @@ function TechIcon({ config, size = 'normal' }) {
 export function TrilhaBadgeCard({ trail, status, progress, completedLessons, totalLessons, compact = false }) {
   const config = trailTechConfig[trail.id] || {
     deviconClass: null,
-    brandColor: '#10b981',
-    brandColorDark: '#34d399',
+    brandColor: '#059669',
+    brandColorDark: '#4bb393',
     label: trail.title,
   }
 
@@ -161,7 +161,7 @@ export function TrilhaBadgeCard({ trail, status, progress, completedLessons, tot
         )}
 
         {!isLocked && !compact && status !== 'completed' && trail.status === 'available' && (
-          <div className="mt-2 flex items-center gap-1 text-[10px] font-bold text-accent">
+          <div className="mt-2 flex items-center gap-1 text-[10px] font-bold text-brand-600 dark:text-brand-300">
             {status === 'in_progress' ? 'Continuar' : 'Explorar'}
             <ArrowRight size={10} className="transition-transform group-hover:translate-x-0.5" />
           </div>
@@ -190,7 +190,7 @@ export function TrilhaBadgeCard({ trail, status, progress, completedLessons, tot
   }
 
   return (
-    <Link to={`/trilhas/${trail.id}`} className="block">
+    <Link to={`/cursos/${trail.id}`} className="block">
       {cardContent}
     </Link>
   )

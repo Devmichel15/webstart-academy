@@ -29,6 +29,6 @@ export function getRoadmapById(id) {
   return roadmaps.find((r) => r.id === id) || null
 }
 
-export function getCoursesByRoadmap(roadmapId) {
+export function getCoursesByRoadmap() {
   return trails.sort((a, b) => a.order - b.order)
 }

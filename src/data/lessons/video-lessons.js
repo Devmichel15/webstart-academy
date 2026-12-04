@@ -11,6 +11,29 @@ export function createVideoLesson({
   objectives = [],
   materials = [],
 }) {
+  const courseAreas = {
+    'fundamentos-web': 'web',
+    html: 'web',
+    'html-exercises': 'web',
+    css: 'web',
+    javascript: 'web',
+    php: 'web',
+    python: 'web',
+    'git-github': 'web',
+    react: 'web',
+    'sql-intensive': 'web',
+    'java-spring': 'web',
+  }
+  const area = courseAreas[courseId] || 'web'
+  const level = ['fundamentos-web', 'html', 'html-exercises', 'css', 'javascript', 'git-github', 'sql-intensive'].includes(courseId)
+    ? 'beginner'
+    : 'intermediate'
+
+  const durationParts = duration.match(/(\d+):(\d+)/)
+  const durationMinutes = durationParts
+    ? Number(durationParts[1]) + (Number(durationParts[2]) >= 30 ? 1 : 0)
+    : null
+
   return {
     id,
     courseId,
@@ -20,6 +43,10 @@ export function createVideoLesson({
     youtubeUrl,
     embedUrl,
     duration,
+    durationMinutes,
+    area,
+    level,
+    tags: [area, level, courseId],
     order,
     objectives,
     materials,

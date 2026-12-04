@@ -9,7 +9,7 @@ export function getFallbackRoadmap(assessment, availableTrails = []) {
   )
 
   // Map interest & experience to a recommended course sequence
-  let sequence = []
+  let sequence
   const { interest, experience, studyTime } = assessment
 
   if (interest === 'web' || interest === 'undecided') {

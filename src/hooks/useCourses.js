@@ -8,8 +8,6 @@ export function useCourses() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    setLoading(true)
-
     const unsubscribe = subscribeToCourses(
       (data) => {
         setCourses(data)

@@ -3,7 +3,7 @@ import { useProgress } from '../../hooks/useProgress.js'
 import { Badge } from '../ui/Badge'
 
 export function Header({ title, subtitle, children }) {
-  const { level, xp, streak } = useProgress()
+  const { level, xp, streak, longestStreak } = useProgress()
 
   return (
     <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
@@ -15,7 +15,7 @@ export function Header({ title, subtitle, children }) {
       <div className="hidden items-center gap-2 lg:flex">
         <Badge>Nível {level}</Badge>
         <Badge variant="success">{xp} XP</Badge>
-        {streak > 0 && <Badge variant="warning">{streak} dias</Badge>}
+        {streak > 0 && <Badge variant="warning">{streak} dias · recorde {longestStreak}</Badge>}
         <ThemeToggle />
       </div>
     </header>

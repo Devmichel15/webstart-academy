@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { CheckCircle2, Circle, ArrowRight, FlaskConical, HelpCircle, Trophy, Award, LockKeyhole } from 'lucide-react'
+import { CheckCircle2, Circle, ArrowRight, HelpCircle, Trophy, Award, LockKeyhole } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { SEO } from '../components/seo/SEO'
@@ -15,6 +15,7 @@ import { useProgress } from '../hooks/useProgress.js'
 import { XP_LESSON } from '../utils/xp.js'
 import { getVideoLessonsByCourse } from '../data/lessons/index.js'
 import { isLessonUnlockedInSequence } from '../utils/lessonSequence.js'
+import { formatLessonDuration } from '../utils/duration.js'
 
 
 export default function CourseDetail() {
@@ -47,7 +48,7 @@ export default function CourseDetail() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Trilha não encontrada</h1>
-        <Link to="/trilhas" className="mt-4 inline-block font-bold text-secondary underline">Voltar às trilhas</Link>
+        <Link to="/cursos" className="mt-4 inline-block font-bold text-secondary underline">Voltar aos cursos</Link>
       </div>
     )
   }
@@ -64,7 +65,7 @@ export default function CourseDetail() {
           <p className="mb-6 max-w-md text-muted">
             Esta trilha está sendo preparada com conteúdo exclusivo. Volte em breve!
           </p>
-          <Link to="/trilhas">
+          <Link to="/cursos">
             <Button>
               Voltar para jornada
               <ArrowRight size={16} />
@@ -83,7 +84,7 @@ export default function CourseDetail() {
 
   return (
     <>
-    <SEO title={trail.title} description={trail.description} url={`/trilhas/${courseId}`} />
+    <SEO title={trail.title} description={trail.description} url={`/cursos/${courseId}`} />
     <div>
       <Header
         title={trail.title}
@@ -122,7 +123,7 @@ export default function CourseDetail() {
       )}
 
       {totalLessons > 0 && (
-        <div className="mb-6 rounded-xl border-3 border-strong bg-accent-soft p-4">
+        <div className="mb-6 rounded-xl border-3 border-strong bg-brand-50 dark:bg-brand-900/40 p-4">
           <div className="mb-2 flex items-center justify-between">
             <p className="text-sm font-bold">Progresso da trilha</p>
             <span className="text-sm font-bold text-secondary">{completedLessons}/{totalLessons} aulas</span>
@@ -164,7 +165,7 @@ export default function CourseDetail() {
                         isBuilding
                           ? 'border bg-surface opacity-60'
                           : completed
-                            ? 'border-accent bg-accent-soft'
+                            ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/40'
                             : unlocked
                               ? 'border hover:border-strong'
                               : 'border bg-surface-hover opacity-60'
@@ -180,7 +181,10 @@ export default function CourseDetail() {
                           <div>
                             <p className={`text-sm font-bold ${isBuilding ? 'text-muted' : ''}`}>{lesson.title}</p>
                             <span className="text-xs font-semibold text-secondary">
-                              {lesson.type === 'videoLesson' ? lesson.duration : `${lesson.duration} min`} · +{XP_LESSON} XP
+                              {formatLessonDuration(
+                                lesson.duration,
+                                lesson.type === 'videoLesson' ? '' : 'min',
+                              )} · +{XP_LESSON} XP
                             </span>
                             {!unlocked && (
                               <p className="mt-1 text-xs font-semibold text-muted">
@@ -220,23 +224,10 @@ export default function CourseDetail() {
                       Quiz
                     </div>
                   ) : (
-                    <Link to={`/trilhas/${courseId}/modulo/${mod.id}/quiz`}>
+                    <Link to={`/cursos/${courseId}/modulo/${mod.id}/quiz`}>
                       <div className="flex flex-col items-center gap-1 rounded-lg border-2 border-amber-200 bg-amber-50 p-2 text-center text-xs font-bold text-amber-800 transition hover:border-amber-500 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
                         <HelpCircle size={16} />
                         Quiz
-                      </div>
-                    </Link>
-                  ))}
-                  {mod.lab && (trail.status === 'building' ? (
-                    <div className="flex cursor-not-allowed flex-col items-center gap-1 rounded-lg border-2 border bg-surface p-2 text-center text-xs font-bold text-muted opacity-60">
-                      <FlaskConical size={16} />
-                      Lab
-                    </div>
-                  ) : (
-                    <Link to={`/trilhas/${courseId}/modulo/${mod.id}/lab`}>
-                      <div className="flex flex-col items-center gap-1 rounded-lg border-2 border-teal-200 bg-teal-50 p-2 text-center text-xs font-bold text-teal-800 transition hover:border-teal-500 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-200">
-                        <FlaskConical size={16} />
-                        Lab
                       </div>
                     </Link>
                   ))}
@@ -246,8 +237,8 @@ export default function CourseDetail() {
                       Projeto
                     </div>
                   ) : (
-                    <Link to={`/trilhas/${courseId}/modulo/${mod.id}/mini-projeto`}>
-                      <div className="flex flex-col items-center gap-1 rounded-lg border-2 border-purple-200 bg-purple-50 p-2 text-center text-xs font-bold text-purple-800 transition hover:border-purple-500 dark:border-purple-800 dark:bg-purple-950 dark:text-purple-200">
+                    <Link to={`/cursos/${courseId}/modulo/${mod.id}/mini-projeto`}>
+                      <div className="flex flex-col items-center gap-1 rounded-lg border-2 border-accent/30 bg-accent-soft p-2 text-center text-xs font-bold text-accent-hover transition hover:border-accent">
                         <Trophy size={16} />
                         Projeto
                       </div>
@@ -262,7 +253,7 @@ export default function CourseDetail() {
 
       {trail.status !== 'building' && (
         <div className="mt-8">
-          <Link to={`/trilhas/${courseId}/conclusao`}>
+          <Link to={`/cursos/${courseId}/conclusao`}>
             <Button className="w-full">
               <Award size={18} />
               Ver conclusão da trilha

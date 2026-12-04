@@ -20,7 +20,7 @@ export default function ModuleMiniProject() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Mini Projeto não encontrado</h1>
-        <Link to={`/trilhas/${courseId}/modulo/${moduleId}`} className="mt-4 inline-block font-bold text-brand-600 underline">
+        <Link to={`/cursos/${courseId}/modulo/${moduleId}`} className="mt-4 inline-block font-bold text-brand-600 underline">
           Voltar ao módulo
         </Link>
       </div>
@@ -36,9 +36,9 @@ export default function ModuleMiniProject() {
 
   return (
     <>
-    <SEO title={mod ? `Mini Projeto: ${mod.title}` : 'Mini Projeto'} description={`Desenvolva um mini projeto prático de ${mod ? mod.title : 'desenvolvimento web'} para consolidar seus conhecimentos.`} url={`/trilhas/${courseId}/modulo/${moduleId}/mini-projeto`} />
+    <SEO title={mod ? `Mini Projeto: ${mod.title}` : 'Mini Projeto'} description={`Desenvolva um mini projeto prático de ${mod ? mod.title : 'desenvolvimento web'} para consolidar seus conhecimentos.`} url={`/cursos/${courseId}/modulo/${moduleId}/mini-projeto`} />
     <div>
-      <Link to={`/trilhas/${courseId}/modulo/${moduleId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline">
+      <Link to={`/cursos/${courseId}/modulo/${moduleId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline">
         <ArrowLeft size={16} />
         Voltar para {mod.title}
       </Link>
@@ -47,16 +47,16 @@ export default function ModuleMiniProject() {
 
       <Card className="mb-6">
         <div className="mb-6">
-          <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-brand-600">Contexto</h3>
-          <p className="leading-relaxed text-brand-800 dark:text-brand-200">{project.context}</p>
+          <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-accent">Contexto</h3>
+          <p className="leading-relaxed text-primary">{project.context}</p>
         </div>
 
         <div className="mb-6">
-          <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-brand-600">Requisitos</h3>
+          <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-accent">Requisitos</h3>
           <ul className="space-y-2">
             {project.requirements.map((req, i) => (
               <li key={i} className="flex items-start gap-2 text-sm">
-                <input type="checkbox" className="mt-1 h-4 w-4 accent-brand-500" />
+                <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--accent)]" />
                 {req}
               </li>
             ))}
@@ -83,12 +83,12 @@ export default function ModuleMiniProject() {
         </div>
 
         {showRubric && project.rubric && (
-          <div className="mt-4 rounded-lg border-2 border-purple-500 bg-purple-50 p-4 dark:bg-purple-950">
-            <h4 className="mb-2 font-bold text-purple-900 dark:text-purple-200">Critérios de Avaliação</h4>
+          <div className="mt-4 rounded-lg border-2 border-accent/40 bg-accent-soft p-4">
+            <h4 className="mb-2 font-bold text-primary">Critérios de Avaliação</h4>
             <ul className="space-y-1">
               {project.rubric.map((item, i) => (
-                <li key={i} className="flex items-center gap-2 text-sm text-purple-800 dark:text-purple-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
+                <li key={i} className="flex items-center gap-2 text-sm text-secondary">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                   {item}
                 </li>
               ))}

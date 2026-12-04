@@ -1,10 +1,9 @@
 import {
   Award,
   BarChart3,
-  Beaker,
   BookOpen,
-  Bot,
   Download,
+  Flame,
   Globe,
   Shield,
   Trophy,
@@ -15,9 +14,8 @@ const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL;
 
 const baseNavItems = [
   { to: "/", label: "Feed", icon: Globe },
-  { to: "/trilhas", label: "Trilhas", icon: BookOpen },
-  { to: "/laboratorio", label: "Laboratório", icon: Beaker },
-  { to: "/chat", label: "Tutor IA", icon: Bot },
+  { to: "/ofensiva", label: "Ofensiva", icon: Flame },
+  { to: "/cursos", label: "Cursos", icon: BookOpen },
   { to: "/perfil", label: "Perfil", icon: Award },
   { to: "/ranking", label: "Classificação", icon: Trophy },
   { to: "/instalar-app", label: "Instalar app", icon: Download },

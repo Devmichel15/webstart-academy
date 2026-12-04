@@ -7,7 +7,7 @@
  *   - "trilha atual" derivada    = `getJourneyProgress().currentTrail`
  *   - progresso                 = `lesson_progress` + `profiles.completed_lessons`
  */
-import { describe, expect, it, beforeEach, vi } from "vitest";
+import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 import { mockSupabase, loadProgressService, loadTrailProgressService, loadUserService } from "./harness.js";
 import { makeProfile } from "./fakeSupabase.js";
 import { allLessons, allVideoLessons } from "../data/lessons/index.js";
@@ -33,6 +33,8 @@ beforeEach(async () => {
   progressService = await loadProgressService();
   userService = await loadUserService();
 });
+
+afterEach(() => vi.unstubAllEnvs());
 
 function lessonsOf(trailId) {
   return [...allLessons, ...allVideoLessons].filter((l) => l.courseId === trailId);
@@ -421,6 +423,52 @@ describe("completeLesson — persistência", () => {
         (r) => r.user_id === AUTH_UID && r.lesson_id === lesson.id,
       ),
     ).toBe(false);
+  });
+});
+
+describe("completeExercise — foguinho e fila de notificações", () => {
+  it("não avança o foguinho num plano ativo incompleto e enfileira o evento", async () => {
+    vi.stubEnv("VITE_ENABLE_PUSH", "true");
+    fake.db.profiles.push(
+      makeProfile({
+        id: AUTH_UID,
+        streak: 4,
+        last_study_date: "2026-06-14",
+      }),
+    );
+    fake.setSession({ id: AUTH_UID });
+    fake.db.plano_estudos.push({
+      id: "plan-1",
+      user_id: AUTH_UID,
+      status: "active",
+      foguinho_dias: 7,
+    });
+    fake.db.plano_dias.push({ id: "day-1", plano_id: "plan-1", numero_dia: 1 });
+    fake.db.plano_itens.push({
+      id: "item-1",
+      dia_id: "day-1",
+      tipo: "video",
+      aula_id: "html-vid-intro-1",
+      status: "pending",
+    });
+
+    const result = await progressService.completeExercise(
+      AUTH_UID,
+      "Estrutura semântica",
+      { lessonTitle: "Introdução ao HTML", course: "HTML" },
+    );
+
+    expect(result.streakResult).toBeNull();
+    expect(fake.db.profiles[0].streak).toBe(4);
+    expect(fake.db.push_events[0]).toMatchObject({
+      type: "exercise_completed",
+      actor_profile_id: AUTH_UID,
+      payload: {
+        exercise: "Estrutura semântica",
+        lessonTitle: "Introdução ao HTML",
+        course: "HTML",
+      },
+    });
   });
 });
 

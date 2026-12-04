@@ -17,7 +17,7 @@ export default function CourseCompletion() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Trilha não encontrada</h1>
-        <Link to="/trilhas" className="mt-4 inline-block font-bold text-brand-600 underline">Voltar às trilhas</Link>
+        <Link to="/cursos" className="mt-4 inline-block font-bold text-brand-600 underline">Voltar aos cursos</Link>
       </div>
     )
   }
@@ -30,7 +30,7 @@ export default function CourseCompletion() {
     <>
     <SEO title="Curso Concluído" description="Parabéns! Você concluiu um curso na WebStart Academy. Veja suas conquistas e compartilhe seu progresso." />
     <div>
-      <Link to={`/trilhas/${courseId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline">
+      <Link to={`/cursos/${courseId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline">
         <ArrowLeft size={16} />
         Voltar para {course.title}
       </Link>
@@ -38,7 +38,7 @@ export default function CourseCompletion() {
       <motion.section
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-6 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-6 text-white shadow-[6px_6px_0_0_#064e3b] dark:border-brand-400 dark:shadow-[6px_6px_0_0_#34d399]"
+        className="mb-6 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-6 text-white shadow-brand-lg dark:border-brand-400"
       >
         <Badge className="mb-3 !border-white/30 !bg-white/20 !text-white">Conclusão</Badge>
         <h1 className="mb-2 text-2xl font-black md:text-3xl">{course.title}</h1>
@@ -54,7 +54,7 @@ export default function CourseCompletion() {
         {completion?.finalProject && (
           <Card className="!border-emerald-500 dark:!border-emerald-400">
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-[3px_3px_0_0_#065f46]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-brand">
                 <Trophy size={20} />
               </div>
               <h2 className="text-lg font-black">Projeto Final</h2>
@@ -82,20 +82,20 @@ export default function CourseCompletion() {
         )}
 
         {completion?.finalEvaluation && (
-          <Card className="!border-violet-500 dark:!border-violet-400">
+          <Card className="!border-accent">
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-violet-700 text-white shadow-[3px_3px_0_0_#4c1d95]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-hover text-white shadow-accent">
                 <Target size={20} />
               </div>
               <h2 className="text-lg font-black">Avaliação Final</h2>
             </div>
-            <p className="mb-3 text-sm text-brand-700 dark:text-brand-300">Revise os conceitos fundamentais da trilha.</p>
+            <p className="mb-3 text-sm text-secondary">Revise os conceitos fundamentais da trilha.</p>
             {completion.finalEvaluation.questions && (
               <ul className="space-y-2">
                 {completion.finalEvaluation.questions.map((q, i) => (
-                  <li key={i} className="rounded-lg border-2 border-brand-200 p-2 text-sm dark:border-brand-700">
+                  <li key={i} className="rounded-lg border-2 border-accent/30 p-2 text-sm">
                     <p className="font-bold">{q.question}</p>
-                    {q.answer && <p className="mt-1 text-brand-600">{q.answer}</p>}
+                    {q.answer && <p className="mt-1 text-accent">{q.answer}</p>}
                   </li>
                 ))}
               </ul>
@@ -115,7 +115,7 @@ export default function CourseCompletion() {
               {completion.nextSteps.recommendations.map((rec, i) => (
                 <li key={i}>
                   {rec.courseId ? (
-                    <Link to={`/trilhas/${rec.courseId}`} className="flex items-center gap-2 rounded-lg border-2 border-brand-200 p-2 text-sm font-semibold text-brand-700 transition hover:border-brand-500 dark:border-brand-700 dark:text-brand-300">
+                    <Link to={`/cursos/${rec.courseId}`} className="flex items-center gap-2 rounded-lg border-2 border-brand-200 p-2 text-sm font-semibold text-brand-700 transition hover:border-brand-500 dark:border-brand-700 dark:text-brand-300">
                       <ArrowLeft size={14} className="rotate-180" />
                       {rec.label}
                     </Link>
@@ -137,7 +137,7 @@ export default function CourseCompletion() {
           <h2 className="mb-4 text-lg font-black">Módulos da Trilha</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {modules.map((modId, i) => (
-              <Link key={modId} to={`/trilhas/${courseId}/modulo/${modId}`}>
+              <Link key={modId} to={`/cursos/${courseId}/modulo/${modId}`}>
                 <Card hover className="text-center">
                   <span className="text-2xl font-black text-brand-600">{i + 1}</span>
                   <p className="text-sm font-bold">{modId.replace(`${courseId}-`, '').replace(/-/g, ' ')}</p>
