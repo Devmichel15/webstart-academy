@@ -115,7 +115,7 @@ describe("month activity graph", () => {
   });
 
   it("marks future days relative to today", () => {
-    const { weeks } = buildMonthActivityGraph([], 2026, 9);
+    const { weeks } = buildMonthActivityGraph([], 2027, 9);
     const cells = weeks.flat().filter(Boolean);
     expect(cells.some((cell) => cell.isFuture)).toBe(true);
   });

@@ -7,6 +7,7 @@ import { QuizBlock } from './sections/QuizBlock.jsx'
 import { Card } from '../ui/Card.jsx'
 import { ExerciseBlock } from './ExerciseBlock.jsx'
 import { CodeLab } from '../lab/CodeLab.jsx'
+import { getTrailById } from '../../data/trails.js'
 
 const sections = [
   { key: 'introduction', title: 'Introdução', component: 'concept' },
@@ -73,7 +74,11 @@ export function LessonRenderer({ lesson }) {
       {lesson.exercise && (
         <section className="space-y-4">
           <SectionHeader type="exercise" title="Exercício" />
-          <ExerciseBlock exercise={lesson.exercise} />
+          <ExerciseBlock
+            exercise={lesson.exercise}
+            lessonTitle={lesson.title}
+            course={getTrailById(lesson.courseId)?.title || lesson.courseId}
+          />
         </section>
       )}
 

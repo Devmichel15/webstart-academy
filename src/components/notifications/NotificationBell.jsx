@@ -154,7 +154,7 @@ export function NotificationBell() {
                   <button
                     type="button"
                     onClick={() => void markAllNotificationsRead()}
-                    className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-bold text-accent hover:bg-surface-hover"
+                    className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-bold text-brand-600 dark:text-brand-300 hover:bg-surface-hover"
                   >
                     <CheckCheck size={15} />
                     Marcar todas como lidas
@@ -193,7 +193,7 @@ export function NotificationBell() {
                         type="button"
                         onClick={() => void openNotification(notification)}
                         className={`flex w-full items-start gap-3 border-b border-strong px-4 py-3 text-left transition hover:bg-surface-hover ${
-                          notification.is_read ? "" : "bg-accent-soft/50"
+                          notification.is_read ? "" : "bg-accent-soft"
                         }`}
                       >
                         <span
@@ -212,7 +212,7 @@ export function NotificationBell() {
                               <Check
                                 size={14}
                                 aria-label="Lida"
-                                className="shrink-0 text-accent"
+                                className="shrink-0 text-brand-600 dark:text-brand-300"
                               />
                             )}
                           </span>

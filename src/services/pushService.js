@@ -76,6 +76,38 @@ export async function getServiceWorkerRegistration() {
     throw new Error("Este navegador não suporta notificações push.");
   }
   if (import.meta.env.DEV) {
+    // Em desenvolvimento, um service worker de produção antigo pode continuar
+    // registado em /sw.js e servir módulos antigos a partir da cache. O dev
+    // server entrega /sw.js como ficheiro-fonte (com imports que o browser não
+    // resolve), pelo que a ativação falha. Remove-o antes de registar o dev SW.
+    try {
+      if (typeof navigator.serviceWorker.getRegistrations === "function") {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        const stale = registrations.filter((registration) => {
+          const scriptUrl =
+            registration.active?.scriptURL ||
+            registration.waiting?.scriptURL ||
+            registration.installing?.scriptURL ||
+            "";
+          return /\/sw\.js(?:[?#]|$)/.test(scriptUrl);
+        });
+        if (stale.length > 0) {
+          await Promise.all(
+            stale.map((registration) => registration.unregister()),
+          );
+          if (typeof caches !== "undefined") {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((key) => caches.delete(key)));
+          }
+        }
+      }
+    } catch (error) {
+      console.warn(
+        "[push] não foi possível remover o service worker antigo:",
+        error,
+      );
+    }
+
     return navigator.serviceWorker.register("/dev-sw.js?dev-sw", {
       type: "module",
     });

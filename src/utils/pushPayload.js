@@ -9,6 +9,7 @@ export const PUSH_CATEGORIES = [
   "comments",
   "reminders",
   "study_activity",
+  "exercise_activity",
 ];
 
 export const CATEGORY_LABELS = {
@@ -18,6 +19,7 @@ export const CATEGORY_LABELS = {
   comments: "Comentários",
   reminders: "Lembretes",
   study_activity: "Atividade de estudo",
+  exercise_activity: "Exercícios concluídos por colegas",
 };
 
 /** Defaults espelham os defaults do Postgres (migration 022/024). */
@@ -29,6 +31,7 @@ export const DEFAULT_PUSH_PREFERENCES = {
   comments_enabled: true,
   reminders_enabled: false,
   study_activity_enabled: true,
+  exercise_activity_enabled: true,
   reminder_hour: 19,
   reminder_days: [1, 2, 3, 4, 5],
 };

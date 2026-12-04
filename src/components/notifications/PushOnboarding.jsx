@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { useNotificationContext } from "../../contexts/NotificationContext.jsx";
 import { useAuthContext } from "../../contexts/AuthContext.jsx";
 import { useToast } from "../../contexts/ToastContext.jsx";
+import { isPushFeatureEnabled } from "../../utils/featureFlags.js";
 
 const DISMISS_KEY = "webstart:push-onboarding-dismissed";
 
@@ -26,9 +27,10 @@ export function PushOnboarding({
   const location = useLocation();
   const [visible, setVisible] = useState(false);
   const controlled = typeof onClose === "function";
+  const pushEnabled = isPushFeatureEnabled();
 
   useEffect(() => {
-    if (controlled) return;
+    if (!pushEnabled || controlled) return;
     if (!isAuthenticated || !supported || permission !== "default") return;
     if (devices && devices.length > 0) return;
     if (
@@ -47,6 +49,7 @@ export function PushOnboarding({
     return () => clearTimeout(t);
   }, [
     controlled,
+    pushEnabled,
     open,
     isAuthenticated,
     supported,
@@ -56,13 +59,13 @@ export function PushOnboarding({
   ]);
 
   useEffect(() => {
-    if (!controlled && (permission === "granted" || permission === "denied")) {
+    if (pushEnabled && !controlled && (permission === "granted" || permission === "denied")) {
       const t = setTimeout(() => setVisible(false), 0);
       return () => clearTimeout(t);
     }
-  }, [controlled, permission]);
+  }, [controlled, permission, pushEnabled]);
 
-  if (!(controlled ? open : visible)) return null;
+  if (!pushEnabled || !(controlled ? open : visible)) return null;
 
   const dismiss = (days = 7) => {
     if (controlled) {

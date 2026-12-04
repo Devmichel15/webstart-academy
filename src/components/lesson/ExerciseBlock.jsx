@@ -1,14 +1,12 @@
 import { useState } from 'react'
-import { Lightbulb, Sparkles } from 'lucide-react'
+import { Lightbulb } from 'lucide-react'
 import { Button } from '../ui/Button'
 import { CodeLab } from '../lab/CodeLab'
-import { AITutor } from '../ai/AITutor'
 import { useProgress } from '../../hooks/useProgress'
 
-export function ExerciseBlock({ exercise, onComplete }) {
+export function ExerciseBlock({ exercise, onComplete, lessonTitle, course }) {
   const [showHint, setShowHint] = useState(false)
   const [done, setDone] = useState(false)
-  const [showAI, setShowAI] = useState(false)
   const { completeExercise } = useProgress()
 
   if (!exercise) return null
@@ -16,7 +14,7 @@ export function ExerciseBlock({ exercise, onComplete }) {
   const handleComplete = async () => {
     setDone(true)
     const title = exercise.title || exercise.prompt?.slice(0, 60) || 'Exercício Prático'
-    await completeExercise(title)
+    await completeExercise(title, { lessonTitle, course })
     onComplete?.()
   }
 
@@ -43,25 +41,7 @@ export function ExerciseBlock({ exercise, onComplete }) {
           {done && <span className="self-center text-sm font-bold text-brand-600">Exercício concluído!</span>}
         </div>
 
-        <div className="mt-4">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => setShowAI((v) => !v)}
-            className="flex items-center gap-2"
-          >
-            <Sparkles size={15} />
-            {showAI ? 'Fechar Tutor AI' : 'Pedir revisão à IA'}
-          </Button>
-        </div>
       </div>
-
-      {showAI && (
-        <AITutor
-          lessonContext={exercise.prompt}
-          initialCode={exercise.starterCode}
-        />
-      )}
 
       <CodeLab
         initialHtml={exercise.starterCode?.includes('<') ? exercise.starterCode : '<!-- Escreva seu HTML -->\n<div></div>'}

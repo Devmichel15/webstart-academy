@@ -11,6 +11,7 @@ import { Button } from "../ui/Button";
 import { useNotificationContext } from "../../contexts/NotificationContext.jsx";
 import { CATEGORY_LABELS, PUSH_CATEGORIES } from "../../utils/pushPayload.js";
 import { isIosWithoutInstalledApp } from "../../services/pushService.js";
+import { isPushFeatureEnabled } from "../../utils/featureFlags.js";
 
 const CATEGORY_KEYS = {
   learning: "learning_enabled",
@@ -19,6 +20,7 @@ const CATEGORY_KEYS = {
   comments: "comments_enabled",
   reminders: "reminders_enabled",
   study_activity: "study_activity_enabled",
+  exercise_activity: "exercise_activity_enabled",
 };
 
 const PERMISSION_LABEL = {
@@ -54,6 +56,18 @@ export function NotificationSettings() {
   const blocked = permission === "denied";
   const needsInstall = supported && isIosWithoutInstalledApp();
 
+  if (!isPushFeatureEnabled()) {
+    return (
+      <section className="rounded-xl border-2 border-strong bg-surface p-6">
+        <h2 className="text-base font-bold text-primary">Notificações push</h2>
+        <p className="mt-2 text-sm text-secondary">
+          As notificações push serão ativadas depois de concluir a configuração
+          do servidor.
+        </p>
+      </section>
+    );
+  }
+
   if (!supported) {
     return (
       <section className="rounded-xl border-2 border-strong bg-surface p-6">
@@ -90,12 +104,12 @@ export function NotificationSettings() {
         </div>
 
         {needsInstall && (
-          <p className="mt-3 rounded-lg border-2 border-accent bg-accent-soft px-3 py-2 text-sm font-semibold text-primary">
+          <p className="mt-3 rounded-lg border-2 border-brand-500 bg-brand-50 dark:bg-brand-900/40 px-3 py-2 text-sm font-semibold text-primary">
             No iPhone e iPad só há notificações depois de instalares a WebStart
             no ecrã principal.{" "}
             <Link
               to="/instalar-app"
-              className="font-black text-accent underline"
+              className="font-black text-brand-600 dark:text-brand-300 underline"
             >
               Ver como instalar
             </Link>
@@ -143,7 +157,7 @@ export function NotificationSettings() {
         {notice && (
           <p
             role="status"
-            className="mt-3 flex items-center gap-2 text-sm font-semibold text-accent"
+            className="mt-3 flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-300"
           >
             <CheckCircle2 size={16} /> {notice}
           </p>

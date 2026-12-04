@@ -3,7 +3,10 @@ import { allLessons, allVideoLessons } from "../data/lessons/index.js";
 import { trails as staticCourses } from "../data/trails.js";
 import { getModuleData } from "../data/trails.js";
 import { withRetry } from "../utils/retry.js";
-import { durationToMinutes } from "../utils/duration.js";
+import {
+  DEFAULT_LESSON_DURATION_MINUTES,
+  durationToMinutes,
+} from "../utils/duration.js";
 import { getLuandaDayKey } from "../utils/activityCalendar.js";
 import {
   XP_COURSE,
@@ -23,8 +26,10 @@ import {
   incrementCompletedProjects,
   resolveProfileId,
   updateCurrentLesson,
-  updateUserStreak,
 } from "./userService.js";
+import { registerStudyActivity, registerStudyStarted } from "./streakService.js";
+import { hasActiveStudyPlan, syncCompletedVideoToPlan } from "./studyPlanService.js";
+import { isPushFeatureEnabled } from "../utils/featureFlags.js";
 
 function mapProgressRow(row) {
   if (!row) return null;
@@ -179,6 +184,7 @@ function isCourseComplete(completedLessons, completedQuizzes, courseId) {
 }
 
 export async function visitLesson(userId, lesson) {
+  await registerStudyStarted(userId)
   await updateCurrentLesson(userId, {
     courseId: lesson.courseId,
     lessonId: lesson.id,
@@ -191,17 +197,23 @@ export async function completeLesson(userId, lessonId) {
     if (!profileId) {
       throw new Error("Ainda não foi possível identificar o teu perfil. Tenta novamente em instantes.");
     }
+    await registerStudyStarted(userId);
     const allAvailable = [...allLessons, ...allVideoLessons];
     const lesson = allAvailable.find((item) => item.id === lessonId);
     if (!lesson) throw new Error("Aula não encontrada.");
 
     const existing = await getLessonProgress(profileId, lessonId);
     if (existing?.completed) {
+      const planSync = await syncCompletedVideoToPlan(userId, lessonId);
       await visitLesson(userId, lesson);
-      return { alreadyCompleted: true, xpEarned: 0 };
+      return {
+        alreadyCompleted: true,
+        xpEarned: 0,
+        streakResult: planSync.streakResult,
+      };
     }
 
-    const minutes = durationToMinutes(lesson.duration, 15);
+    const minutes = durationToMinutes(lesson.duration, DEFAULT_LESSON_DURATION_MINUTES);
 
     const { error: progressError } = await supabase
       .from("lesson_progress")
@@ -224,7 +236,10 @@ export async function completeLesson(userId, lessonId) {
     let xpEarned = XP_LESSON;
     await addXpToUser(profileId, XP_LESSON);
     await addStudyTime(profileId, minutes);
-    const streakResult = await updateUserStreak(profileId);
+    const planSync = await syncCompletedVideoToPlan(userId, lessonId);
+    const streakResult = planSync.hasActivePlan
+      ? planSync.streakResult
+      : await registerStudyActivity(profileId);
     if (streakResult?.bonusXp) xpEarned += streakResult.bonusXp;
 
     const completedLessons = await addCompletedLesson(profileId, lessonId);
@@ -272,26 +287,45 @@ export async function completeLesson(userId, lessonId) {
   });
 }
 
-export async function completeExercise(userId) {
+export async function completeExercise(userId, exerciseTitle, details = {}) {
   return withRetry(async () => {
     let xpEarned = XP_EXERCISE;
     await addXpToUser(userId, XP_EXERCISE);
-    const streakResult = await updateUserStreak(userId);
+    const profileId = (await resolveProfileId(userId)) || userId;
+    const streakResult = await hasActiveStudyPlan(userId)
+      ? null
+      : await registerStudyActivity(profileId);
     if (streakResult?.bonusXp) xpEarned += streakResult.bonusXp;
     await incrementCompletedExercises(userId);
 
+    if (isPushFeatureEnabled()) {
+      try {
+        const { error: eventError } = await supabase.rpc('enqueue_exercise_completed', {
+          p_exercise: typeof exerciseTitle === 'string'
+            ? exerciseTitle.slice(0, 120)
+            : 'Um exercício',
+          p_lesson_title: details.lessonTitle || null,
+          p_course: details.course || null,
+        });
+        if (eventError) {
+          console.error('[completeExercise] Falha ao enfileirar notificação de exercício:', eventError);
+        }
+      } catch (eventError) {
+        console.error('[completeExercise] Falha ao enfileirar notificação de exercício:', eventError);
+      }
+    }
+
     return {
       xpEarned,
+      streakResult,
     };
   });
 }
 
 export async function completeProject(userId) {
   return withRetry(async () => {
-    let xpEarned = XP_PROJECT;
+    const xpEarned = XP_PROJECT;
     await addXpToUser(userId, XP_PROJECT);
-    const streakResult = await updateUserStreak(userId);
-    if (streakResult?.bonusXp) xpEarned += streakResult.bonusXp;
     await incrementCompletedProjects(userId);
 
     return {

@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach, vi } from "vitest";
+import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
@@ -21,6 +21,7 @@ function makeContext(overrides = {}) {
       comments_enabled: true,
       reminders_enabled: false,
       study_activity_enabled: true,
+      exercise_activity_enabled: true,
       reminder_hour: 19,
       reminder_days: [1, 2, 3, 4, 5],
     },
@@ -50,10 +51,23 @@ async function renderSettings() {
 }
 
 beforeEach(() => {
+  vi.stubEnv("VITE_ENABLE_PUSH", "true");
   contextRef.current = null;
 });
 
+afterEach(() => vi.unstubAllEnvs());
+
 describe("NotificationSettings", () => {
+  it("não expõe controlos push antes de o servidor estar pronto", async () => {
+    vi.stubEnv("VITE_ENABLE_PUSH", "false");
+    makeContext();
+    await renderSettings();
+
+    expect(screen.getByText(/serão ativadas depois de concluir/i)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Ativar notificações/i })).toBeNull();
+    expect(screen.queryByRole("checkbox")).toBeNull();
+  });
+
   it("num browser sem suporte explica o motivo", async () => {
     makeContext({ supported: false });
     await renderSettings();
@@ -85,6 +99,7 @@ describe("NotificationSettings", () => {
         comments_enabled: true,
         reminders_enabled: false,
         study_activity_enabled: true,
+        exercise_activity_enabled: true,
         reminder_hour: 19,
         reminder_days: [1, 2, 3, 4, 5],
       },
@@ -120,6 +135,18 @@ describe("NotificationSettings", () => {
     await userEvent.click(reminders);
     expect(context.updatePreferences).toHaveBeenCalledWith({
       reminders_enabled: true,
+    });
+  });
+
+  it("permite desativar só os pushes de exercícios de colegas", async () => {
+    const context = makeContext();
+    await renderSettings();
+
+    await userEvent.click(screen.getByRole("checkbox", {
+      name: /Exercícios concluídos por colegas/i,
+    }));
+    expect(context.updatePreferences).toHaveBeenCalledWith({
+      exercise_activity_enabled: false,
     });
   });
 

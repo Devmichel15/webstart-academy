@@ -11,6 +11,7 @@ import.meta.env.VITE_SUPABASE_ANON_KEY = "test-anon-key";
 import.meta.env.VITE_ADMIN_EMAIL = "admin@webstart.test";
 import.meta.env.VITE_API_KEY = "";
 import.meta.env.VITE_ENABLE_FIREBASE_LEGACY_READ = "false";
+import.meta.env.VITE_ENABLE_PUSH = "false";
 import.meta.env.VITE_LEGACY_READ_URL = "";
 import.meta.env.DEV = true;
 

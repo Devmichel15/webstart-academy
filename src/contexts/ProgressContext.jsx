@@ -13,6 +13,7 @@ import {
   visitLesson as visitLessonService,
 } from '../services/progressService.js'
 import { subscribeToUser, ensureUsername } from '../services/userService.js'
+import { getMyStreak } from '../services/streakService.js'
 import {
   computeTrailStatus,
   getAccessibleTrails,
@@ -20,7 +21,10 @@ import {
   getRecommendedTrail,
 } from '../services/trailProgressService.js'
 import { getLevelFromXp, XP_LESSON } from '../utils/xp.js'
-import { durationToMinutes } from '../utils/duration.js'
+import {
+  DEFAULT_LESSON_DURATION_MINUTES,
+  durationToMinutes,
+} from '../utils/duration.js'
 import {
   calculateTrailCompletionRate,
   calculateAverageStartedTrailProgress,
@@ -54,30 +58,26 @@ const defaultProfile = {
 export function ProgressProvider({ children }) {
   const { user } = useAuthContext()
   const { showSuccess, showError } = useToast()
-  const [profile, setProfile] = useState(defaultProfile)
-  const [progressRecords, setProgressRecords] = useState([])
-  const [loading, setLoading] = useState(true)
-  // `loading` é posto a true num efeito, um commit DEPOIS de o `user` aparecer.
-  // Nesse intervalo `loading === false` mas `profile` ainda é o `defaultProfile`
-  // (name: ''). Quem lê `profile.name` nesse intervalo acha que o cadastro está
-  // incompleto quando não está — era o que fazia o modal lateral abrir a
-  // todos os utilizadores com nome válido. `profileLoaded` só é true depois
-  // da leitura real.
-  const [profileLoaded, setProfileLoaded] = useState(false)
-  const [error, setError] = useState(null)
+  const [storedProfile, setProfile] = useState(defaultProfile)
+  const [storedProgressRecords, setProgressRecords] = useState([])
+  const [loadingState, setLoading] = useState(true)
+  // Os dados carregados pertencem a um userId; ao mudar de utilizador, expomos
+  // os valores por omissão até a subscrição devolver o perfil correspondente.
+  const [loadedUserId, setLoadedUserId] = useState(null)
+  const [progressUserId, setProgressUserId] = useState(null)
+  const [storedError, setError] = useState(null)
+  const [errorUserId, setErrorUserId] = useState(null)
   const [legacyCompletions, setLegacyCompletions] = useState(null)
+  const [longestStreak, setLongestStreak] = useState(0)
+
+  const profileLoaded = Boolean(user?.id && loadedUserId === user.id)
+  const profile = profileLoaded ? storedProfile : defaultProfile
+  const progressRecords = user?.id && progressUserId === user.id ? storedProgressRecords : []
+  const loading = Boolean(user?.id && (!profileLoaded || loadingState))
+  const error = user?.id && errorUserId === user.id ? storedError : null
 
   useEffect(() => {
-    if (!user) {
-      setProfile(defaultProfile)
-      setProfileLoaded(false)
-      setProgressRecords([])
-      setLoading(false)
-      return undefined
-    }
-
-    setLoading(true)
-    setProfileLoaded(false)
+    if (!user) return undefined
 
     const unsubUser = subscribeToUser(
       user.id,
@@ -89,29 +89,53 @@ export function ProgressProvider({ children }) {
             )
           }
           setProfile(data || defaultProfile)
+          setLoadedUserId(user.id)
         } catch (err) {
           setError(toUserMessage(err, 'Erro ao carregar o teu perfil.'))
+          setErrorUserId(user.id)
+          setLoadedUserId(user.id)
         } finally {
-          setProfileLoaded(true)
           setLoading(false)
         }
       },
       (err) => {
         setError(toUserMessage(err, 'Erro ao carregar o teu perfil.'))
-        setProfileLoaded(true)
+        setErrorUserId(user.id)
+        setLoadedUserId(user.id)
         setLoading(false)
       },
     )
 
     const unsubProgress = subscribeToUserProgress(
       user.id,
-      setProgressRecords,
-      (err) => setError(toUserMessage(err, 'Erro ao carregar o teu progresso.')),
+      (records) => {
+        setProgressRecords(records)
+        setProgressUserId(user.id)
+      },
+      (err) => {
+        setError(toUserMessage(err, 'Erro ao carregar o teu progresso.'))
+        setErrorUserId(user.id)
+      },
     )
 
     return () => {
       unsubUser()
       unsubProgress()
+    }
+  }, [user])
+
+  useEffect(() => {
+    if (!user) return undefined
+    let active = true
+    getMyStreak(user.id)
+      .then((row) => {
+        if (active) setLongestStreak(row?.longest_streak || 0)
+      })
+      .catch((err) => {
+        console.error('[ProgressContext] Falha ao carregar o recorde de ofensiva:', err)
+      })
+    return () => {
+      active = false
     }
   }, [user])
 
@@ -155,7 +179,11 @@ export function ProgressProvider({ children }) {
 
   const remainingMinutes = accessibleLessons
     .filter((lesson) => !completedLessons.includes(lesson.id))
-    .reduce((sum, lesson) => sum + durationToMinutes(lesson.duration, 0), 0)
+    .reduce(
+      (sum, lesson) =>
+        sum + durationToMinutes(lesson.duration, DEFAULT_LESSON_DURATION_MINUTES),
+      0,
+    )
 
   const recommendedLesson = accessibleLessons.find((lesson) => !completedLessons.includes(lesson.id))
 
@@ -171,6 +199,9 @@ export function ProgressProvider({ children }) {
       if (result.alreadyCompleted) return result
 
       showSuccess(`Aula concluída! +${result.xpEarned || XP_LESSON} XP`)
+      if (result.streakResult?.longestStreak) {
+        setLongestStreak(result.streakResult.longestStreak)
+      }
       if (result.streakResult?.bonusXp) {
         showSuccess(`Bónus de streak! +${result.streakResult.bonusXp} XP`)
       }
@@ -206,10 +237,13 @@ export function ProgressProvider({ children }) {
     }
   }, [user, showSuccess, showError])
 
-  const completeExercise = useCallback(async (exerciseTitle) => {
+  const completeExercise = useCallback(async (exerciseTitle, details = {}) => {
     if (!user) return null
     try {
-      const result = await completeExerciseService(user.id, exerciseTitle)
+      const result = await completeExerciseService(user.id, exerciseTitle, details)
+      if (result.streakResult?.longestStreak) {
+        setLongestStreak(result.streakResult.longestStreak)
+      }
       showSuccess(`Exercício concluído! +${result.xpEarned} XP`)
       return result
     } catch (err) {
@@ -318,6 +352,7 @@ export function ProgressProvider({ children }) {
       ...profile,
       xp: profile.xp || 0,
       streak: profile.streak || 0,
+      longestStreak,
       level,
       totalLessons,
       completedCount,
@@ -350,6 +385,7 @@ export function ProgressProvider({ children }) {
     [
       profile,
       legacyCompletions,
+      longestStreak,
       level,
       totalLessons,
       completedCount,
@@ -386,6 +422,7 @@ export function ProgressProvider({ children }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useProgressContext() {
   const context = useContext(ProgressContext)
   if (!context) throw new Error('useProgressContext must be used within ProgressProvider')

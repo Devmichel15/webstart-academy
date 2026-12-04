@@ -30,6 +30,7 @@ import {
 } from "../services/notificationInboxService.js";
 import { DEFAULT_PUSH_PREFERENCES } from "../utils/pushPayload.js";
 import { toUserMessage } from "../utils/errors.js";
+import { isPushFeatureEnabled } from "../utils/featureFlags.js";
 
 const NotificationContext = createContext(null);
 
@@ -93,7 +94,7 @@ export function NotificationProvider({ children }) {
   }, [isAuthenticated, userId]);
 
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated || !isPushFeatureEnabled()) {
       return undefined;
     }
     let active = true;
@@ -164,7 +165,7 @@ export function NotificationProvider({ children }) {
   // O Service Worker avisa quando a subscrição fica inválida (chaves VAPID
   // novas, expiração): Volta a subscrever e a registar o dispositivo.
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated || !isPushFeatureEnabled()) {
       return undefined;
     }
     return onSubscriptionChanged(async () => {

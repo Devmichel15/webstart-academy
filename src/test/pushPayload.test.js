@@ -83,6 +83,7 @@ describe("pushPayload - payload", () => {
     expect(PUSH_CATEGORIES).toContain("learning");
     expect(PUSH_CATEGORIES).toContain("reminders");
     expect(PUSH_CATEGORIES).toContain("study_activity");
+    expect(PUSH_CATEGORIES).toContain("exercise_activity");
     expect(Object.keys(CATEGORY_LABELS).sort()).toEqual(
       [...PUSH_CATEGORIES].sort(),
     );
@@ -90,5 +91,6 @@ describe("pushPayload - payload", () => {
     expect(DEFAULT_PUSH_PREFERENCES.reminders_enabled).toBe(false);
     expect(DEFAULT_PUSH_PREFERENCES.learning_enabled).toBe(true);
     expect(DEFAULT_PUSH_PREFERENCES.study_activity_enabled).toBe(true);
+    expect(DEFAULT_PUSH_PREFERENCES.exercise_activity_enabled).toBe(true);
   });
 });
