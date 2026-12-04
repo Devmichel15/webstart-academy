@@ -17,6 +17,7 @@ export const PUSH_CATEGORIES = [
   "comments",
   "reminders",
   "study_activity",
+  "exercise_activity",
 ] as const;
 
 export type PushCategory = (typeof PUSH_CATEGORIES)[number];
@@ -28,6 +29,7 @@ export const CATEGORY_PREFERENCE: Record<PushCategory, string> = {
   comments: "comments_enabled",
   reminders: "reminders_enabled",
   study_activity: "study_activity_enabled",
+  exercise_activity: "exercise_activity_enabled",
 };
 
 export const TEST_COOLDOWN_SECONDS = 60;
@@ -177,6 +179,29 @@ export async function resolveProfileId(
   if (error) throw json({ error: "profile_lookup_failed" }, 500);
   const row = Array.isArray(data) ? data[0] : data;
   return row?.id ?? null;
+}
+
+export async function requireCompletedOnboarding(
+  client: ReturnType<typeof serviceClient>,
+  profileId: string,
+): Promise<void> {
+  const { data, error } = await client
+    .from("onboarding")
+    .select("status")
+    .eq("user_id", profileId)
+    .eq("status", "completed")
+    .maybeSingle();
+
+  if (error) throw json({ error: "onboarding_check_failed" }, 500);
+  if (!data) {
+    throw json(
+      {
+        error: "onboarding_required",
+        message: "Conclui o onboarding antes de continuar.",
+      },
+      403,
+    );
+  }
 }
 
 export function vapidConfig() {

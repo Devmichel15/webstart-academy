@@ -15,6 +15,7 @@ import {
   resolveProfileId,
   serviceClient,
   vapidConfig,
+  requireCompletedOnboarding,
 } from "../_shared/push.ts";
 import { getSender } from "../_shared/sender.ts";
 
@@ -38,6 +39,7 @@ Deno.serve(async (req) => {
         404,
       );
     }
+    await requireCompletedOnboarding(client, profileId);
 
     const targetUserId = typeof body.targetUserId === "string" ? body.targetUserId.trim() : "";
     if (targetUserId && targetUserId !== profileId) {

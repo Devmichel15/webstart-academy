@@ -58,11 +58,28 @@ Deno.serve(async (req) => {
   if (error || !data?.user) return json({ error: "unauthorized" }, 401);
   const authUid = data.user.id;
 
-  const { data: profile } = await supabase
+  const { data: profiles } = await supabase
     .from("profiles")
-    .select("legacy_firebase_uid")
-    .eq("id", authUid)
+    .select("id, legacy_firebase_uid")
+    .or(`id.eq.${authUid},auth_user_id.eq.${authUid}`)
+    .limit(1);
+
+  const profile = Array.isArray(profiles) ? profiles[0] : profiles;
+  if (!profile?.id) return json({ error: "profile_not_found" }, 404);
+
+  const { data: onboarding } = await supabase
+    .from("onboarding")
+    .select("status")
+    .eq("user_id", profile.id)
+    .eq("status", "completed")
     .maybeSingle();
+
+  if (!onboarding) {
+    return json(
+      { error: "onboarding_required", message: "Conclui o onboarding antes de continuar." },
+      403,
+    );
+  }
 
   const legacyUid = profile?.legacy_firebase_uid || null;
   if (!legacyUid) return json({ legacyUid: null, completions: null });

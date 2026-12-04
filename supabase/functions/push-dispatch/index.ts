@@ -14,11 +14,212 @@ import {
 } from "../_shared/push.ts";
 import { getSender } from "../_shared/sender.ts";
 import { selectNotificationMessage } from "../_shared/notificationMessages.ts";
+import { selectEngagementMessage } from "../_shared/engagementMessages.ts";
+import { dispatchWithClaim } from "../_shared/notificationDelivery.ts";
+import {
+  localDayKey,
+  localDayWindow,
+  normalizeTimeZone,
+} from "../_shared/streakScheduling.ts";
 
 const TTL_SECONDS = 82_800;
 const THROTTLE_LESSON_COMPLETED_MINUTES = 120; // 2 horas
 const THROTTLE_NEW_POST_MINUTES = 30; // 30 minutos
 const PROFILE_LOOKUP_BATCH_SIZE = 100;
+
+function exerciseDailyLimit() {
+  const raw = Deno.env.get("EXERCISE_PUSH_DAILY_LIMIT");
+  if (!raw) return 1;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 1 || value > 2) {
+    throw new Error("EXERCISE_PUSH_DAILY_LIMIT must be 1 or 2.");
+  }
+  return value;
+}
+
+async function dispatchExerciseCompletion(client: ReturnType<typeof serviceClient>, event: any) {
+  const { data: candidates, error: candidateError } = await client
+    .from("push_preferences")
+    .select("user_id, push_enabled, exercise_activity_enabled")
+    .eq("push_enabled", true)
+    .eq("exercise_activity_enabled", true);
+  if (candidateError) throw new Error(`exercise_candidates_failed: ${candidateError.message}`);
+
+  const eligible = (candidates || []).filter((row: any) =>
+    row.user_id !== event.actor_profile_id
+  );
+  if (eligible.length === 0) return { sent: 0, skipped: 0, failed: 0 };
+
+  const userIds = eligible.map((row: any) => row.user_id);
+  const [
+    { data: onboardings, error: onboardingError },
+    { data: profiles, error: profileError },
+    { data: streaks, error: streakError },
+    { data: subscriptions, error: subscriptionError },
+    { data: historyRows, error: historyError },
+  ] = await Promise.all([
+    client.from("onboarding").select("user_id, timezone").eq("status", "completed").in("user_id", userIds),
+    client.from("profiles").select("id, name, last_study_date").in("id", userIds),
+    client.from("user_streaks").select("user_id, last_activity_on, last_study_started_at, timezone").in("user_id", userIds),
+    client.from("push_subscriptions").select("id, user_id, endpoint, p256dh, auth, platform").in("user_id", userIds),
+    client.rpc("get_latest_notification_history", {
+      p_user_ids: userIds,
+      p_types: ["exercise_activity"],
+    }),
+  ]);
+  if (onboardingError) throw new Error(`exercise_onboarding_failed: ${onboardingError.message}`);
+  if (profileError) throw new Error(`exercise_profiles_failed: ${profileError.message}`);
+  if (streakError) throw new Error(`exercise_streaks_failed: ${streakError.message}`);
+  if (subscriptionError) throw new Error(`exercise_subscriptions_failed: ${subscriptionError.message}`);
+  if (historyError) throw new Error(`exercise_history_failed: ${historyError.message}`);
+
+  const onboardingByUser = new Map((onboardings || []).map((row: any) => [row.user_id, row]));
+  const profileByUser = new Map((profiles || []).map((row: any) => [row.id, row]));
+  const streakByUser = new Map((streaks || []).map((row: any) => [row.user_id, row]));
+  const subscriptionsByUser = new Map<string, any[]>();
+  for (const subscription of subscriptions || []) {
+    const list = subscriptionsByUser.get(subscription.user_id) || [];
+    list.push(subscription);
+    subscriptionsByUser.set(subscription.user_id, list);
+  }
+  const latestHistory = new Map<string, any>(
+    (historyRows || []).map((row: any) => [row.user_id, row]),
+  );
+
+  const actorResult = event.actor_profile_id
+    ? await client.from("profiles").select("name").eq("id", event.actor_profile_id).maybeSingle()
+    : { data: null, error: null };
+  if (actorResult.error) throw new Error(`exercise_actor_failed: ${actorResult.error.message}`);
+  const actorFullName = typeof actorResult.data?.name === "string"
+    ? actorResult.data.name.trim()
+    : "";
+  const actorName = actorFullName && actorFullName.toLowerCase() !== "aluno webstart"
+    ? actorFullName.split(/\s+/)[0]
+    : "um colega";
+  const dailyLimit = exerciseDailyLimit();
+  const vapid = vapidConfig();
+  const sender = await getSender();
+  let sent = 0;
+  let skipped = 0;
+  let failed = 0;
+
+  for (const candidate of eligible as any[]) {
+    const onboarding = onboardingByUser.get(candidate.user_id);
+    if (!onboarding) {
+      skipped++;
+      continue;
+    }
+
+    const timezone = normalizeTimeZone(
+      onboarding.timezone || streakByUser.get(candidate.user_id)?.timezone,
+    );
+    const window = localDayWindow(new Date(), timezone);
+    const streak = streakByUser.get(candidate.user_id);
+    const profile = profileByUser.get(candidate.user_id);
+    const startedAt = streak?.last_study_started_at;
+    const lastStudiedDay = startedAt
+      ? localDayKey(new Date(startedAt), timezone)
+      : streak?.last_activity_on || profile?.last_study_date;
+    if (lastStudiedDay === window.day) {
+      skipped++;
+      continue;
+    }
+
+    const userSubscriptions = (subscriptionsByUser.get(candidate.user_id) || [])
+      .filter((subscription) => isSafeEndpoint(subscription.endpoint));
+    if (userSubscriptions.length === 0) {
+      skipped++;
+      continue;
+    }
+
+    const previous = latestHistory.get(candidate.user_id);
+    const message = selectEngagementMessage(
+      "exercise_activity",
+      {
+        nome: profile?.name?.trim() &&
+          profile.name.trim().toLowerCase() !== "aluno webstart"
+          ? profile.name.trim().split(/\s+/)[0]
+          : "Olá",
+        colega: actorName,
+        exercicio: event.payload?.exercise || "um exercício",
+        curso: event.payload?.course || "Web",
+        aula_de_hoje: event.payload?.lessonTitle || "a próxima aula",
+        dias_foguinho: streak?.current_streak || 0,
+        dias_parado: 0,
+      },
+      previous?.variante,
+    );
+    const claimed = await dispatchWithClaim(
+      () => client.rpc("claim_notification_delivery", {
+        p_user_id: candidate.user_id,
+        p_tipo: "exercise_activity",
+        p_variante: message.variant,
+        p_dedupe_key: event.id,
+        p_window_key: window.day,
+        p_daily_limit: dailyLimit,
+        p_window_start: window.start,
+        p_window_end: window.end,
+      }),
+      async () => {
+        const payload = buildPushPayload({
+          title: message.title,
+          body: message.body,
+          url: message.url,
+          category: "exercise_activity",
+          tag: `exercise-${event.id}`,
+        });
+        const { error: inboxError } = await client.from("in_app_notifications").upsert(
+          {
+            user_id: candidate.user_id,
+            source_event_id: event.id,
+            title: payload.title,
+            body: payload.body,
+            url: payload.url,
+            category: payload.category,
+          },
+          { onConflict: "user_id,source_event_id", ignoreDuplicates: true },
+        );
+        if (inboxError) throw new Error(`exercise_inbox_failed: ${inboxError.message}`);
+
+        for (const subscription of userSubscriptions) {
+          const outcome = await sender.send(
+            {
+              endpoint: subscription.endpoint,
+              keys: { p256dh: subscription.p256dh, auth: subscription.auth },
+            },
+            payload,
+            vapid,
+            TTL_SECONDS,
+          );
+          if (outcome.gone) {
+            await client.from("push_subscriptions").delete()
+              .eq("id", subscription.id).eq("user_id", candidate.user_id);
+          } else if (outcome.error) {
+            failed++;
+            await client.from("push_subscriptions").update({
+              failure_count: 1,
+              last_error: outcome.error.slice(0, 500),
+              last_failure_at: new Date().toISOString(),
+            }).eq("id", subscription.id);
+          } else {
+            sent++;
+            await client.from("push_subscriptions").update({
+              failure_count: 0,
+              last_error: null,
+              last_success_at: new Date().toISOString(),
+            }).eq("id", subscription.id);
+          }
+        }
+      },
+    );
+    if (!claimed) {
+      skipped++;
+      continue;
+    }
+  }
+
+  return { sent, skipped, failed };
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return options();
@@ -60,6 +261,17 @@ Deno.serve(async (req) => {
 
     if (!event) {
       return json({ ok: true, message: "event_not_found_or_processed" });
+    }
+
+    if (event.type === "exercise_completed") {
+      const result = await dispatchExerciseCompletion(client, event);
+      const { error: processedError } = await client
+        .from("push_events")
+        .update({ processed_at: new Date().toISOString() })
+        .eq("id", eventId)
+        .is("processed_at", null);
+      if (processedError) throw new Error(`exercise_event_ack_failed: ${processedError.message}`);
+      return json({ ok: true, ...result });
     }
 
     let actorName = "Alguém";

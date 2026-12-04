@@ -27,6 +27,7 @@ import {
   resolveProfileId,
   serviceClient,
   validateSubscription,
+  requireCompletedOnboarding,
 } from "../_shared/push.ts";
 
 Deno.serve(async (req) => {
@@ -51,6 +52,7 @@ Deno.serve(async (req) => {
         404,
       );
     }
+    await requireCompletedOnboarding(client, profileId);
 
     if (action === "list") {
       const { data, error } = await client
