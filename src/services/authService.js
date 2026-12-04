@@ -1,4 +1,5 @@
 import { supabase } from "../lib/supabase.js";
+import { getSiteUrl } from "../lib/siteUrl.js";
 import { toUserMessage } from "../utils/errors.js";
 import { PASSWORD_MIN } from "../utils/profileValidation.js";
 
@@ -9,12 +10,6 @@ const OFFLINE_MESSAGE =
   "Estás sem ligação. Verifica a tua internet e tenta novamente.";
 const SERVER_UNREACHABLE_MESSAGE =
   "Não foi possível contactar o servidor. Tenta novamente em instantes.";
-const PUBLIC_APP_URL = (
-  import.meta.env.DEV
-    ? window.location.origin
-    : import.meta.env.VITE_PUBLIC_APP_URL ||
-      "https://webstart-academy.onrender.com"
-).replace(/\/$/, "");
 
 function isNetworkFailure(error) {
   if (!error || typeof error !== "object") return false;
@@ -102,7 +97,7 @@ export async function loginWithGoogle() {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
-      redirectTo: `${PUBLIC_APP_URL}/`,
+      redirectTo: `${getSiteUrl()}/`,
     },
   });
   if (error) throw new Error(mapAuthError(error, "oauth"));
@@ -116,7 +111,7 @@ export async function logoutUser() {
 
 export async function resetPassword(email) {
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${PUBLIC_APP_URL}/login`,
+    redirectTo: `${getSiteUrl()}/login`,
   });
   if (error) throw new Error(mapAuthError(error, "password-reset"));
 }

@@ -43,7 +43,7 @@ export function AssessmentAnalyzingScreen({ isBackendDone, error, onRetry, onFin
   return (
     <div className="relative min-h-screen w-full flex flex-col items-center justify-center px-4 py-12 bg-gradient-to-br from-brand-950 via-brand-900 to-brand-950 overflow-hidden">
       {/* Background glow — same as intro */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-accent/10 rounded-full blur-[140px] animate-pulse pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-brand-500/10 rounded-full blur-[140px] animate-pulse pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
@@ -53,7 +53,7 @@ export function AssessmentAnalyzingScreen({ isBackendDone, error, onRetry, onFin
       >
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
-          <div className="p-3 rounded-xl bg-accent-soft border border-strong text-accent">
+          <div className="p-3 rounded-xl bg-brand-50 dark:bg-brand-900/40 border border-strong text-brand-600 dark:text-brand-300">
             <Sparkles className="w-6 h-6 animate-spin" style={{ animationDuration: '3s' }} />
           </div>
           <div>
@@ -79,9 +79,9 @@ export function AssessmentAnalyzingScreen({ isBackendDone, error, onRetry, onFin
                 <div
                   className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 shrink-0 ${
                     isDone
-                      ? 'bg-accent text-white border-2 border-accent'
+                      ? 'bg-brand-500 text-white border-2 border-brand-500'
                       : isCurrent
-                      ? 'bg-elevated border-2 border-accent text-accent'
+                      ? 'bg-elevated border-2 border-brand-500 text-brand-600 dark:text-brand-300'
                       : 'bg-elevated border-2 border-strong text-muted'
                   }`}
                 >
@@ -99,7 +99,7 @@ export function AssessmentAnalyzingScreen({ isBackendDone, error, onRetry, onFin
                     isDone
                       ? 'text-primary'
                       : isCurrent
-                      ? 'text-accent'
+                      ? 'text-brand-600 dark:text-brand-300'
                       : 'text-muted'
                   }`}
                 >

@@ -20,6 +20,8 @@
  *  - Realtime channels (`postgres_changes`) that can be driven from tests.
  */
 
+import { computeStreakState } from "../utils/streakRules.js";
+
 const MULTIPLE_ROWS_ERROR = {
   message: "JSON object requested, multiple (or no) rows returned",
   details: "Results contain 2 rows, application/vnd.pgrst.object+json requires 1 row",
@@ -53,6 +55,10 @@ function clone(value) {
 export const DEFAULT_TABLES = () => ({
   profiles: [],
   learning_profiles: [],
+  onboarding: [],
+  plano_estudos: [],
+  plano_dias: [],
+  plano_itens: [],
   email_preferences: [],
   lesson_progress: [],
   quiz_completions: [],
@@ -70,6 +76,10 @@ export const DEFAULT_TABLES = () => ({
   post_reports: [],
   push_subscriptions: [],
   push_preferences: [],
+  push_events: [],
+  notificacoes_enviadas: [],
+  user_streaks: [],
+  streak_notification_deliveries: [],
 });
 
 // Defaults espelham a migration 022 (public.get_push_preferences).
@@ -80,6 +90,8 @@ const DEFAULT_PUSH_PREFERENCES = {
   community_enabled: true,
   comments_enabled: true,
   reminders_enabled: false,
+  study_activity_enabled: true,
+  exercise_activity_enabled: true,
   reminder_hour: 19,
   reminder_days: [1, 2, 3, 4, 5],
   last_test_sent_at: null,
@@ -92,6 +104,8 @@ const PUSH_PREFERENCE_KEYS = new Set([
   "community_enabled",
   "comments_enabled",
   "reminders_enabled",
+  "study_activity_enabled",
+  "exercise_activity_enabled",
   "reminder_hour",
   "reminder_days",
 ]);
@@ -100,6 +114,8 @@ const PUSH_PREFERENCE_KEYS = new Set([
 // Tables whose `user_id` is a FK to profiles.id (migrations 001 + 007 + 022).
 const PROFILE_OWNED_TABLES = new Set([
   "learning_profiles",
+  "onboarding",
+  "plano_estudos",
   "email_preferences",
   "lesson_progress",
   "quiz_completions",
@@ -109,6 +125,8 @@ const PROFILE_OWNED_TABLES = new Set([
   "identity_links",
   "push_subscriptions",
   "push_preferences",
+  "user_streaks",
+  "streak_notification_deliveries",
 ]);
 
 // ─── Storage (mirror of supabase/migrations/021_post_images.sql) ──────────
@@ -822,6 +840,149 @@ export class FakeSupabase {
     return new QueryBuilder(this, table, "select");
   }
 
+  registerStudyActivity({ p_user_id, p_now }) {
+    const profile = this.db.profiles.find((p) => p.id === p_user_id);
+    if (!profile) {
+      return { data: { error: "profile_not_found" }, error: null };
+    }
+
+    let row = this.db.user_streaks.find((s) => s.user_id === p_user_id);
+    if (!row) {
+      row = {
+        user_id: p_user_id,
+        current_streak: profile.streak || 0,
+        longest_streak: profile.streak || 0,
+        last_activity_on: profile.last_study_date || null,
+        timezone: "Africa/Luanda",
+        last_study_started_at: null,
+        freezes_available: 0,
+        updated_at: new Date().toISOString(),
+      };
+      this.db.user_streaks.push(row);
+    }
+
+    const state = computeStreakState(
+      {
+        lastActivityOn: row.last_activity_on,
+        currentStreak: row.current_streak,
+        longestStreak: row.longest_streak,
+      },
+      p_now ? new Date(p_now) : new Date(),
+      row.timezone,
+    );
+
+    let xp = profile.xp || 0;
+    if (state.changed) {
+      row.current_streak = state.currentStreak;
+      row.longest_streak = state.longestStreak;
+      row.last_activity_on = state.lastActivityOn;
+      row.updated_at = new Date().toISOString();
+      xp = Math.max(0, xp - state.penaltyXp) + state.bonusXp;
+      profile.xp = xp;
+      profile.streak = state.currentStreak;
+      profile.last_study_date = state.lastActivityOn;
+      profile.level = xp >= 5000 ? 10 : xp >= 3000 ? 9 : xp >= 2000 ? 8
+        : xp >= 1500 ? 7 : xp >= 1000 ? 6 : xp >= 700 ? 5
+        : xp >= 400 ? 4 : xp >= 200 ? 3 : xp >= 50 ? 2 : 1;
+    }
+
+    return {
+      data: {
+        current_streak: state.currentStreak,
+        longest_streak: state.longestStreak,
+        last_activity_on: state.lastActivityOn,
+        changed: state.changed,
+        broke: state.broke,
+        bonus_xp: state.bonusXp,
+        penalty_xp: state.penaltyXp,
+        milestone: state.milestone,
+        xp,
+      },
+      error: null,
+    };
+  }
+
+  registerStudyStarted({ p_user_id }) {
+    const profile = this.db.profiles.find((item) => item.id === p_user_id);
+    if (!profile) {
+      return { data: null, error: postgrestError("profile_not_found", "P0002") };
+    }
+    let row = this.db.user_streaks.find((item) => item.user_id === p_user_id);
+    if (!row) {
+      row = {
+        user_id: p_user_id,
+        current_streak: profile.streak || 0,
+        longest_streak: profile.streak || 0,
+        last_activity_on: profile.last_study_date || null,
+        timezone: "Africa/Luanda",
+        last_study_started_at: null,
+        freezes_available: 0,
+      };
+      this.db.user_streaks.push(row);
+    }
+    row.last_study_started_at = new Date().toISOString();
+    return { data: null, error: null };
+  }
+
+  enqueueExerciseCompleted({ p_exercise, p_lesson_title, p_course }) {
+    const profileId = this.resolveProfileId(this.currentUserId());
+    if (!profileId) {
+      return { data: null, error: postgrestError("profile_not_found", "42501") };
+    }
+    const id = `event-${this.db.push_events.length + 1}`;
+    this.db.push_events.push({
+      id,
+      type: "exercise_completed",
+      actor_profile_id: profileId,
+      payload: {
+        exercise: p_exercise,
+        lessonTitle: p_lesson_title,
+        course: p_course,
+      },
+    });
+    return { data: id, error: null };
+  }
+
+  claimNotificationDelivery({
+    p_user_id,
+    p_tipo,
+    p_variante,
+    p_dedupe_key,
+    p_daily_limit,
+    p_window_start,
+    p_window_end,
+  }) {
+    const rows = this.db.notificacoes_enviadas;
+    if (rows.some((row) =>
+      row.user_id === p_user_id &&
+      row.tipo === p_tipo &&
+      row.dedupe_key === p_dedupe_key
+    )) {
+      return { data: false, error: null };
+    }
+
+    if (p_tipo === "exercise_activity") {
+      const start = Date.parse(p_window_start);
+      const end = Date.parse(p_window_end);
+      const sentToday = rows.filter((row) =>
+        row.user_id === p_user_id &&
+        row.tipo === p_tipo &&
+        Date.parse(row.enviado_em) >= start &&
+        Date.parse(row.enviado_em) < end
+      ).length;
+      if (sentToday >= p_daily_limit) return { data: false, error: null };
+    }
+
+    rows.push({
+      user_id: p_user_id,
+      tipo: p_tipo,
+      variante: p_variante,
+      enviado_em: new Date().toISOString(),
+      dedupe_key: p_dedupe_key,
+    });
+    return { data: true, error: null };
+  }
+
   rpc(fnName, args = {}) {
     this.rpcCalls = this.rpcCalls || [];
     this.rpcCalls.push({ fnName, args });
@@ -842,8 +1003,23 @@ export class FakeSupabase {
     if (fnName === "list_push_devices") {
       return Promise.resolve(this.listPushDevices());
     }
+    if (fnName === "get_weekly_ranking") {
+      return Promise.resolve(this.getWeeklyRanking(args));
+    }
     if (fnName === "mark_app_installed") {
       return Promise.resolve(this.markAppInstalled(args));
+    }
+    if (fnName === "register_study_activity") {
+      return Promise.resolve(this.registerStudyActivity(args));
+    }
+    if (fnName === "register_study_started") {
+      return Promise.resolve(this.registerStudyStarted(args));
+    }
+    if (fnName === "enqueue_exercise_completed") {
+      return Promise.resolve(this.enqueueExerciseCompleted(args));
+    }
+    if (fnName === "claim_notification_delivery") {
+      return Promise.resolve(this.claimNotificationDelivery(args));
     }
     if (fnName !== "link_legacy_profile") {
       return Promise.resolve({ data: null, error: postgrestError(`unknown function ${fnName}`, "42883") });
@@ -909,6 +1085,8 @@ export class FakeSupabase {
       "community_enabled",
       "comments_enabled",
       "reminders_enabled",
+      "study_activity_enabled",
+      "exercise_activity_enabled",
     ]) {
       if (key in patch && typeof patch[key] !== "boolean") {
         return fail(`Valor inválido para ${key}.`, "22023");
@@ -937,6 +1115,92 @@ export class FakeSupabase {
     else rows.push(next);
 
     return this.getPushPreferences();
+  }
+
+  /**
+   * Mirror of public.get_weekly_ranking (migrations 012 + 017 + 027).
+   *
+   * Calcula pontos por aulas completadas esta semana (10 pts) + streak (2 pts),
+   * com empates desfechados por primeira aula da semana e data de registo.
+   * Devolve username/photo_url/has_public_profile para a pagina de
+   * ranking poder exibir avatar e ligar ao perfil.
+   */
+  getWeeklyRanking({ p_limit: limitArg = 10 } = {}) {
+    const uid = this.currentUserId();
+    const now = new Date();
+    const day = (now.getUTCDay() + 6) % 7;
+    const weekStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - day));
+    const weekStartMs = weekStart.getTime();
+    const currentProfileId = this.resolveProfileId(uid);
+
+    const rows = this.db.profiles
+      .filter((p) => p.is_public || p.id === currentProfileId || p.auth_user_id === uid)
+      .map((p) => {
+        const completedThisWeek = (this.db.lesson_progress || [])
+          .filter((lp) => lp.user_id === p.id && lp.completed)
+          .filter((lp) => new Date(lp.completed_at).getTime() >= weekStartMs)
+          .map((lp) => lp.lesson_id);
+        const lessonsCompleted = new Set(completedThisWeek).size;
+        const streak = Number(p.streak) || 0;
+        const points = lessonsCompleted * 10 + streak * 2;
+        const firstCompletionAt = (this.db.lesson_progress || [])
+          .filter((lp) => lp.user_id === p.id && lp.completed && new Date(lp.completed_at).getTime() >= weekStartMs)
+          .map((lp) => new Date(lp.completed_at).getTime())
+          .sort((a, b) => a - b)[0] ?? null;
+        return {
+          id: p.id,
+          name: p.name,
+          username: p.username,
+          photo_url: p.photo_url,
+          lessonsCompleted,
+          streak,
+          points,
+          firstCompletionAt,
+          createdAt: p.created_at ? new Date(p.created_at).getTime() : 0,
+          isCurrentUser: p.id === currentProfileId || p.auth_user_id === uid,
+          hasName: !this.isIncompleteProfileName(p.name),
+          hasPublicProfile: !this.isIncompleteProfileName(p.name) && Boolean(p.is_public),
+        };
+      })
+      .sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        if (b.streak !== a.streak) return b.streak - a.streak;
+        const af = a.firstCompletionAt ?? Infinity;
+        const bf = b.firstCompletionAt ?? Infinity;
+        if (af !== bf) return af - bf;
+        return a.createdAt - b.createdAt;
+      });
+
+    const ranked = rows.map((r, i) => ({ ...r, rank: i + 1 }));
+    const limit = Math.max(1, Math.min(Number(limitArg) || 10, 100));
+    const selected = ranked.filter((r) => r.rank <= limit || r.isCurrentUser);
+
+    return {
+      data: selected.map((r) => ({
+        rank: r.rank,
+        name: r.hasName ? r.name : 'Aluno anonimo',
+        username: r.username,
+        photo_url: r.photo_url,
+        lessons_completed: r.lessonsCompleted,
+        streak: r.streak,
+        points: r.points,
+        is_current_user: r.isCurrentUser,
+        has_public_profile: r.hasPublicProfile,
+      })),
+      error: null,
+    };
+  }
+
+  /**
+   * Mirror of public.is_incomplete_profile_name (migration 017).
+   * name null, vazio/s\u00f3 espa\u00e7os, ou igual ao default hist\u00f3rico
+   * 'Aluno WebStart' (case-insensitive, espa\u00e7os colapsados).
+   */
+  isIncompleteProfileName(name) {
+    if (name === null || name === undefined) return true;
+    const normalized = String(name).trim().replace(/\s+/g, ' ');
+    if (normalized === '') return true;
+    return normalized.toLowerCase() === 'aluno webstart';
   }
 
   /**

@@ -45,6 +45,10 @@ export async function loadTrailProgressService() {
   return import("../services/trailProgressService.js");
 }
 
+export async function loadStreakService() {
+  return import("../services/streakService.js");
+}
+
 /** Loads AuthProvider + ProgressProvider + the guards in one go. */
 export async function loadAppModules() {
   const [authContext, progressContext, userService, learningProfileService, authService, progressService] =

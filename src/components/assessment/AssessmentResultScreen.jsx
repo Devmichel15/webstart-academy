@@ -11,12 +11,10 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
     .map((id) => allTrails.find((t) => t.id === id))
     .filter(Boolean)
 
-  const firstTrail = recommendedTrailObjects[0]
-
   return (
-    <div className="relative min-h-screen w-full flex flex-col items-center justify-center px-4 py-12 bg-gradient-to-br from-brand-950 via-brand-900 to-brand-950 overflow-hidden selection:bg-accent selection:text-white">
+    <div className="relative min-h-screen w-full flex flex-col items-center justify-center px-4 py-12 bg-gradient-to-br from-brand-950 via-brand-900 to-brand-950 overflow-hidden selection:bg-brand-500 selection:text-white">
       {/* Background glow — same as all other screens */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, y: 25 }}
@@ -25,7 +23,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
         className="relative z-10 max-w-lg w-full flex flex-col items-center text-center my-auto"
       >
         {/* Archetype Badge — same pill style as intro badge */}
-        <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-strong bg-elevated px-3.5 py-1 text-xs font-bold text-accent uppercase tracking-wider mb-5">
+        <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-strong bg-elevated px-3.5 py-1 text-xs font-bold text-brand-600 dark:text-brand-300 uppercase tracking-wider mb-5">
           <UserCheck className="w-4 h-4" />
           <span>Perfil Identificado: {archetype}</span>
         </div>
@@ -33,7 +31,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
         {/* Title */}
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-primary mb-4 leading-tight">
           Seu Plano Personalizado{' '}
-          <span className="text-accent">está Pronto.</span>
+          <span className="text-brand-600 dark:text-brand-300">está Pronto.</span>
         </h1>
 
         {/* AI Summary Card — brutal-card */}
@@ -42,7 +40,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
             "{roadmap?.aiSummary || archetypeDesc}"
           </p>
           {roadmap?.welcomeMessage && (
-            <p className="text-accent text-xs sm:text-sm font-bold italic border-t border-strong pt-3">
+            <p className="text-brand-600 dark:text-brand-300 text-xs sm:text-sm font-bold italic border-t border-strong pt-3">
               — {roadmap.welcomeMessage}
             </p>
           )}
@@ -55,7 +53,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
               Trilhas Recomendadas
             </h3>
             {roadmap?.estimatedWeeks && (
-              <span className="inline-flex items-center gap-1.5 text-xs text-accent font-bold bg-accent-soft px-2.5 py-1 rounded-lg border border-strong">
+              <span className="inline-flex items-center gap-1.5 text-xs text-brand-600 dark:text-brand-300 font-bold bg-brand-50 dark:bg-brand-900/40 px-2.5 py-1 rounded-lg border border-strong">
                 <Clock className="w-3.5 h-3.5" />
                 ~{roadmap.estimatedWeeks} semanas
               </span>
@@ -71,7 +69,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
                   key={trail.id}
                   className={`p-4 rounded-xl border-3 flex items-center justify-between gap-4 transition-all ${
                     isFirst
-                      ? 'bg-accent-soft border-accent shadow-brutal-sm'
+                      ? 'bg-brand-50 dark:bg-brand-900/40 border-brand-500 shadow-brutal-sm'
                       : 'brutal-card'
                   }`}
                 >
@@ -79,7 +77,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs border-2 ${
                         isFirst
-                          ? 'bg-accent text-white border-accent'
+                          ? 'bg-brand-500 text-white border-brand-500'
                           : 'bg-elevated text-muted border-strong'
                       }`}
                     >
@@ -89,7 +87,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-black text-sm sm:text-base text-primary">{trail.title}</span>
                         {isFirst && (
-                          <span className="px-2 py-0.5 rounded-full bg-accent text-white text-[10px] font-bold uppercase">
+                          <span className="px-2 py-0.5 rounded-full bg-brand-500 text-white text-[10px] font-bold uppercase">
                             Comece aqui
                           </span>
                         )}
@@ -99,7 +97,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
                   </div>
 
                   <CheckCircle2
-                    className={`w-5 h-5 shrink-0 ${isFirst ? 'text-accent' : 'text-muted'}`}
+                    className={`w-5 h-5 shrink-0 ${isFirst ? 'text-brand-600 dark:text-brand-300' : 'text-muted'}`}
                   />
                 </div>
               )

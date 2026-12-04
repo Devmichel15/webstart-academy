@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Sparkles } from 'lucide-react'
 
 export function AuthLayout({ title, subtitle, children }) {
   return (
@@ -14,7 +13,7 @@ export function AuthLayout({ title, subtitle, children }) {
           <p className="mt-2 text-sm text-brand-700 dark:text-brand-300">{subtitle}</p>
         </div>
 
-        <div className="rounded-2xl border-3 border-brand-800 bg-white p-6 shadow-[6px_6px_0_0_#064e3b] dark:border-brand-400 dark:bg-brand-900 dark:shadow-[6px_6px_0_0_#34d399]">
+        <div className="rounded-2xl border-3 border-brand-800 bg-white p-6 shadow-brand-lg dark:border-brand-400 dark:bg-brand-900">
           {children}
         </div>
 

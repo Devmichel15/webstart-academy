@@ -13,9 +13,9 @@ export function AssessmentProgressBar({ currentStep, totalSteps }) {
             <div
               className={`h-full w-full transition-all duration-500 rounded-full ${
                 isCompleted
-                  ? 'bg-accent'
+                  ? 'bg-brand-500'
                   : isCurrent
-                  ? 'bg-accent/50 animate-pulse'
+                  ? 'bg-brand-500/50 animate-pulse'
                   : 'bg-transparent'
               }`}
             />

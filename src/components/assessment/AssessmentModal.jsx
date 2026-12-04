@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Sparkles, X, ArrowRight, Clock } from 'lucide-react'
@@ -6,11 +5,6 @@ import { Button } from '../ui/Button.jsx'
 
 export function AssessmentModal({ isOpen, onClose }) {
   const navigate = useNavigate()
-  const [visible, setVisible] = useState(isOpen)
-
-  useEffect(() => {
-    setVisible(isOpen)
-  }, [isOpen])
 
   const handleStartNow = () => {
     sessionStorage.setItem('assessment_modal_dismissed', 'true')
@@ -23,7 +17,7 @@ export function AssessmentModal({ isOpen, onClose }) {
     onClose()
   }
 
-  if (!visible) return null
+  if (!isOpen) return null
 
   return (
     <AnimatePresence>

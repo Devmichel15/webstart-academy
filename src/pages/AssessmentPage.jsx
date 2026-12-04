@@ -94,9 +94,9 @@ export default function AssessmentPage() {
         navigate(`/aula/${firstStep.lessonId}`)
       }
     } else if (firstStep?.courseId) {
-      navigate(`/trilhas/${firstStep.courseId}`)
+      navigate(`/cursos/${firstStep.courseId}`)
     } else {
-      navigate('/trilhas')
+      navigate('/cursos')
     }
   }
 

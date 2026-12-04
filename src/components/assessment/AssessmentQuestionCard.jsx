@@ -47,7 +47,7 @@ export function AssessmentQuestionCard({ question, selectedValue, onSelect }) {
               onClick={() => handleCardClick(option.value)}
               className={`relative text-left p-4 rounded-xl border-3 transition-all duration-200 flex items-start gap-3.5 cursor-pointer ${
                 isSelected
-                  ? 'bg-accent-soft border-accent shadow-brutal text-primary'
+                  ? 'bg-brand-50 dark:bg-brand-900/40 border-brand-500 shadow-brutal text-primary'
                   : 'brutal-card hover:bg-surface-hover hover:-translate-x-px hover:-translate-y-px hover:shadow-brutal text-primary'
               }`}
             >
@@ -55,7 +55,7 @@ export function AssessmentQuestionCard({ question, selectedValue, onSelect }) {
               <div
                 className={`p-2 rounded-lg transition-colors shrink-0 mt-0.5 ${
                   isSelected
-                    ? 'bg-accent text-white'
+                    ? 'bg-brand-500 text-white'
                     : 'bg-elevated text-muted'
                 }`}
               >
@@ -70,7 +70,7 @@ export function AssessmentQuestionCard({ question, selectedValue, onSelect }) {
 
               {/* Selected indicator dot */}
               {isSelected && (
-                <div className="w-2.5 h-2.5 rounded-full bg-accent shrink-0 mt-1.5" />
+                <div className="w-2.5 h-2.5 rounded-full bg-brand-500 shrink-0 mt-1.5" />
               )}
             </motion.button>
           )
@@ -86,7 +86,7 @@ export function AssessmentQuestionCard({ question, selectedValue, onSelect }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="px-4 py-2 rounded-xl bg-accent-soft border border-accent/30 text-secondary text-xs sm:text-sm font-semibold text-center"
+              className="px-4 py-2 rounded-xl bg-brand-50 dark:bg-brand-900/40 border border-brand-500/30 text-secondary text-xs sm:text-sm font-semibold text-center"
             >
               {microtext}
             </motion.div>

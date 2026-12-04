@@ -49,7 +49,7 @@ export function AssessmentFlow({ onComplete }) {
   return (
     <div className="relative min-h-screen w-full flex flex-col items-center justify-between px-4 py-6 bg-gradient-to-br from-brand-950 via-brand-900 to-brand-950 overflow-hidden select-none">
       {/* Shared background glow — same as intro */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Top Bar — constrained to same max-w as content */}
       <header className="relative z-10 w-full max-w-lg flex items-center gap-4 pt-2">
