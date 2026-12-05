@@ -98,6 +98,33 @@ describe('integração do novo onboarding e plano', () => {
     })).rejects.toThrow('Valor inválido para "nivel"')
   })
 
+  it('grava um curso válido e preserva null para onboarding antigo', async () => {
+    const onboardingService = await import('../services/onboardingService.js')
+    await onboardingService.saveOnboardingProgress(AUTH_UID, {
+      curso_escolhido: 'react',
+      status: 'in_progress',
+      passo_atual: 4,
+    })
+
+    let row = await onboardingService.getOnboardingStatus(AUTH_UID)
+    expect(row.curso_escolhido).toBe('react')
+
+    await expect(onboardingService.saveOnboardingProgress(AUTH_UID, {
+      curso_escolhido: 'mobile',
+      status: 'in_progress',
+      passo_atual: 4,
+    })).rejects.toThrow('Curso não disponível no catálogo: mobile.')
+
+    await onboardingService.saveOnboardingProgress(AUTH_UID, {
+      curso_escolhido: null,
+      status: 'completed',
+      passo_atual: 9,
+    })
+    row = await onboardingService.getOnboardingStatus(AUTH_UID)
+    expect(row.curso_escolhido).toBeNull()
+    expect(row.status).toBe('completed')
+  })
+
   it('guarda um plano persistido com dias e itens', async () => {
     const planService = await import('../services/studyPlanService.js')
     const onboardingService = await import('../services/onboardingService.js')

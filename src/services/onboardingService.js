@@ -1,7 +1,9 @@
 import { supabase } from '../lib/supabase.js'
 import { resolveProfileId } from './userService.js'
+import { getSelectableCourses } from '../data/courseCategories.js'
 
 const TEXT_ARRAY_COLUMNS = ['bloqueios']
+const SELECTABLE_COURSE_IDS = new Set(getSelectableCourses().map((course) => course.id))
 
 const CHECK_CONSTRAINTS = {
   objetivo: {
@@ -63,9 +65,16 @@ function normalizeProgress(progress) {
 
   if (Object.prototype.hasOwnProperty.call(normalized, 'passo_atual')) {
     const value = normalized.passo_atual
-    if (!Number.isInteger(value) || value < 1 || value > 8) {
-      throw new Error('O passo atual tem de ser um número inteiro entre 1 e 8.')
+    if (!Number.isInteger(value) || value < 1 || value > 9) {
+      throw new Error('O passo atual tem de ser um número inteiro entre 1 e 9.')
     }
+  }
+
+  if (
+    normalized.curso_escolhido != null &&
+    !SELECTABLE_COURSE_IDS.has(normalized.curso_escolhido)
+  ) {
+    throw new Error(`Curso não disponível no catálogo: ${String(normalized.curso_escolhido)}.`)
   }
 
   return normalized

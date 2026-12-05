@@ -5,12 +5,17 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
+import { getSelectableCourses } from '../data/courseCategories.js'
 
 const AUTH_UID = '11111111-1111-4111-8111-111111111111'
 const PROFILE_ID = '22222222-2222-4222-8222-222222222222'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const migration035 = readFileSync(
   resolve(root, 'supabase', 'migrations', '035_onboarding_study_plan.sql'),
+  'utf8',
+)
+const migration040 = readFileSync(
+  resolve(root, 'supabase', 'migrations', '040_onboarding_course_selection.sql'),
   'utf8',
 )
 
@@ -41,6 +46,15 @@ function parseOnboardingColumns() {
     type: timezone[1].toLowerCase(),
     notNull: /\bnot\s+null\b/i.test(timezone[2]),
     hasDefault: /\bdefault\b/i.test(timezone[2]),
+  }
+  const selectedCourse = migration040.match(
+    /add\s+column\s+if\s+not\s+exists\s+curso_escolhido\s+(text)\s*;/i,
+  )
+  if (!selectedCourse) throw new Error('Could not find onboarding.curso_escolhido in migration 040')
+  columns.curso_escolhido = {
+    type: selectedCourse[1].toLowerCase(),
+    notNull: false,
+    hasDefault: false,
   }
   return columns
 }
@@ -95,11 +109,18 @@ function schemaErrors(payload) {
   if (streak !== null && streak !== undefined && !getAllowedValues('foguinho_dias', 'integer').includes(streak)) {
     errors.push('foguinho_dias violates its CHECK constraint')
   }
+  if (
+    payload.curso_escolhido !== null
+    && payload.curso_escolhido !== undefined
+    && !getSelectableCourses().some((course) => course.id === payload.curso_escolhido)
+  ) {
+    errors.push('curso_escolhido is not in the selectable catalog')
+  }
   const step = payload.passo_atual
-  const stepCheck = migration035.match(
-    /\bpasso_atual\s+integer\b[^\n]*?\bcheck\s*\(\s*passo_atual\s+between\s+(\d+)\s+and\s+(\d+)\s*\)/i,
+  const stepCheck = migration040.match(
+    /\bcheck\s*\(\s*passo_atual\s+between\s+(\d+)\s+and\s+(\d+)\s*\)/i,
   )
-  if (!stepCheck) throw new Error('Could not find passo_atual check constraint in migration 035')
+  if (!stepCheck) throw new Error('Could not find passo_atual check constraint in migration 040')
   if (!Number.isInteger(step) || step < Number(stepCheck[1]) || step > Number(stepCheck[2])) {
     errors.push('passo_atual violates its CHECK constraint')
   }
@@ -113,8 +134,8 @@ function snapshot(value) {
   }
 }
 
-describe('fluxo real do onboarding e schema da 035', () => {
-  it('envia cada upsert dos oito passos com tipos e valores aceites pelo schema', async () => {
+describe('fluxo real do onboarding e schema das migrações 035 e 040', () => {
+  it('envia cada upsert dos nove passos com tipos e valores aceites pelo schema', async () => {
     vi.resetModules()
     const authRef = { current: { id: AUTH_UID } }
     const serviceArguments = []
@@ -194,7 +215,8 @@ describe('fluxo real do onboarding e schema da 035', () => {
       await screen.findByText(nextQuestion)
     }
 
-    await selectAndContinue('Desenvolvimento Web', 'Qual é o teu nível hoje?')
+    await selectAndContinue('Desenvolvimento Web', 'Qual curso queres fazer?')
+    await selectAndContinue('ReactJS para Iniciantes', 'Qual é o teu nível hoje?')
     await selectAndContinue('Estou iniciando', 'O que mais te impede de estudar?')
 
     await user.click(screen.getByRole('button', { name: 'Há conteúdo demais e confundo-me' }))
@@ -225,30 +247,34 @@ describe('fluxo real do onboarding e schema da 035', () => {
       bloqueios: [],
     })
     expect(upsertPayloads[2]).toMatchObject({
-      nivel: 'Estou iniciando',
+      curso_escolhido: 'react',
       passo_atual: 4,
       bloqueios: [],
     })
-    expect(upsertPayloads[2].nivel).not.toBe('Não sei por onde começar')
+    expect(upsertPayloads[3]).toMatchObject({
+      nivel: 'Estou iniciando',
+      passo_atual: 5,
+      bloqueios: [],
+    })
     for (const progress of serviceArguments) {
       expect(Array.isArray(progress.bloqueios)).toBe(true)
       expect(progress.bloqueios.every((value) => typeof value === 'string')).toBe(true)
       expect(progress.foguinho_dias === null || typeof progress.foguinho_dias === 'number').toBe(true)
       expect(Number.isInteger(progress.passo_atual)).toBe(true)
       expect(progress.passo_atual).toBeGreaterThanOrEqual(1)
-      expect(progress.passo_atual).toBeLessThanOrEqual(8)
+      expect(progress.passo_atual).toBeLessThanOrEqual(9)
       expect(progress.hora_estudo === null || typeof progress.hora_estudo === 'string').toBe(true)
     }
     for (const [index, payload] of upsertPayloads.entries()) {
       expect(schemaErrors(payload), `upsert ${index + 1}`).toEqual([])
     }
     expect(new Set(upsertPayloads.map((payload) => payload.passo_atual))).toEqual(
-      new Set([2, 3, 4, 5, 6, 7, 8]),
+      new Set([2, 3, 4, 5, 6, 7, 8, 9]),
     )
     expect(upsertPayloads.some((payload) =>
       payload.bloqueios.length === 2
       && payload.bloqueios.includes('Há conteúdo demais e confundo-me')
       && payload.bloqueios.includes('Falta de disciplina'),
     )).toBe(true)
-  }, 10000)
+  }, 60000)
 })

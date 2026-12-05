@@ -1,4 +1,5 @@
 import { allVideoLessons } from '../data/lessons/index.js'
+import { getSelectableCourses } from '../data/courseCategories.js'
 import { DEFAULT_LESSON_DURATION_MINUTES, durationToMinutes } from './duration.js'
 
 export const WEB_COURSE_ORDER = [
@@ -26,7 +27,7 @@ export function getBeginnerStartIndex(nivel) {
 function uniqueVideos() {
   const seen = new Set()
   return allVideoLessons.filter((lesson) => {
-    if (!WEB_COURSE_ORDER.includes(lesson.courseId) || seen.has(lesson.id)) return false
+    if (seen.has(lesson.id)) return false
     seen.add(lesson.id)
     return true
   })
@@ -36,7 +37,16 @@ export function generateStudyPlan(onboarding) {
   const durationDays = Number(onboarding.foguinho_dias)
   const videosPerDay = getPlanVideosPerDay(onboarding.tempo_diario)
   const startIndex = getBeginnerStartIndex(onboarding.nivel)
-  const orderedCourses = WEB_COURSE_ORDER.slice(startIndex)
+  const selectedCourseId = onboarding.curso_escolhido || null
+  const orderedCourses = selectedCourseId
+    ? [selectedCourseId]
+    : WEB_COURSE_ORDER.slice(startIndex)
+  if (
+    selectedCourseId &&
+    !getSelectableCourses().some((course) => course.id === selectedCourseId)
+  ) {
+    throw new Error(`Curso não disponível no catálogo: ${selectedCourseId}.`)
+  }
 
   const available = uniqueVideos()
   const selectedCatalog = orderedCourses.flatMap((courseId) =>

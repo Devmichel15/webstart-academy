@@ -46,6 +46,36 @@ describe('gerador determinístico do plano de estudos', () => {
     expect(new Set(videoIds).size).toBe(videoIds.length)
   })
 
+  it('limita as aulas ao curso principal escolhido', () => {
+    for (const curso_escolhido of ['react', 'php', 'sql-intensive']) {
+      const plan = generateStudyPlan({
+        objetivo: 'Desenvolvimento Web',
+        nivel: 'Nunca programei antes',
+        tempo_diario: '1 hora',
+        foguinho_dias: 14,
+        curso_escolhido,
+      })
+      const videoItems = plan.days
+        .flatMap((day) => day.items)
+        .filter((item) => item.type === 'video')
+
+      expect(videoItems.length).toBeGreaterThan(0)
+      expect(videoItems.every((item) => item.courseId === curso_escolhido)).toBe(true)
+    }
+  })
+
+  it('mantém o plano atual quando curso_escolhido é null ou ausente', () => {
+    const onboarding = {
+      nivel: 'Nunca programei antes',
+      tempo_diario: 'Até 30 minutos',
+      foguinho_dias: 7,
+    }
+
+    expect(generateStudyPlan({ ...onboarding, curso_escolhido: null })).toEqual(
+      generateStudyPlan(onboarding),
+    )
+  })
+
   it('marca em expansão quando o catálogo não cobre os dias', () => {
     const plan = generateStudyPlan({
       objetivo: 'Desenvolvimento Web',

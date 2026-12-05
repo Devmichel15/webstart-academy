@@ -75,7 +75,7 @@ describe('erros ao guardar o onboarding', () => {
     expect((await screen.findByRole('alert')).textContent).toContain(
       'Não foi possível guardar a tua resposta.',
     )
-    expect(screen.getByText('Passo 1 de 8')).toBeTruthy()
+    expect(screen.getByText('Passo 1 de 9')).toBeTruthy()
     expect(upsertPayloads).toHaveLength(1)
     expect(upsertError.code).toBe('22P02')
     expect(consoleError).toHaveBeenCalledWith(JSON.stringify(upsertError, null, 2))
@@ -86,9 +86,52 @@ describe('erros ao guardar o onboarding', () => {
     })
     await user.click(screen.getByRole('button', { name: 'Continuar' }))
 
-    expect(await screen.findByText('Passo 2 de 8')).toBeTruthy()
+    expect(await screen.findByText('Passo 2 de 9')).toBeTruthy()
     expect(upsertPayloads).toHaveLength(2)
     expect(upsertError).toBeNull()
     consoleError.mockRestore()
+  }, 10000)
+
+  it('não exige curso escolhido a utilizadores que já concluíram o onboarding', async () => {
+    vi.resetModules()
+    vi.doMock('../contexts/AuthContext.jsx', () => ({
+      useAuthContext: () => ({ user: { id: AUTH_UID } }),
+    }))
+    vi.doMock('../services/onboardingService.js', () => ({
+      getOnboardingStatus: vi.fn(async () => ({
+        status: 'completed',
+        passo_atual: 8,
+        display_name: 'Maria',
+        objetivo: 'Desenvolvimento Web',
+        curso_escolhido: null,
+        nivel: 'Estou iniciando',
+        bloqueios: [],
+        tempo_diario: '1 hora',
+        hora_estudo: '18:00',
+        foguinho_dias: 14,
+      })),
+      saveOnboardingProgress: vi.fn(),
+    }))
+    vi.doMock('../services/learningProfileService.js', () => ({
+      getAssessmentStatus: vi.fn(async () => false),
+    }))
+    vi.doMock('../services/studyPlanService.js', () => ({
+      getStudyPlan: vi.fn(async () => null),
+      generateAndSaveStudyPlan: vi.fn(),
+    }))
+
+    const { default: Onboarding } = await import('../pages/Onboarding.jsx')
+    render(
+      <MemoryRouter initialEntries={['/onboarding']}>
+        <Routes>
+          <Route path="/onboarding" element={<Onboarding />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    expect(await screen.findByText('Passo 9 de 9')).toBeTruthy()
+    expect(screen.queryByText('Qual curso queres fazer?')).toBeNull()
+    expect(screen.getByText('Não definido')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Gerar o meu plano' })).toBeTruthy()
   })
 })

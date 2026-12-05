@@ -9,11 +9,13 @@ import { getAssessmentStatus } from '../services/learningProfileService.js'
 import { getOnboardingStatus, saveOnboardingProgress } from '../services/onboardingService.js'
 import { generateAndSaveStudyPlan, getStudyPlan } from '../services/studyPlanService.js'
 import { getLessonById } from '../data/lessons/index.js'
+import { getSelectableCourses } from '../data/courseCategories.js'
 import { ONBOARDING_RULE_OPTIONS } from '../utils/onboardingRuleOptions.js'
 
 const STEPS = [
   { title: 'Como queres que te chamemos?', description: 'Dá um nome à tua nova rotina de estudos.' },
   { title: 'O que queres aprender?', description: 'Escolhe a direção principal do teu plano.' },
+  { title: 'Qual curso queres fazer?', description: 'Escolhe o teu curso principal.' },
   { title: 'Qual é o teu nível hoje?', description: 'Vamos ajustar o ponto de partida.' },
   { title: 'O que mais te impede de estudar?', description: 'Escolhe todas as opções que se aplicam.' },
   { title: 'Quanto tempo tens por dia?', description: 'Um plano possível é melhor que um plano perfeito.' },
@@ -22,17 +24,30 @@ const STEPS = [
   { title: 'O teu plano está pronto para nascer', description: 'Confirma as escolhas antes de gerar.' },
 ]
 
+const selectableCourses = getSelectableCourses()
+const asOptions = (values) => values.map((value) => ({ value, label: value }))
+
 const QUESTIONS = {
-  2: { column: 'objetivo', options: ONBOARDING_RULE_OPTIONS.objetivo },
-  3: { column: 'nivel', options: ONBOARDING_RULE_OPTIONS.nivel },
-  4: {
+  2: { column: 'objetivo', options: asOptions(ONBOARDING_RULE_OPTIONS.objetivo) },
+  3: {
+    column: 'curso_escolhido',
+    options: selectableCourses.map(({ id, title }) => ({ value: id, label: title })),
+  },
+  4: { column: 'nivel', options: asOptions(ONBOARDING_RULE_OPTIONS.nivel) },
+  5: {
     column: 'bloqueios',
     multiple: true,
-    options: ['Não sei por onde começar', 'Há conteúdo demais e confundo-me', 'Falta de disciplina', 'Ninguém me orienta', 'Internet/dados', 'Falta de tempo', 'Conteúdo muito difícil de entender'],
+    options: asOptions(['Não sei por onde começar', 'Há conteúdo demais e confundo-me', 'Falta de disciplina', 'Ninguém me orienta', 'Internet/dados', 'Falta de tempo', 'Conteúdo muito difícil de entender']),
   },
-  5: { column: 'tempo_diario', options: ONBOARDING_RULE_OPTIONS.tempo_diario },
-  6: { column: 'hora_estudo', options: ['07:00', '12:00', '18:00', '20:00', '21:30'] },
-  7: { column: 'foguinho_dias', options: ONBOARDING_RULE_OPTIONS.foguinho_dias },
+  6: { column: 'tempo_diario', options: asOptions(ONBOARDING_RULE_OPTIONS.tempo_diario) },
+  7: { column: 'hora_estudo', options: asOptions(['07:00', '12:00', '18:00', '20:00', '21:30']) },
+  8: {
+    column: 'foguinho_dias',
+    options: ONBOARDING_RULE_OPTIONS.foguinho_dias.map((value) => ({
+      value,
+      label: `${value} dias`,
+    })),
+  },
 }
 
 const LOADING_STEPS = [
@@ -50,10 +65,12 @@ export default function Onboarding() {
   const [loadingStep, setLoadingStep] = useState(0)
   const [plan, setPlan] = useState(null)
   const [hasExistingAccount, setHasExistingAccount] = useState(false)
+  const [wasOnboardingCompleted, setWasOnboardingCompleted] = useState(false)
   const [saveError, setSaveError] = useState('')
   const [answers, setAnswers] = useState({
     display_name: '',
     objetivo: '',
+    curso_escolhido: '',
     nivel: '',
     bloqueios: [],
     tempo_diario: '',
@@ -77,17 +94,25 @@ export default function Onboarding() {
         return
       }
       if (row) {
+        setWasOnboardingCompleted(row.status === 'completed')
         const blockers = row.bloqueios
         setAnswers({
           display_name: row.display_name || '',
           objetivo: row.objetivo || '',
+          curso_escolhido: row.curso_escolhido || '',
           nivel: row.nivel || '',
           bloqueios: Array.isArray(blockers) ? blockers : (blockers ? [blockers] : []),
           tempo_diario: row.tempo_diario || '',
           hora_estudo: row.hora_estudo || '',
           foguinho_dias: row.foguinho_dias || null,
         })
-        setStep(Math.min(Math.max(row.passo_atual || 1, 1), 8))
+        if (row.status === 'completed') {
+          setStep(STEPS.length)
+        } else if (!row.curso_escolhido) {
+          setStep(3)
+        } else {
+          setStep(Math.min(Math.max(row.passo_atual || 1, 1), STEPS.length))
+        }
       }
       setHasExistingAccount(Boolean(assessmentCompleted))
       setLoading(false)
@@ -108,6 +133,7 @@ export default function Onboarding() {
 
   const current = STEPS[step - 1]
   const question = QUESTIONS[step]
+  const selectedCourse = selectableCourses.find((course) => course.id === answers.curso_escolhido)
   const progress = (step / STEPS.length) * 100
 
   const canContinue = useMemo(() => {
@@ -165,7 +191,7 @@ export default function Onboarding() {
 
   async function continueStep() {
     if (!canContinue) return
-    const nextStep = Math.min(step + 1, 8)
+    const nextStep = Math.min(step + 1, STEPS.length)
     const saved = await persist(answers, nextStep)
     if (!saved) return
     setStep(nextStep)
@@ -173,18 +199,23 @@ export default function Onboarding() {
 
   async function generatePlan() {
     if (!user?.id) return
+    if (!answers.curso_escolhido && !wasOnboardingCompleted) {
+      setStep(3)
+      setSaveError('Escolhe um curso principal para continuares.')
+      return
+    }
     setGenerating(true)
     setLoadingStep(0)
     setSaveError('')
     try {
-      const saved = await persist({ ...answers }, 8)
+      const saved = await persist({ ...answers }, STEPS.length)
       if (!saved) return
       await new Promise((resolve) => window.setTimeout(resolve, 2100))
 
       const completed = await saveOnboardingProgress(user.id, {
         ...answers,
         status: 'completed',
-        passo_atual: 8,
+        passo_atual: STEPS.length,
         completed_at: new Date().toISOString(),
       })
       if (!completed) throw new Error('Não foi possível concluir o onboarding.')
@@ -216,7 +247,7 @@ export default function Onboarding() {
             <p className="mb-2 text-sm font-bold uppercase tracking-widest text-secondary">Plano gerado</p>
             <h1 className="text-3xl font-black sm:text-5xl">Olá, {answers.display_name}</h1>
             <p className="mt-3 text-secondary">
-              Tens um plano de {plan.foguinho_dias} dias para Desenvolvimento Web.
+              Tens um plano de {plan.foguinho_dias} dias para {selectedCourse?.title || 'Desenvolvimento Web'}.
             </p>
           </motion.div>
           <div className="mt-8 space-y-3">
@@ -326,18 +357,18 @@ export default function Onboarding() {
                   </div>
                 )}
 
-                {step >= 2 && step <= 7 && (
+                {step >= 2 && step <= 8 && (
                   <div className="ml-13 flex flex-wrap gap-2">
                     {question.options.map((option) => {
                       const selected = question.multiple
-                        ? answers[question.column].includes(option)
-                        : answers[question.column] === option
+                        ? answers[question.column].includes(option.value)
+                        : answers[question.column] === option.value
                       return (
                         <button
-                          key={String(option)}
+                          key={String(option.value)}
                           type="button"
                           disabled={saving}
-                          onClick={() => choose(step, option)}
+                          onClick={() => choose(step, option.value)}
                           aria-pressed={selected}
                           className={`rounded-lg border-3 px-4 py-3 text-left text-sm font-bold transition ${
                             selected
@@ -345,9 +376,9 @@ export default function Onboarding() {
                               : 'border-strong bg-surface text-primary shadow-hard-sm hover:bg-surface-hover'
                           }`}
                         >
-                          {step === 7 ? `${option} dias` : option}
-                          {step === 2 && option === 'Dev mobile' && <span className="ml-2 text-xs opacity-80">Em breve</span>}
-                          {step === 2 && option === 'Cibersegurança' && <span className="ml-2 text-xs opacity-80">Em breve</span>}
+                          {option.label}
+                          {step === 2 && option.value === 'Dev mobile' && <span className="ml-2 text-xs opacity-80">Em breve</span>}
+                          {step === 2 && option.value === 'Cibersegurança' && <span className="ml-2 text-xs opacity-80">Em breve</span>}
                         </button>
                       )
                     })}
@@ -360,10 +391,11 @@ export default function Onboarding() {
                   </p>
                 )}
 
-                {step === 8 && (
+                {step === STEPS.length && (
                   <div className="ml-13 space-y-2 rounded-xl border-3 border-strong bg-surface p-4 shadow-hard-sm">
                     <p><strong>Nome:</strong> {answers.display_name}</p>
                     <p><strong>Objetivo:</strong> {answers.objetivo}</p>
+                    <p><strong>Curso principal:</strong> {selectedCourse?.title || 'Não definido'}</p>
                     {answers.objetivo !== 'Desenvolvimento Web' && (
                       <p className="text-sm text-secondary">Mobile e Cibersegurança estão em breve. Enquanto isso, geraremos um plano de Desenvolvimento Web.</p>
                     )}
@@ -374,14 +406,14 @@ export default function Onboarding() {
                   </div>
                 )}
 
-                {step < 8 && (
+                {step < STEPS.length && (
                   <div className="ml-13 flex justify-end">
                     <Button onClick={continueStep} disabled={!canContinue || saving}>
                       {saving ? 'A guardar…' : 'Continuar'}
                     </Button>
                   </div>
                 )}
-                {step === 8 && (
+                {step === STEPS.length && (
                   <div className="ml-13 flex justify-end">
                     <Button onClick={generatePlan}>Gerar o meu plano</Button>
                   </div>

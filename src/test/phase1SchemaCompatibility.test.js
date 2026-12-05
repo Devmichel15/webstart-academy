@@ -12,7 +12,7 @@ function readPhase1Migrations() {
       const match = name.match(/^(\d{3})_.*\.sql$/)
       return match ? { name, version: Number(match[1]) } : null
     })
-    .filter((migration) => migration && (migration.version <= 36 || migration.version === 38))
+    .filter((migration) => migration && (migration.version <= 36 || migration.version === 38 || migration.version === 40))
     .sort((left, right) => left.version - right.version)
 
   return files.map((migration) => ({
@@ -94,6 +94,7 @@ describe('compatibilidade do schema da Fase 1', () => {
     expect(migrations.map(({ version }) => version)).toEqual([
       ...Array.from({ length: 36 }, (_, index) => index + 1),
       38,
+      40,
     ])
 
     const schema = schemaFromMigrations(migrations)
