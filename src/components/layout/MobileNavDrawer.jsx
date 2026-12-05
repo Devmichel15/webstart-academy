@@ -84,16 +84,16 @@ export function MobileNavDrawer({ isOpen, onClose }) {
             ref={drawerRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Menu de navegação"
+            aria-label="Menu de navega??o"
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-            className="fixed left-0 top-0 bottom-0 z-50 flex w-72 flex-col border-r border-strong bg-surface shadow-xl lg:hidden"
+            className="fixed bottom-0 left-0 top-0 z-50 flex w-72 flex-col border-r-2 border-border-strong bg-surface shadow-hard-lg lg:hidden"
           >
             <div className="flex items-center justify-between px-4 pt-4 pb-2">
               <div className="flex items-center gap-2.5">
-                <img src="/logo.svg" alt="" className="h-8 w-8" />
+                <img src="/logo.svg" alt="WebStart" className="h-8 w-8 rounded-md border-2 border-border-strong bg-brand-100" />
                 <div>
                   <p className="text-sm font-black leading-none text-primary">WebStart</p>
                   <p className="text-[10px] font-semibold text-secondary">Academy</p>
@@ -102,7 +102,7 @@ export function MobileNavDrawer({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-transparent transition hover:border-strong hover:bg-surface-hover"
+                className="flex h-10 w-10 items-center justify-center rounded-[10px] border-2 border-transparent transition hover:border-border-strong hover:bg-surface-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
                 aria-label="Fechar menu"
               >
                 <X size={20} className="text-primary" />
@@ -130,14 +130,14 @@ export function MobileNavDrawer({ isOpen, onClose }) {
                     end={to === '/'}
                     onClick={onClose}
                     className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-lg border-3 px-3 py-2.5 text-sm font-bold transition-all ${
+                      `flex min-h-11 items-center gap-3 rounded-[10px] border-2 px-3 py-2.5 text-sm font-bold transition-[transform,box-shadow,background-color,border-color] duration-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] ${
                         isActive
-                          ? 'border-strong bg-brand-500 text-white shadow-brand'
-                          : 'border-transparent text-primary hover:border-strong hover:bg-surface-hover'
+                          ? 'border-border-strong bg-lilac-soft text-primary shadow-[3px_3px_0_0_var(--shadow-color)]'
+                          : 'border-transparent text-primary hover:border-border-strong hover:bg-surface-hover'
                       }`
                     }
                   >
-                    <Icon size={18} />
+                    <Icon size={18} strokeWidth={2} aria-hidden="true" />
                     {label}
                   </NavLink>
                 )

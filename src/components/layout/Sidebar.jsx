@@ -20,9 +20,9 @@ export function UserBadge() {
     try {
       await logoutUser()
       navigate('/')
-      showSuccess('Sessão encerrada.')
+      showSuccess('Sess?o encerrada.')
     } catch (error) {
-      showError(toUserMessage(error, 'Não foi possível encerrar a sessão.'))
+      showError(toUserMessage(error, 'N?o foi poss?vel encerrar a sess?o.'))
     }
   }
 
@@ -32,9 +32,9 @@ export function UserBadge() {
     <div className="mt-auto space-y-3 border-t border pt-4">
       <div className="flex items-center gap-3 px-2">
         {photoURL ? (
-          <img src={photoURL} alt={name} className="h-10 w-10 rounded-full border-2 border-strong object-cover" />
+          <img src={photoURL} alt={name} className="h-10 w-10 rounded-full border-2 border-border-strong object-cover shadow-[2px_2px_0_0_var(--shadow-color)]" />
         ) : (
-          <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-strong bg-brand-500 text-sm font-black text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-border-strong bg-lilac-soft text-sm font-black text-primary shadow-[2px_2px_0_0_var(--shadow-color)]">
             {(name || user.email || '?').charAt(0).toUpperCase()}
           </div>
         )}
@@ -46,7 +46,7 @@ export function UserBadge() {
       <button
         type="button"
         onClick={handleLogout}
-        className="flex w-full items-center gap-2 rounded-lg border-3 border-transparent px-3 py-2 text-sm font-bold text-secondary transition hover:border-strong hover:bg-surface-hover"
+        className="flex min-h-11 w-full items-center gap-2 rounded-[10px] border-2 border-transparent px-3 py-2 text-sm font-bold text-secondary transition hover:border-border-strong hover:bg-surface-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
       >
         <LogOut size={16} />
         Sair
@@ -61,8 +61,8 @@ export function Sidebar() {
   const navItems = getNavItems(profile, fbUser)
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col border-r border-strong bg-surface text-primary lg:flex">
-      <div className="mb-8 flex items-center justify-between gap-2 px-2 pt-4">
+    <aside className="hidden w-64 shrink-0 flex-col border-r-2 border-border-strong bg-surface text-primary lg:flex">
+      <div className="mb-8 flex items-center justify-between gap-2 px-3 pt-4">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center">
             <img src="/logo.svg" alt="" />
@@ -94,14 +94,14 @@ export function Sidebar() {
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg border-3 px-3 py-2.5 text-sm font-bold transition-all ${
+                `flex min-h-11 items-center gap-3 rounded-[10px] border-2 px-3 py-2.5 text-sm font-bold transition-[transform,box-shadow,background-color,border-color] duration-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] ${
                   isActive
-                    ? 'border-strong bg-brand-500 text-white shadow-brand'
-                    : 'border-transparent text-primary hover:border-strong hover:bg-surface-hover'
+                    ? 'border-border-strong bg-lilac-soft text-primary shadow-[3px_3px_0_0_var(--shadow-color)]'
+                    : 'border-transparent text-primary hover:border-border-strong hover:bg-surface-hover'
                 }`
               }
             >
-              <Icon size={18} />
+              <Icon size={18} strokeWidth={2} aria-hidden="true" />
               {label}
             </NavLink>
           )

@@ -31,7 +31,7 @@ export function ConfirmDialog({
       aria-modal="true"
     >
       <div
-        className="w-full max-w-sm rounded-hard border-2 border-strong bg-surface p-6 shadow-hard"
+        className="w-full max-w-sm rounded-[14px] border-2 border-border-strong bg-surface p-6 shadow-hard-lg"
         onClick={(e) => e.stopPropagation()}
       >
         <h3 className="mb-2 text-lg font-black text-primary">{title}</h3>
@@ -41,7 +41,7 @@ export function ConfirmDialog({
             type="button"
             disabled={loading}
             onClick={onCancel}
-            className="brutal-btn brutal-btn-hard rounded-lg px-4 py-2 font-bold text-primary hover:bg-surface-hover disabled:opacity-50"
+            className="min-h-11 rounded-[10px] border-2 border-border-strong bg-surface px-4 py-2 font-bold text-primary shadow-hard-sm transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-none hover:bg-surface-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:opacity-60 disabled:shadow-none"
           >
             {cancelLabel}
           </button>
