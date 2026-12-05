@@ -38,7 +38,7 @@ export function WebStartOfficialBadge({ trail, variant = 'default', className = 
 
   return (
     <span
-      className={`inline-flex items-center rounded-md border-2 border-brand-800 bg-white font-black uppercase tracking-wide text-brand-900 shadow-brand-xs dark:border-brand-300 dark:bg-brand-950 dark:text-brand-100${
+      className={`inline-flex items-center rounded-md border-2 border-brand-800 bg-white font-black uppercase tracking-wide text-brand-900 shadow-[3px_3px_0_0_var(--shadow-color)]-xs dark:border-brand-300 dark:bg-brand-950 dark:text-white/90${
         compact ? 'gap-1 px-1.5 py-0.5 text-[9px]' : 'gap-1.5 px-2.5 py-1 text-xs'
       } ${className}`}
       title={`Trilha oficial produzida pela WebStart${trail?.instructor ? ` · Lecionado por ${trail.instructor}` : ''}`}

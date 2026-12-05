@@ -85,7 +85,7 @@ export function InstallPrompt() {
           type="button"
           onClick={handleInstall}
           disabled={busy}
-          className="brutal-btn mt-3 flex w-full items-center justify-center gap-2 bg-brand-500 px-3 py-2 font-bold text-white disabled:opacity-60"
+          className=" mt-3 flex w-full items-center justify-center gap-2 bg-brand-500 px-3 py-2 font-bold text-white disabled:opacity-60"
         >
           <Download size={17} />
           Instalar App

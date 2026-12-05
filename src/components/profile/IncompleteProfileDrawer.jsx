@@ -165,9 +165,9 @@ export function IncompleteProfileDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 300 }}
-            className="fixed right-0 top-0 bottom-0 z-50 flex w-full max-w-sm flex-col border-l border-strong bg-surface shadow-xl"
+            className="fixed right-0 top-0 bottom-0 z-50 flex w-full max-w-sm flex-col border-l border-border-strong bg-surface shadow-xl"
           >
-            <div className="flex items-start justify-between gap-3 border-b border-strong px-5 py-4">
+            <div className="flex items-start justify-between gap-3 border-b border-border-strong px-5 py-4">
               <div>
                 <h2 id="incomplete-profile-title" className="text-lg font-black text-primary">
                   Falta-te um nome
@@ -178,7 +178,7 @@ export function IncompleteProfileDrawer() {
                 type="button"
                 onClick={dismiss}
                 disabled={saving}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-transparent transition hover:border-strong hover:bg-surface-hover"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-transparent transition hover:border-border-strong hover:bg-surface-hover"
                 aria-label="Fechar"
               >
                 <X size={20} className="text-primary" />
@@ -206,7 +206,7 @@ export function IncompleteProfileDrawer() {
                   minLength={NAME_MIN}
                   maxLength={NAME_MAX}
                   placeholder="O teu nome"
-                  className="w-full rounded-lg border-3 border-brand-800 bg-white px-3 py-2 text-base text-black dark:border-brand-400 dark:bg-brand-950 dark:text-primary"
+                  className="w-full rounded-lg border-2 border-border-border-strong bg-white px-3 py-2 text-base text-black dark:border-brand-300 dark:bg-brand-950 dark:text-primary"
                 />
               </label>
               {error ? (
@@ -222,14 +222,14 @@ export function IncompleteProfileDrawer() {
                   type="button"
                   onClick={dismiss}
                   disabled={saving}
-                  className="brutal-btn inline-flex items-center justify-center gap-2 rounded-lg bg-transparent px-4 py-2 font-bold text-primary disabled:cursor-not-allowed disabled:opacity-50"
+                  className=" inline-flex items-center justify-center gap-2 rounded-lg bg-transparent px-4 py-2 font-bold text-primary disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Mais tarde
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="brutal-btn inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-2 font-bold text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
+                  className=" inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-2 font-bold text-white hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
                   {saving ? "A guardar..." : "Guardar"}

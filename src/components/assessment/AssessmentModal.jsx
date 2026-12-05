@@ -40,12 +40,12 @@ export function AssessmentModal({ isOpen, onClose }) {
           </button>
 
           {/* Logo */}
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border-3 border-border-strong bg-surface shadow-brutal p-3">
+          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border-3 border-border-border-strong bg-surface shadow-brutal p-3">
             <img src="/logo.svg" alt="WebStart Academy" className="h-full w-full object-contain" />
           </div>
 
           {/* Badge */}
-          <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-border-strong bg-surface px-3.5 py-1 text-xs font-bold text-brand-500 uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-border-border-strong bg-surface px-3.5 py-1 text-xs font-bold text-brand-500 uppercase tracking-wider mb-4">
             <Sparkles size={14} />
             <span>Plano Personalizado</span>
           </div>

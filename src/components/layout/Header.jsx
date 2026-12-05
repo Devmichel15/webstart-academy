@@ -18,7 +18,7 @@ export function Header({ title, subtitle }) {
         {subtitle && <p className="mt-1 text-secondary">{subtitle}</p>}
       </div>
       <div className="hidden items-center gap-2 lg:flex">
-        <div className="inline-flex items-center gap-2 rounded-[10px] border-2 border-border-strong bg-surface px-3 py-2 shadow-hard-sm">
+        <div className="inline-flex items-center gap-2 rounded-[10px] border-2 border-border-border-strong bg-surface px-3 py-2 shadow-[3px_3px_0_0_var(--shadow-color)]">
           <Badge variant="brand">N?vel {level || 1}</Badge>
           <Badge variant="lilac">{xp || 0} XP</Badge>
           <Badge variant="muted">{streakValue} {plural(streakValue, 'dia', 'dias')}</Badge>

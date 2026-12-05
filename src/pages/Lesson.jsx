@@ -93,7 +93,7 @@ export default function Lesson() {
       <motion.section
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-8 overflow-hidden rounded-2xl border-2 border-border-strong bg-gradient-to-br from-brand-500 to-brand-700 p-8 text-white shadow-[6px_6px_0_0_var(--shadow-color)] dark:border-brand-400"
+        className="mb-8 overflow-hidden rounded-2xl border-2 border-border-strong bg-brand-600 p-8 text-white shadow-[6px_6px_0_0_var(--shadow-color)] dark:border-brand-300"
       >
         <Badge variant="accent" className="mb-4">{course?.title}</Badge>
         <h1 className="mb-2 text-3xl font-black md:text-4xl">{lesson.hero?.title || lesson.title}</h1>

@@ -23,7 +23,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
         className="relative z-10 max-w-lg w-full flex flex-col items-center text-center my-auto"
       >
         {/* Archetype Badge — same pill style as intro badge */}
-        <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-strong bg-elevated px-3.5 py-1 text-xs font-bold text-brand-600 dark:text-brand-300 uppercase tracking-wider mb-5">
+        <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-border-strong bg-elevated px-3.5 py-1 text-xs font-bold text-brand-600 dark:text-brand-300 uppercase tracking-wider mb-5">
           <UserCheck className="w-4 h-4" />
           <span>Perfil Identificado: {archetype}</span>
         </div>
@@ -40,7 +40,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
             "{roadmap?.aiSummary || archetypeDesc}"
           </p>
           {roadmap?.welcomeMessage && (
-            <p className="text-brand-600 dark:text-brand-300 text-xs sm:text-sm font-bold italic border-t border-strong pt-3">
+            <p className="text-brand-600 dark:text-brand-300 text-xs sm:text-sm font-bold italic border-t border-border-strong pt-3">
               — {roadmap.welcomeMessage}
             </p>
           )}
@@ -53,7 +53,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
               Trilhas Recomendadas
             </h3>
             {roadmap?.estimatedWeeks && (
-              <span className="inline-flex items-center gap-1.5 text-xs text-brand-600 dark:text-brand-300 font-bold bg-brand-50 dark:bg-brand-900/40 px-2.5 py-1 rounded-lg border border-strong">
+              <span className="inline-flex items-center gap-1.5 text-xs text-brand-600 dark:text-brand-300 font-bold bg-brand-50 dark:bg-brand-900/40 px-2.5 py-1 rounded-lg border border-border-strong">
                 <Clock className="w-3.5 h-3.5" />
                 ~{roadmap.estimatedWeeks} semanas
               </span>
@@ -78,7 +78,7 @@ export function AssessmentResultScreen({ archetype, roadmap, onStartJourney }) {
                       className={`w-8 h-8 rounded-lg flex items-center justify-center font-black text-xs border-2 ${
                         isFirst
                           ? 'bg-brand-500 text-white border-brand-500'
-                          : 'bg-elevated text-muted border-strong'
+                          : 'bg-elevated text-muted border-border-strong'
                       }`}
                     >
                       {index + 1}

@@ -20,7 +20,7 @@ export function ExerciseBlock({ exercise, onComplete, lessonTitle, course }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border-3 border-strong bg-surface p-5">
+      <div className="rounded-xl border-2 border-border-border-strong bg-surface p-5">
         <h3 className="mb-2 text-lg font-black">Exercício Prático</h3>
         <p className="text-reading">{exercise.prompt}</p>
         {showHint && (

@@ -247,7 +247,7 @@ export function InstallWelcomeModal() {
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center border-3 border-border-strong bg-brand-50 dark:bg-brand-900/40">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center border-3 border-border-border-strong bg-brand-50 dark:bg-brand-900/40">
             <img
               src="/icons/icon-192.png"
               alt=""
@@ -255,7 +255,7 @@ export function InstallWelcomeModal() {
             />
           </div>
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-border-strong bg-surface px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-border-border-strong bg-surface px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
               <Smartphone size={13} />
               Nova app
             </span>
@@ -277,7 +277,7 @@ export function InstallWelcomeModal() {
         </p>
 
         {showIosInstructions ? (
-          <div className="mt-4 rounded-xl border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40 p-4">
+          <div className="mt-4 rounded-xl border-2 border-border-border-strong bg-brand-50 dark:bg-brand-900/40 p-4">
             <p className="flex items-center gap-2 text-sm font-black text-primary">
               <Share2 size={17} aria-hidden="true" />
               No iPhone e no iPad
@@ -297,7 +297,7 @@ export function InstallWelcomeModal() {
               const Icon = benefit.icon;
               return (
                 <li key={benefit.title} className="flex items-start gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-border-strong bg-brand-500 text-white">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-border-border-strong bg-brand-500 text-white">
                     <Icon size={16} aria-hidden="true" />
                   </span>
                   <span className="min-w-0">

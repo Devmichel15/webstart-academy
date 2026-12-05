@@ -58,7 +58,7 @@ export function TrilhaBadgeCard({ trail, status, progress, completedLessons, tot
       className={`trail-badge-card group relative overflow-hidden rounded-2xl border-2 transition-all duration-200 ${
         isLocked
           ? 'border-border bg-surface'
-          : 'border-transparent hover-lift cursor-pointer'
+          : 'border-transparent  cursor-pointer'
       }`}
       style={{
         boxShadow: isLocked ? 'none' : `4px 4px 0 0 ${activeColor}44`,

@@ -70,13 +70,13 @@ export function ProfileView({
             <button
               type="button"
               onClick={onEdit}
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-800 bg-brand-500 px-4 py-2 text-sm font-black text-white shadow-brand transition hover:bg-brand-600 dark:border-brand-400"
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-800 bg-brand-500 px-4 py-2 text-sm font-black text-white shadow-[3px_3px_0_0_var(--shadow-color)] transition hover:bg-brand-600 dark:border-brand-300"
             >
               Editar perfil
             </button>
           )}
           {publicProfileUrl && (
-            <div className="rounded-xl border-2 border-strong bg-surface p-4">
+            <div className="rounded-xl border-2 border-border-strong bg-surface p-4">
               <h3 className="mb-1 text-sm font-black">O teu perfil público</h3>
               <p className="mb-2 text-xs text-secondary">Partilha este link com outras pessoas.</p>
               <div className="mb-2 flex flex-wrap items-center gap-2 rounded-lg border-2 border bg-surface-hover p-2 text-xs font-semibold">
@@ -98,12 +98,12 @@ export function ProfileView({
         </div>
       )}
 
-      <div className="rounded-xl border-2 border-strong bg-surface p-6">
+      <div className="rounded-xl border-2 border-border-strong bg-surface p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
           {photoURL ? (
-            <img src={photoURL} alt={name} className="h-24 w-24 rounded-full border-3 border-brand-800 object-cover dark:border-brand-400" />
+            <img src={photoURL} alt={name} className="h-24 w-24 rounded-full border-2 border-border-border-strong object-cover dark:border-brand-300" />
           ) : (
-            <div className="flex h-24 w-24 items-center justify-center rounded-full border-3 border-brand-800 bg-brand-500 text-3xl font-black text-white dark:border-brand-400">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-border-border-strong bg-brand-500 text-3xl font-black text-white dark:border-brand-300">
               {(name || username || "A").charAt(0).toUpperCase()}
             </div>
           )}
@@ -126,7 +126,7 @@ export function ProfileView({
                       href={l.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border-2 border-strong bg-surface-hover px-2 py-1 text-xs font-bold text-primary hover:bg-surface"
+                      className="inline-flex items-center gap-1.5 rounded-lg border-2 border-border-strong bg-surface-hover px-2 py-1 text-xs font-bold text-primary hover:bg-surface"
                     >
                       <Icon size={14} /> {l.label}
                     </a>
@@ -135,21 +135,21 @@ export function ProfileView({
               </div>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
-              <span className="rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
+              <span className="rounded-full border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
                 Nível {level}
               </span>
-              <span className="rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
+              <span className="rounded-full border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
                 {xp} XP
               </span>
-              <span className="rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
+              <span className="rounded-full border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
                 {streak} dias seguidos
               </span>
               {longestStreak > 0 && (
-                <span className="rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
+                <span className="rounded-full border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
                   Recorde: {longestStreak} dias
                 </span>
               )}
-              <span className="rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
+              <span className="rounded-full border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
                 {completedLessonsCount} aulas concluídas
               </span>
             </div>
@@ -157,11 +157,11 @@ export function ProfileView({
         </div>
       </div>
 
-      <div className="rounded-xl border-2 border-strong bg-surface p-4 sm:p-6">
+      <div className="rounded-xl border-2 border-border-strong bg-surface p-4 sm:p-6">
         <ProfileHeatmap data={activity} createdAt={createdAt} />
       </div>
 
-      <div className="rounded-xl border-2 border-strong bg-surface p-6">
+      <div className="rounded-xl border-2 border-border-strong bg-surface p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="flex items-center gap-2 text-lg font-black">
             <Rocket size={20} className="text-brand-500" /> Projetos
@@ -189,7 +189,7 @@ export function ProfileView({
             {projects.map((project) => (
               <li
                 key={project.id}
-                className="rounded-lg border-2 border-strong bg-surface-hover p-3"
+                className="rounded-lg border-2 border-border-strong bg-surface-hover p-3"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -232,7 +232,7 @@ export function ProfileView({
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary dark:bg-surface"
+                        className="rounded-md border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary dark:bg-surface"
                       >
                         #{tag}
                       </span>
