@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+﻿import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
@@ -47,7 +47,7 @@ describe('Cursos e Ofensiva', () => {
           numero_dia: 1,
           items: [
             { id: 'video-1', aula_id: 'html-vid-intro-1', tipo: 'video', status: 'pending' },
-            { id: 'challenge-1', aula_id: 'html-vid-intro-1', tipo: 'exercicio', status: 'pending', descricao: 'Desafio para revisão', review_required: true },
+            { id: 'challenge-1', aula_id: 'html-vid-intro-1', tipo: 'exercicio', status: 'pending', descricao: 'Desafio para revisao', review_required: true },
           ],
         },
         { id: 'day-2', numero_dia: 2, items: [] },
@@ -56,18 +56,24 @@ describe('Cursos e Ofensiva', () => {
     mocks.completePlanChallenge.mockResolvedValue({ streakResult: null })
   })
 
-  it('filtra a área mobile e indica que está em breve', async () => {
+  it('mostra filtros de categoria e filtra cursos por categoria', async () => {
     render(<MemoryRouter><Courses /></MemoryRouter>)
 
     expect(screen.getByRole('heading', { name: 'Cursos' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Mobile' }))
+    expect(screen.getByRole('button', { name: 'Todos' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Frontend' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Backend' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Banco de dados' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Web' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Mobile' })).toBeNull()
 
-    expect(await screen.findByText('Desenvolvimento Mobile')).toBeTruthy()
-    expect(screen.getByText(/Em breve/)).toBeTruthy()
-    expect(screen.queryByRole('link', { name: /Abrir curso/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Banco de dados' }))
+
+    expect(await screen.findByText('SQL Intensivo com PostgreSQL')).toBeTruthy()
+    expect(screen.queryByText('HTML5')).toBeNull()
   })
 
-  it('mostra o dia atual, bloqueia dias futuros e grava a confirmação do desafio', async () => {
+  it('mostra o dia atual, bloqueia dias futuros e grava a confirmacao do desafio', async () => {
     render(<MemoryRouter><Journey /></MemoryRouter>)
 
     expect(await screen.findByRole('heading', { name: 'Dia 1 de 7' })).toBeTruthy()
