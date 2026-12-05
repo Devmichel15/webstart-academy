@@ -97,7 +97,7 @@ export default function Journey() {
 
   if (error) {
     return (
-      <section className="rounded-xl border-3 border-strong bg-surface p-6 shadow-hard">
+      <section className="rounded-xl border-2 border-border-strong bg-surface p-6 shadow-[4px_4px_0_0_var(--shadow-color)]">
         <h1 className="text-2xl font-black">A tua ofensiva</h1>
         <p role="alert" className="mt-3 text-secondary">{error}</p>
         <Button className="mt-4" onClick={loadPlan}><RefreshCw size={16} /> Tentar novamente</Button>
@@ -107,7 +107,7 @@ export default function Journey() {
 
   if (!plan) {
     return (
-      <section className="rounded-xl border-3 border-strong bg-surface p-6 shadow-hard">
+      <section className="rounded-xl border-2 border-border-strong bg-surface p-6 shadow-[4px_4px_0_0_var(--shadow-color)]">
         <SEO title="Ofensiva" description="O teu plano diário de estudos." />
         <h1 className="text-3xl font-black">A tua ofensiva começa aqui</h1>
         <p className="mt-3 max-w-xl text-secondary">Conclui o onboarding para receberes um plano de estudos personalizado.</p>
@@ -135,7 +135,7 @@ export default function Journey() {
               {todayDay ? `Dia ${dayNumber} de ${plan.foguinho_dias}` : 'Plano concluído'}
             </h1>
           </div>
-          <div className="flex items-center gap-2 rounded-xl border-3 border-strong bg-surface px-4 py-3 shadow-hard-sm" aria-label={`${streak} dias seguidos de foguinho`}>
+          <div className="flex items-center gap-2 rounded-xl border-2 border-border-strong bg-surface px-4 py-3 shadow-[4px_4px_0_0_var(--shadow-color)]-sm" aria-label={`${streak} dias seguidos de foguinho`}>
             <Flame className="text-lilac" aria-hidden="true" />
             <span className="font-black">{streak}</span>
             <span className="text-sm font-bold text-secondary">dias de foguinho</span>
@@ -143,7 +143,7 @@ export default function Journey() {
         </header>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.3fr)]">
-          <section aria-labelledby="roadmap-title" className="rounded-xl border-3 border-strong bg-surface p-5 shadow-hard">
+          <section aria-labelledby="roadmap-title" className="rounded-xl border-2 border-border-strong bg-surface p-5 shadow-[4px_4px_0_0_var(--shadow-color)]">
             <h2 id="roadmap-title" className="text-xl font-black">A tua ofensiva</h2>
             <ol className="relative mt-5 space-y-3 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-1 before:bg-border">
               {days.map((day) => {
@@ -158,11 +158,11 @@ export default function Journey() {
                       aria-current={isToday ? 'step' : undefined}
                       aria-label={`Dia ${day.numero_dia}${isToday ? ', Hoje' : done ? ', concluído' : ', bloqueado'}`}
                       onClick={() => setSelectedDayNumber(day.numero_dia)}
-                      className={`flex min-h-12 w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                      className={`flex min-h-12 w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ring)] ${
                         isToday
-                          ? 'min-h-16 border-strong bg-brand-500 text-white shadow-hard-sm'
+                          ? 'min-h-16 border-strong bg-brand-500 text-white shadow-[4px_4px_0_0_var(--shadow-color)]-sm'
                           : done
-                            ? 'border-strong bg-brand-100 text-primary dark:bg-brand-900/40'
+                            ? 'border-strong bg-brand-100 text-primary dark:bg-surface-muted'
                             : 'border-border bg-surface text-muted'
                       }`}
                     >
@@ -181,7 +181,7 @@ export default function Journey() {
             </ol>
           </section>
 
-          <section aria-labelledby="today-title" className="rounded-xl border-3 border-strong bg-surface p-5 shadow-hard">
+          <section aria-labelledby="today-title" className="rounded-xl border-2 border-border-strong bg-surface p-5 shadow-[4px_4px_0_0_var(--shadow-color)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-sm font-bold text-secondary">{isViewingToday ? 'O próximo passo do teu plano' : `Dia ${selectedDay?.numero_dia}`}</p>

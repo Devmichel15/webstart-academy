@@ -72,7 +72,7 @@ function InstallAction() {
         return;
       }
       if (result.status === "dismissed") {
-        showInfo("Podes voltar a tentar quando quiseres — o guia fica abaixo.");
+        showInfo("Podes voltar a tentar quando quiseres ? o guia fica abaixo.");
         return;
       }
       showInfo(

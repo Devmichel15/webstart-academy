@@ -78,9 +78,9 @@ export default function PublicProfile() {
     return (
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
         <Header title="Perfil não encontrado" subtitle="Este perfil não está disponível." />
-        <div className="rounded-xl border-2 border-strong bg-surface p-8 text-center">
+        <div className="rounded-xl border-2 border-border-strong bg-surface p-8 text-center shadow-[4px_4px_0_0_var(--shadow-color)]">
           <p className="text-sm text-secondary">Perfil não encontrado</p>
-          <Link to="/" className="mt-4 inline-block rounded-xl border-2 border-brand-800 bg-brand-500 px-4 py-2 text-sm font-black text-white shadow-brand">
+          <Link to="/" className="mt-4 inline-block rounded-xl border-2 border-border-strong bg-brand-500 px-4 py-2 text-sm font-black text-white shadow-[3px_3px_0_0_var(--shadow-color)]">
             Voltar ao início
           </Link>
         </div>

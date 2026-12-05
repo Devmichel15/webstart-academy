@@ -84,10 +84,10 @@ export default function Ranking() {
                     <img
                       src={user.photo_url}
                       alt={name}
-                      className="h-12 w-12 rounded-full border-2 border-strong object-cover"
+                      className="h-12 w-12 rounded-full border-2 border-border-strong object-cover"
                     />
                   ) : (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-strong bg-accent-soft">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-border-strong bg-brand-100 dark:bg-surface-muted">
                       <User size={20} className="text-secondary" />
                     </div>
                   )}
