@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { CheckCircle2, Clock, Sparkles, Lock, ArrowRight, Globe, Link2, Code2 } from 'lucide-react'
 import { trailTechConfig } from '../data/trailTechConfig'

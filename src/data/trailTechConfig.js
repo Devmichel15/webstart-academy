@@ -1,4 +1,4 @@
-export const trailTechConfig = {
+﻿export const trailTechConfig = {
   'fundamentos-web': {
     deviconClass: null,
     brandColor: '#6366f1',
