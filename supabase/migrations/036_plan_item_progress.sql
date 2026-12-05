@@ -1,4 +1,7 @@
 -- Metadados do mini-desafio e reconciliação do progresso legado por aula.
+
+BEGIN;
+
 alter table public.plano_itens
   add column if not exists aula_titulo text,
   add column if not exists curso text,
@@ -32,3 +35,5 @@ where item.dia_id = day.id
   and item.tipo = 'video'
   and profile.completed_lessons @> jsonb_build_array(item.aula_id)
   and item.status <> 'completed';
+
+COMMIT;
