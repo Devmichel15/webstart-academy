@@ -323,7 +323,7 @@ function ProjectFormModalContent({ open, project = null, author = null, submitti
       <div
         ref={panelRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative flex h-full w-full flex-col overflow-hidden bg-surface max-[859px]:border-0 sm:h-[min(90vh,660px)] sm:max-w-[980px] sm:rounded-2xl sm:border-2 sm:border-strong sm:shadow-brutal-lg"
+        className="relative flex h-full w-full flex-col overflow-hidden bg-surface max-[859px]:border-0 sm:h-[min(90vh,660px)] sm:max-w-[980px] sm:rounded-2xl sm:border-2 sm:border-border-strong sm:shadow-brutal-lg"
       >
         <div className="flex h-12 shrink-0 items-center justify-between border-b border-border px-3">
           <button
@@ -464,7 +464,7 @@ function ProjectFormModalContent({ open, project = null, author = null, submitti
                       disabled={submitting}
                       onClick={() => fileInputRef.current?.click()}
                       aria-label="Adicionar imagem"
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border-2 border-dashed border-strong text-secondary transition-colors hover:bg-surface-hover hover:text-primary disabled:opacity-50"
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border-2 border-dashed border-border-strong text-secondary transition-colors hover:bg-surface-hover hover:text-primary disabled:opacity-50"
                     >
                       <Plus size={18} />
                     </button>
@@ -631,7 +631,7 @@ function ProjectFormModalContent({ open, project = null, author = null, submitti
             aria-modal="true"
             aria-label="Descartar alterações"
           >
-            <div className="w-full max-w-xs rounded-2xl border-2 border-strong bg-surface p-5 text-center shadow-brutal">
+            <div className="w-full max-w-xs rounded-2xl border-2 border-border-strong bg-surface p-5 text-center shadow-brutal">
               <p className="mb-1 font-black text-primary">Descartar alterações?</p>
               <p className="mb-5 text-sm text-secondary">
                 {project ? 'As alterações ao projeto serão perdidas.' : 'O teu projeto ainda não foi publicado.'}
@@ -650,7 +650,7 @@ function ProjectFormModalContent({ open, project = null, author = null, submitti
                 <button
                   type="button"
                   onClick={() => setConfirmDiscard(false)}
-                  className="rounded-lg border-2 border-strong px-4 py-2 font-bold text-primary transition-colors hover:bg-surface-hover"
+                  className="rounded-lg border-2 border-border-strong px-4 py-2 font-bold text-primary transition-colors hover:bg-surface-hover"
                 >
                   Continuar a editar
                 </button>

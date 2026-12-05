@@ -72,9 +72,9 @@ export function CommentsSection({ projectId, currentUser, onCountChange }) {
     return (
       <div className="flex min-w-0 items-center gap-2">
         {avatar ? (
-          <img src={avatar} alt={name} className="h-8 w-8 rounded-full border-2 border-strong object-cover" />
+          <img src={avatar} alt={name} className="h-8 w-8 rounded-full border-2 border-border-strong object-cover" />
         ) : (
-          <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40">
             <User size={16} className="text-secondary" />
           </div>
         )}
@@ -101,7 +101,7 @@ export function CommentsSection({ projectId, currentUser, onCountChange }) {
             placeholder="Escreve um comentário..."
             rows={2}
             maxLength={500}
-            className="flex-1 resize-none rounded-lg border-2 border-strong bg-surface px-3 py-2 text-sm text-primary focus:outline-none"
+            className="flex-1 resize-none rounded-lg border-2 border-border-strong bg-surface px-3 py-2 text-sm text-primary focus:outline-none"
           />
           <button
             type="submit"
@@ -129,7 +129,7 @@ export function CommentsSection({ projectId, currentUser, onCountChange }) {
       {!loading && !error && comments.length > 0 && (
         <ul ref={listRef} className="max-h-60 space-y-3 overflow-y-auto pr-1">
           {comments.map((c) => (
-            <li key={c.id} className="rounded-lg border-2 border-strong bg-surface-hover p-2">
+            <li key={c.id} className="rounded-lg border-2 border-border-strong bg-surface-hover p-2">
               <div className="flex items-start justify-between gap-2">
                 {renderAuthor(c.authorId)}
                 <span className="text-[11px] text-secondary">{formatPostDate(c.createdAt)}</span>

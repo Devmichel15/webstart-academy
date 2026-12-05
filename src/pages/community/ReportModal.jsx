@@ -38,7 +38,7 @@ export function ReportModal({ open, projectId = null, commentId = null, onClose,
       aria-label="Denunciar conteúdo"
     >
       <div
-        className="my-8 w-full max-w-md rounded-xl border-3 border-strong bg-surface p-6 shadow-lg"
+        className="my-8 w-full max-w-md rounded-xl border-2 border-border-border-strong bg-surface p-6 shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
@@ -77,7 +77,7 @@ export function ReportModal({ open, projectId = null, commentId = null, onClose,
             type="button"
             disabled={submitting}
             onClick={onClose}
-            className="rounded-lg border-2 border-strong px-4 py-2 font-bold text-primary hover:bg-surface-hover disabled:opacity-50"
+            className="rounded-lg border-2 border-border-strong px-4 py-2 font-bold text-primary hover:bg-surface-hover disabled:opacity-50"
           >
             Cancelar
           </button>

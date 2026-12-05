@@ -29,7 +29,7 @@ function FeedSkeleton() {
   return (
     <div className="flex flex-col gap-4">
       {[...Array(4)].map((_, i) => (
-        <div key={i} className="rounded-hard border border-border bg-surface p-4 shadow-hard">
+        <div key={i} className="rounded-[var(--radius-md)] border border-border bg-surface p-4 shadow-[4px_4px_0_0_var(--shadow-color)]">
           <div className="flex items-start gap-3">
             <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
             <div className="min-w-0 flex-1 space-y-2 pt-1">
@@ -345,7 +345,7 @@ export default function CommunityPage() {
 
       <div className="mx-auto w-full max-w-[780px]">
         <div className="w-full min-w-0">
-          <div className="rounded-hard border border-border bg-surface shadow-hard">
+          <div className="rounded-[var(--radius-md)] border border-border bg-surface shadow-[4px_4px_0_0_var(--shadow-color)]">
             <div className="flex border-b border-border">
               <button type="button" onClick={() => handleSelectSort('recent')} className={tabClass(sort === 'recent')}>
                 Recentes
@@ -386,15 +386,15 @@ export default function CommunityPage() {
 
           <div className="mt-4 flex flex-col gap-4">
             {user && (
-              <div className="flex items-center gap-3 rounded-hard border border-border bg-surface p-3 shadow-hard">
+              <div className="flex items-center gap-3 rounded-[var(--radius-md)] border border-border bg-surface p-3 shadow-[4px_4px_0_0_var(--shadow-color)]">
                 {currentUserAvatar(user) ? (
                   <img
                     src={currentUserAvatar(user)}
                     alt=""
-                    className="h-10 w-10 shrink-0 rounded-full border-2 border-strong object-cover"
+                    className="h-10 w-10 shrink-0 rounded-full border-2 border-border-strong object-cover"
                   />
                 ) : (
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40">
                     <User size={18} className="text-secondary" />
                   </div>
                 )}
@@ -414,7 +414,7 @@ export default function CommunityPage() {
             {loading && <FeedSkeleton />}
 
             {!loading && error && (
-              <div className="rounded-hard border border-border bg-surface p-8 text-center shadow-hard">
+              <div className="rounded-[var(--radius-md)] border border-border bg-surface p-8 text-center shadow-[4px_4px_0_0_var(--shadow-color)]">
                 <p className="mb-4 font-bold text-red-500">{error}</p>
                 <Button variant="secondary" onClick={() => setFeedRetryCount((count) => count + 1)}>
                   Tentar novamente
@@ -423,7 +423,7 @@ export default function CommunityPage() {
             )}
 
             {!loading && !error && projects.length === 0 && (
-              <div className="rounded-hard border border-border bg-surface p-10 text-center shadow-hard">
+              <div className="rounded-[var(--radius-md)] border border-border bg-surface p-10 text-center shadow-[4px_4px_0_0_var(--shadow-color)]">
                 <Rocket size={48} className="mx-auto mb-4 text-brand-500" />
                 <h2 className="mb-1 text-lg font-black text-primary">
                   {activeTag ? `Ainda não há projetos com #${activeTag}` : 'O feed ainda está vazio'}

@@ -81,7 +81,7 @@ export function ProfileProjectsSection() {
           {projects.map((project) => (
             <li
               key={project.id}
-              className="rounded-lg border-2 border-strong bg-surface-hover p-3"
+              className="rounded-lg border-2 border-border-strong bg-surface-hover p-3"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -124,7 +124,7 @@ export function ProfileProjectsSection() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary dark:bg-surface"
+                      className="rounded-md border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary dark:bg-surface"
                     >
                       #{tag}
                     </span>

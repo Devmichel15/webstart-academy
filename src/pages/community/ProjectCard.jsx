@@ -31,7 +31,7 @@ export function ProjectCard({
   }, [onDelete, project])
 
   return (
-    <article className="w-full rounded-hard border border-border bg-surface p-4 shadow-hard hover-lift">
+    <article className="w-full rounded-[var(--radius-md)] border border-border bg-surface p-4 shadow-[4px_4px_0_0_var(--shadow-color)] hover-lift">
       <PostHeader
         author={author}
         createdAt={project.createdAt}

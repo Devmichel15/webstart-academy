@@ -41,18 +41,18 @@ export function PostHeader({
         <img
           src={avatar}
           alt={name}
-          className="h-10 w-10 rounded-full border-2 border-strong object-cover"
+          className="h-10 w-10 rounded-full border-2 border-border-strong object-cover"
         />
       </Link>
     ) : (
       <img
         src={avatar}
         alt={name}
-        className="h-10 w-10 rounded-full border-2 border-strong object-cover"
+        className="h-10 w-10 rounded-full border-2 border-border-strong object-cover"
       />
     )
   ) : (
-    <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40">
+    <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40">
       <User size={18} className="text-secondary" />
     </div>
   )
@@ -88,7 +88,7 @@ export function PostHeader({
             <MoreHorizontal size={18} />
           </button>
           {menuOpen && (
-            <div className="absolute right-0 top-8 z-20 w-40 overflow-hidden rounded-lg border-2 border-strong bg-elevated shadow-hard-sm">
+            <div className="absolute right-0 top-8 z-20 w-40 overflow-hidden rounded-lg border-2 border-border-strong bg-elevated shadow-[3px_3px_0_0_var(--shadow-color)]">
               <button
                 type="button"
                 onClick={() => {
