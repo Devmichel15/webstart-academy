@@ -8,16 +8,16 @@ const icons = {
 }
 
 const styles = {
-  success: 'border-brand-500 bg-brand-50 text-brand-900 dark:bg-brand-900 dark:text-brand-100',
-  error: 'border-red-500 bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-100',
-  info: 'border-brand-400 bg-white text-brand-900 dark:bg-brand-950 dark:text-brand-100',
+  success: 'border-border-strong bg-brand-100 text-primary dark:bg-brand-900/60',
+  error: 'border-border-strong bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-100',
+  info: 'border-border-strong bg-lilac-soft text-primary',
 }
 
 export function ToastContainer() {
   const { toasts, removeToast } = useToast()
 
   return (
-    <div className="pointer-events-none fixed right-4 top-4 z-[100] flex w-full max-w-sm flex-col gap-2">
+    <div className="pointer-events-none fixed right-4 top-4 z-[100] flex w-full max-w-sm flex-col gap-2" aria-live="polite" aria-label="Notifica??es">
       {toasts.map((toast) => {
         const Icon = icons[toast.type] || Info
         return (
@@ -25,9 +25,9 @@ export function ToastContainer() {
             key={toast.id}
             type="button"
             onClick={() => removeToast(toast.id)}
-            className={`pointer-events-auto flex items-start gap-3 rounded-hard border-2 p-4 text-left shadow-hard ${styles[toast.type] || styles.info}`}
+            className={`pointer-events-auto flex min-h-11 items-start gap-3 rounded-[10px] border-2 p-4 text-left shadow-hard ${styles[toast.type] || styles.info}`}
           >
-            <Icon size={18} className="mt-0.5 shrink-0" />
+            <Icon size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
             <span className="text-sm font-semibold">{toast.message}</span>
           </button>
         )

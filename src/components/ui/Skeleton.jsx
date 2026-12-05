@@ -1,7 +1,7 @@
 export function Skeleton({ className = '' }) {
   return (
     <div
-      className={`animate-pulse rounded-lg bg-surface-hover ${className}`}
+      className={`animate-pulse rounded-[10px] border-2 border-border bg-surface-hover motion-reduce:animate-none ${className}`}
       aria-hidden="true"
     />
   )
@@ -9,7 +9,7 @@ export function Skeleton({ className = '' }) {
 
 export function CardSkeleton({ className = '' }) {
   return (
-    <div className={`rounded-2xl border-2 border p-6 ${className}`}>
+    <div className={`rounded-[14px] border-2 border-border-strong bg-surface p-6 shadow-hard-sm ${className}`}>
       <Skeleton className="mb-4 h-10 w-10" />
       <Skeleton className="mb-2 h-4 w-24" />
       <Skeleton className="h-8 w-16" />
