@@ -94,9 +94,10 @@ supabase migration list --project-ref $ProductionProjectRef
 ```
 
 O Git não confirma o estado remoto; esta query deve ser executada pelo
-responsável no projeto de produção. Não usar `supabase db push` para a Fase 1:
-037 está deliberadamente pendente e `db push` aplicaria todas as versões locais
-pendentes, incluindo 037 e qualquer outra migração pendente que exista no checkout.
+responsável no projeto de produção. **Nunca usar `supabase db push` para a
+Fase 1.** A 037 é push (Fase 2) e a 039 do ranking está pendente de decisão;
+`db push` aplicaria todas as migrações locais ainda pendentes, podendo aplicar
+ambas além de qualquer outra versão. Aplicar manualmente apenas 035, 036 e 038.
 
 ## c) Aplicar 035 → 036 → 038
 
