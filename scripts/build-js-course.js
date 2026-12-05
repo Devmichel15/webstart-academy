@@ -6,8 +6,6 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const rootDir = path.resolve(__dirname, '..')
 
-const JS_CREDIT = '\n\nConteúdo por: Matheus Battisti - Hora de Codar (https://www.youtube.com/@HoradeCodar)'
-
 const rawVideos = [
   { num: 1, id: 'TkD0QMyBa28', title: 'Curso JavaScript #01 - Introdução', module: 'js-mod-intro-fundamentos' },
   { num: 2, id: 'rQseLH4LDXQ', title: 'Curso JavaScript #02 - Primeiro programa', module: 'js-mod-intro-fundamentos' },

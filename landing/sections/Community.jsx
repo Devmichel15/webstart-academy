@@ -3,7 +3,7 @@ import { Reveal, SectionHeader } from '../components/Reveal'
 import { CountUp } from '../components/CountUp'
 import { stats } from '../data/content'
 
-const avatarColors = ['#F06539', '#2196F3', '#F7DF1E', '#9B9DD4', '#818cf8', '#F4725B', '#34d399', '#60A5FA', '#FF8A5C']
+const avatarColors = ['#F06539', '#2196F3', '#F7DF1E', '#9B9DD4', '#818cf8', '#F4725B', '#4bb393', '#60A5FA', '#FF8A5C']
 const avatarInitials = ['A', 'D', 'L', 'M', 'R', 'S', 'T', 'V', 'C']
 
 const communityPoints = [
@@ -27,7 +27,7 @@ export function Community() {
             eyebrow="feed"
             title={
               <>
-                Você não precisa <span className="text-accent">aprender sozinho.</span>
+                Você não precisa <span className="text-brand-400">aprender sozinho.</span>
               </>
             }
             id="comunidade-title"
@@ -38,7 +38,7 @@ export function Community() {
             </p>
           </SectionHeader>
 
-          <Reveal delay={0.12} className="mt-6 inline-flex items-baseline gap-3 rounded-2xl border-3 border-brand-800 bg-brand-500 px-5 py-4 text-white shadow-[5px_5px_0_0_#022c22]">
+          <Reveal delay={0.12} className="mt-6 inline-flex items-baseline gap-3 rounded-2xl border-3 border-brand-800 bg-brand-500 px-5 py-4 text-white shadow-[5px_5px_0_0_#01241a]">
             <span className="text-4xl font-black tabular-nums sm:text-5xl">
               <CountUp value={stats.members} prefix="+" />
             </span>
@@ -76,12 +76,12 @@ export function Community() {
                 {initial}
               </div>
             ))}
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-dashed border-brand-400 bg-accent-soft text-sm font-black text-accent">
-              +151
+            <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-dashed border-brand-400 bg-accent-soft text-sm font-black text-brand-400">
+              +{stats.members - avatarInitials.length}
             </div>
           </div>
 
-          <div className="absolute -bottom-8 left-1/2 w-[240px] -translate-x-1/2 rotate-[-2deg] rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-4 text-white shadow-[6px_6px_0_0_#022c22] animate-float-delayed sm:w-[280px]">
+          <div className="absolute -bottom-8 left-1/2 w-[240px] -translate-x-1/2 rotate-[-2deg] rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-4 text-white shadow-[6px_6px_0_0_#01241a] animate-float-delayed sm:w-[280px]">
             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-brand-100">Card compartilhável</p>
             <p className="mt-1.5 flex items-center gap-2 font-black">
               <Award size={18} aria-hidden="true" />

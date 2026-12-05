@@ -30,7 +30,7 @@ export function PostActions({
   }, [project.projectUrl, project.githubUrl, showSuccess, showError])
 
   const actionClass =
-    'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+    'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500'
 
   return (
     <div className="mt-3 flex items-center gap-1">
@@ -54,7 +54,7 @@ export function PostActions({
         aria-label="Comentar"
         aria-expanded={commentsOpen}
         className={`${actionClass} ${
-          commentsOpen ? 'text-accent hover:bg-accent/10 hover:text-accent' : ''
+          commentsOpen ? 'text-brand-600 dark:text-brand-300 hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-300' : ''
         }`}
       >
         <MessageCircle size={16} />

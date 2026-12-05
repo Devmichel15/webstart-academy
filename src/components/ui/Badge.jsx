@@ -1,6 +1,6 @@
 export function Badge({ children, variant = 'default', className = '' }) {
   const variants = {
-    default: 'bg-accent-soft text-primary dark:bg-surface-hover dark:text-primary',
+    default: 'bg-brand-50 dark:bg-brand-900/40 text-primary dark:bg-surface-hover dark:text-primary',
     success: 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-200',
     warning: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200',
   }

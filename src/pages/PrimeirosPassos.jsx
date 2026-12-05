@@ -33,8 +33,8 @@ export default function PrimeirosPassos() {
     />
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-950 via-brand-900 to-brand-950 p-4">
       <div className="brutal-card w-full max-w-lg rounded-2xl p-8 text-center">
-        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border-3 border-indigo-700 bg-indigo-950">
-          <Cpu size={40} className="text-indigo-400" />
+        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border-3 border-accent bg-accent/15">
+          <Cpu size={40} className="text-accent" />
         </div>
 
         <h2 className="mb-2 text-2xl font-black text-primary">
@@ -46,7 +46,7 @@ export default function PrimeirosPassos() {
 
         <Card className="mb-8 text-left">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-strong bg-indigo-600 text-white">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-strong bg-accent text-white">
               <Cpu size={24} />
             </div>
             <div className="flex-1">
@@ -61,7 +61,7 @@ export default function PrimeirosPassos() {
                 <span className="flex items-center gap-1 text-secondary">
                   <Zap size={14} /> ~6 horas
                 </span>
-                <span className="rounded-full bg-accent-soft px-2 py-0.5 text-accent">
+                <span className="rounded-full bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-brand-600 dark:text-brand-300">
                   Iniciante
                 </span>
               </div>

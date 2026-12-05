@@ -23,7 +23,7 @@ const sectionIcons = {
 
 const sectionGradients = {
   introduction: 'from-blue-500 to-blue-700',
-  objectives: 'from-purple-500 to-purple-700',
+  objectives: 'from-accent to-accent-hover',
   prerequisites: 'from-gray-500 to-gray-700',
   history: 'from-amber-500 to-amber-700',
   concept: 'from-brand-500 to-brand-700',
@@ -52,7 +52,7 @@ export function SectionHeader({ type, title }) {
       viewport={{ once: true }}
       className="mb-4 flex items-center gap-3"
     >
-      <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${gradient} text-white shadow-[3px_3px_0_0_#064e3b] dark:shadow-[3px_3px_0_0_#34d399]`}>
+      <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${gradient} text-white shadow-brutal`}>
         <Icon size={20} strokeWidth={2.5} />
       </div>
       <h2 className="text-xl font-black">{title}</h2>

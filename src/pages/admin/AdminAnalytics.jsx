@@ -27,8 +27,8 @@ import { subscribeToAllUsersMerged, subscribeToAllProgress, computeChartData } f
 import { allLessons } from '../../data/lessons/index.js'
 
 const TRAIL_COLORS = [
-  '#22c55e', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6',
-  '#06b6d4', '#f97316', '#ec4899', '#14b8a6', '#6366f1',
+  '#22c55e', '#3b82f6', '#f59e0b', '#ef4444', '#865baa',
+  '#06b6d4', '#f97316', '#ec4899', '#14b8a6', '#a984c9',
 ]
 
 const chartTooltipStyle = {
@@ -44,7 +44,6 @@ export default function AdminAnalytics() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    setLoading(true)
     const unsubUsers = subscribeToAllUsersMerged(
       () => {},
       (merged) => {
@@ -168,7 +167,7 @@ export default function AdminAnalytics() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <Card>
             <div className="mb-4 flex items-center gap-2">
-              <TrendingUp size={20} className="text-purple-500" />
+              <TrendingUp size={20} className="text-accent" />
               <h3 className="text-lg font-black">Evolução do Crescimento</h3>
             </div>
             <ResponsiveContainer width="100%" height={300}>
@@ -177,7 +176,7 @@ export default function AdminAnalytics() {
                 <XAxis dataKey="date" tick={{ fontSize: 10 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip contentStyle={chartTooltipStyle} />
-                <Area type="monotone" dataKey="total" stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.15} strokeWidth={2} />
+                <Area type="monotone" dataKey="total" stroke="#865baa" fill="#865baa" fillOpacity={0.15} strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </Card>

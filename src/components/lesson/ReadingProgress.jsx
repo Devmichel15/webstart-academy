@@ -12,7 +12,7 @@ export function ReadingProgress() {
         <div className="flex items-center gap-2 font-medium text-secondary">
           <div className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-hover">
             <div
-              className="h-full rounded-full bg-accent transition-all duration-500"
+              className="h-full rounded-full bg-brand-500 transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>

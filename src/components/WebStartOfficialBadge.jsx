@@ -25,7 +25,7 @@ function WebStartMark({ size = 16 }) {
       />
       <path
         d="M34.1709 123.347L7.41801 30.6209L18.8714 30.4609L39.3835 106L40.2925 105.987L59.0493 29.8994L71.7753 29.7215L92.651 105.255L93.56 105.243L111.953 29.1601L123.407 29L99.2554 122.438L87.6202 122.6L66.0402 48.7126L65.313 48.7228L45.8061 123.185L34.1709 123.347Z"
-        fill="#10B981"
+        fill="#059669"
       />
     </svg>
   )
@@ -38,7 +38,7 @@ export function WebStartOfficialBadge({ trail, variant = 'default', className = 
 
   return (
     <span
-      className={`inline-flex items-center rounded-md border-2 border-brand-800 bg-white font-black uppercase tracking-wide text-brand-900 shadow-[2px_2px_0_0_#065f46] dark:border-brand-300 dark:bg-brand-950 dark:text-brand-100 dark:shadow-[2px_2px_0_0_#34d399] ${
+      className={`inline-flex items-center rounded-md border-2 border-brand-800 bg-white font-black uppercase tracking-wide text-brand-900 shadow-brand-xs dark:border-brand-300 dark:bg-brand-950 dark:text-brand-100${
         compact ? 'gap-1 px-1.5 py-0.5 text-[9px]' : 'gap-1.5 px-2.5 py-1 text-xs'
       } ${className}`}
       title={`Trilha oficial produzida pela WebStart${trail?.instructor ? ` · Lecionado por ${trail.instructor}` : ''}`}

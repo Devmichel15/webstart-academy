@@ -96,8 +96,8 @@ export default function VideoLesson() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Aula não encontrada</h1>
-        <Link to="/trilhas" className="mt-4 inline-block font-bold text-brand-600 underline">
-          Voltar às trilhas
+        <Link to="/cursos" className="mt-4 inline-block font-bold text-brand-600 underline">
+          Voltar aos cursos
         </Link>
       </div>
     )
@@ -131,7 +131,7 @@ export default function VideoLesson() {
     try {
       const result = await completeLesson(lesson.id)
       if (!result) return
-      navigate(`/trilhas/${course?.id}/modulo/${module?.id}`)
+      navigate(`/cursos/${course?.id}/modulo/${module?.id}`)
     } finally {
       goingNext.current = false
       setCompletingLesson(false)
@@ -147,7 +147,7 @@ export default function VideoLesson() {
       />
       <div>
         <Link
-          to={`/trilhas/${course?.id}/modulo/${module?.id}`}
+          to={`/cursos/${course?.id}/modulo/${module?.id}`}
           className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline"
         >
           <ArrowLeft size={16} />
@@ -157,7 +157,7 @@ export default function VideoLesson() {
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-6 text-white shadow-[6px_6px_0_0_#064e3b] dark:border-brand-400 dark:shadow-[6px_6px_0_0_#34d399]"
+          className="mb-6 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-6 text-white shadow-brand-lg dark:border-brand-400"
         >
           <Badge className="mb-3 !border-white/30 !bg-white/20 !text-white">
             <PlayCircle size={12} className="mr-1" />

@@ -29,7 +29,7 @@ export function Proof() {
         <dl className="grid grid-cols-2 gap-x-6 gap-y-10 text-center lg:grid-cols-4">
           {items.map((item, i) => (
             <Reveal as="div" key={item.label} delay={Math.min(i * 0.08, 0.3)}>
-              <dd className="text-4xl font-black tabular-nums text-accent sm:text-5xl lg:text-6xl">
+              <dd className="text-4xl font-black tabular-nums text-brand-400 sm:text-5xl lg:text-6xl">
                 <CountUp value={item.value} prefix={item.prefix} suffix={item.suffix} />
               </dd>
               <dt className="mt-2 text-sm font-bold text-secondary">{item.label}</dt>
@@ -42,7 +42,7 @@ export function Proof() {
             {testimonials.map((testimonial) => (
               <blockquote key={testimonial.name} className="brutal-card flex h-full flex-col justify-between p-6 sm:p-8">
                 <p className="text-base font-semibold leading-relaxed text-secondary">“{testimonial.quote}”</p>
-                <footer className="mt-6 border-t-2 border-border pt-4 text-sm font-black text-accent">
+                <footer className="mt-6 border-t-2 border-border pt-4 text-sm font-black text-brand-400">
                   — {testimonial.name}
                 </footer>
               </blockquote>

@@ -275,7 +275,7 @@ export default function AdminDashboard() {
         <StatCard icon={Users} label="Total Utilizadores" value={metrics.totalUsers} delay={0} />
         <StatCard icon={UserPlus} label="Novos Hoje" value={metrics.newToday} delay={0.05} color="text-green-500" />
         <StatCard icon={UserPlus} label="Novos Esta Semana" value={metrics.newThisWeek} delay={0.1} color="text-blue-500" />
-        <StatCard icon={UserPlus} label="Novos Este Mês" value={metrics.newThisMonth} delay={0.15} color="text-purple-500" />
+        <StatCard icon={UserPlus} label="Novos Este Mês" value={metrics.newThisMonth} delay={0.15} color="text-accent" />
       </div>
 
       <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -367,7 +367,7 @@ export default function AdminDashboard() {
                     fontWeight: 700,
                   }}
                 />
-                <Area type="monotone" dataKey="total" stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.2} strokeWidth={2} />
+                <Area type="monotone" dataKey="total" stroke="#865baa" fill="#865baa" fillOpacity={0.2} strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </Card>

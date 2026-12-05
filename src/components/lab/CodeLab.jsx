@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect, useMemo } from 'react'
+import { useState, useCallback, useMemo } from 'react'
 import { CodeEditor } from './CodeEditor.jsx'
 import { PreviewFrame } from './PreviewFrame.jsx'
 import { LabConsole } from './LabConsole.jsx'
@@ -11,20 +11,20 @@ export function CodeLab({
   initialHtml = '<h1>WebStart Lab</h1>\n<p>Edite aqui!</p>',
   initialCss = 'body { font-family: sans-serif; padding: 1rem; }\nh1 { color: #059669; }',
   lab = null,
-  compact = false,
 }) {
   const formattedInitialHtml = useMemo(() => formatHTML(initialHtml), [initialHtml])
   const formattedInitialCss = useMemo(() => formatCSS(initialCss), [initialCss])
   const [html, setHtml] = useState(formattedInitialHtml)
   const [css, setCss] = useState(formattedInitialCss)
-  const [logs, setLogs] = useState([])
+  const [logs, setLogs] = useState(() => [
+    { type: 'success', message: 'HTML compilado com sucesso', detail: `${formattedInitialHtml.length} caracteres` },
+    { type: 'success', message: 'CSS atualizado', detail: `${formattedInitialCss.length} caracteres` },
+  ])
   const [showHint, setShowHint] = useState(false)
   const [showSolution, setShowSolution] = useState(false)
-  const [executed, setExecuted] = useState(false)
+  const [executed, setExecuted] = useState(true)
   const [previewExpanded, setPreviewExpanded] = useState(false)
   const [activeEditor, setActiveEditor] = useState('html')
-  const [fullscreen, setFullscreen] = useState(false)
-  const labRef = useRef(null)
 
   const addLog = useCallback((type, message, detail) => {
     setLogs((prev) => [...prev, { type, message, detail }])
@@ -64,33 +64,10 @@ export function CodeLab({
     setPreviewExpanded((v) => !v)
   }, [])
 
-  const toggleFullscreen = useCallback(() => {
-    if (!document.fullscreenElement) {
-      labRef.current?.requestFullscreen()
-      setFullscreen(true)
-    } else {
-      document.exitFullscreen()
-      setFullscreen(false)
-    }
-  }, [])
-
-  useEffect(() => {
-    const handleFsChange = () => {
-      setFullscreen(!!document.fullscreenElement)
-    }
-    document.addEventListener('fullscreenchange', handleFsChange)
-    return () => document.removeEventListener('fullscreenchange', handleFsChange)
-  }, [])
-
-  // Auto-execute on mount
-  useEffect(() => {
-    handleExecute()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
   const previewKey = useMemo(() => html + css, [html, css])
 
   return (
-    <div className={`lab-container ${fullscreen ? 'lab-fullscreen' : ''}`} ref={labRef}>
+    <div className="lab-container">
       {/* Toolbar */}
       <LabToolbar
         onExecute={handleExecute}

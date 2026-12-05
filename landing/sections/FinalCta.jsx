@@ -12,7 +12,7 @@ export function FinalCta() {
 
       <div className="wrap relative text-center">
         <Reveal>
-          <p className="font-mono text-sm font-semibold tracking-wider text-accent">{'// sua vez'}</p>
+          <p className="font-mono text-sm font-semibold tracking-wider text-lilac">{'// sua vez'}</p>
         </Reveal>
 
         <Reveal delay={0.08}>
@@ -40,7 +40,7 @@ export function FinalCta() {
         <Reveal delay={0.32}>
           <p className="mt-8 text-sm font-semibold text-muted">
             Já estuda aqui?{' '}
-            <a href="/login" className="font-bold text-accent underline-offset-4 hover:underline">
+            <a href="/login" className="font-bold text-brand-400 underline-offset-4 hover:underline">
               Entrar na minha conta
             </a>
           </p>

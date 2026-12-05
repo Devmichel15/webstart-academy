@@ -6,7 +6,7 @@ const listStyles = {
   commonMistakes: { icon: CircleX, color: 'text-red-600', bg: 'bg-red-50 dark:bg-red-950', border: 'border-red-500' },
   realWorldApplications: { icon: Trophy, color: 'text-amber-600', bg: 'bg-amber-50 dark:bg-amber-950', border: 'border-amber-500' },
   curiosities: { icon: Lightbulb, color: 'text-yellow-600', bg: 'bg-yellow-50 dark:bg-yellow-950', border: 'border-yellow-500' },
-  objectives: { icon: CheckCircle2, color: 'text-purple-600', bg: 'bg-purple-50 dark:bg-purple-950', border: 'border-purple-500' },
+  objectives: { icon: CheckCircle2, color: 'text-accent', bg: 'bg-accent-soft', border: 'border-accent' },
   prerequisites: { icon: CheckCircle2, color: 'text-gray-600', bg: 'bg-gray-50 dark:bg-gray-950', border: 'border-gray-500' },
 }
 

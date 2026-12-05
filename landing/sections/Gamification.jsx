@@ -21,7 +21,7 @@ export function Gamification() {
             eyebrow="gamificação de verdade"
             title={
               <>
-                Transforme aprendizado em <span className="text-accent">progresso.</span>
+                Transforme aprendizado em <span className="text-brand-400">progresso.</span>
               </>
             }
             id="progresso-title"
@@ -41,7 +41,7 @@ export function Gamification() {
               {xpTable.map((row) => (
                 <li key={row.activity} className="flex items-center justify-between py-2 text-sm">
                   <span className="font-semibold text-secondary">{row.activity}</span>
-                  <span className="font-mono font-bold text-accent">+{row.xp} XP</span>
+                  <span className="font-mono font-bold text-brand-400">+{row.xp} XP</span>
                 </li>
               ))}
             </ul>
@@ -57,7 +57,7 @@ export function Gamification() {
                 key={b.days}
                 className="rounded-lg border-2 border-border bg-surface px-3 py-2 font-mono text-xs font-bold text-secondary"
               >
-                {b.days} dias <span className="text-accent">{b.bonus}</span>
+                {b.days} dias <span className="text-brand-400">{b.bonus}</span>
               </span>
             ))}
           </Reveal>

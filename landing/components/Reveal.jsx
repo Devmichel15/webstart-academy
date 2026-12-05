@@ -27,7 +27,7 @@ export function SectionHeader({ eyebrow, title, children, align = 'center', id }
   return (
     <Reveal className={`flex flex-col gap-4 ${alignment}`}>
       {eyebrow && (
-        <p className="font-mono text-sm font-semibold tracking-wider text-accent" aria-hidden="true">
+        <p className="font-mono text-sm font-semibold tracking-wider text-lilac" aria-hidden="true">
           {'//'} {eyebrow}
         </p>
       )}

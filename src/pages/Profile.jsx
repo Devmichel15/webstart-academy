@@ -61,7 +61,7 @@ const TABS = [
 
 function trailColor(trailId) {
   const config = trailTechConfig[trailId];
-  return config?.brandColor || "#10b981";
+  return config?.brandColor || "#059669";
 }
 
 function currentUserAvatar(user) {
@@ -340,7 +340,7 @@ export default function Profile() {
                   </span>
                 )}
                 {isActive && (
-                  <span className="absolute inset-x-2 -bottom-px h-[3px] rounded-full bg-accent" />
+                  <span className="absolute inset-x-2 -bottom-px h-[3px] rounded-full bg-brand-500" />
                 )}
               </button>
             );
@@ -348,7 +348,7 @@ export default function Profile() {
           {username && (
             <Link
               to={`/u/${username}`}
-              className="ml-auto flex shrink-0 items-center gap-2 self-center rounded-full border-2 border-strong px-3 py-1 text-xs font-bold text-secondary transition-colors hover:border-accent hover:text-accent"
+              className="ml-auto flex shrink-0 items-center gap-2 self-center rounded-full border-2 border-strong px-3 py-1 text-xs font-bold text-secondary transition-colors hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-300"
             >
               <Globe size={14} /> Ver como visitante
             </Link>
@@ -364,7 +364,7 @@ export default function Profile() {
                 className="h-32 w-32 rounded-full border-3 border-brand-800 object-cover shadow-brutal lg:h-auto lg:w-full lg:max-w-[272px] lg:aspect-square"
               />
             ) : (
-              <div className="flex h-32 w-32 items-center justify-center rounded-full border-3 border-brand-800 bg-accent-soft text-5xl font-black text-accent shadow-brutal lg:h-auto lg:w-full lg:max-w-[272px] lg:aspect-square lg:text-8xl">
+              <div className="flex h-32 w-32 items-center justify-center rounded-full border-3 border-brand-800 bg-brand-50 dark:bg-brand-900/40 text-5xl font-black text-brand-600 dark:text-brand-300 shadow-brutal lg:h-auto lg:w-full lg:max-w-[272px] lg:aspect-square lg:text-8xl">
                 {(displayName || "A").charAt(0).toUpperCase()}
               </div>
             )}
@@ -374,7 +374,7 @@ export default function Profile() {
                 {displayName}
               </h1>
               {username && (
-                <p className="break-words font-bold text-accent">@{username}</p>
+                <p className="break-words font-bold text-brand-600 dark:text-brand-300">@{username}</p>
               )}
             </div>
 
@@ -385,7 +385,7 @@ export default function Profile() {
             <button
               type="button"
               onClick={() => navigate("/editar-perfil")}
-              className="w-full rounded-xl border-2 border-strong bg-surface px-3 py-2 text-sm font-black text-primary shadow-brutal transition-colors hover:border-accent"
+              className="w-full rounded-xl border-2 border-strong bg-surface px-3 py-2 text-sm font-black text-primary shadow-brutal transition-colors hover:border-brand-500"
             >
               Editar perfil
             </button>
@@ -415,7 +415,7 @@ export default function Profile() {
                       href={l.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 hover:text-accent"
+                      className="flex items-center gap-2 hover:text-brand-600 dark:hover:text-brand-300"
                     >
                       <Icon size={16} /> {l.label}
                     </a>
@@ -499,7 +499,7 @@ export default function Profile() {
                         </b>
                         <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface-hover">
                           <div
-                            className="h-full rounded-full bg-accent transition-all"
+                            className="h-full rounded-full bg-brand-500 transition-all"
                             style={{ width: `${progressPercent}%` }}
                           />
                         </div>
@@ -539,7 +539,7 @@ export default function Profile() {
 
                   {firstIncompleteLesson && (
                     <div className="mt-3.5 flex flex-wrap items-center gap-4 rounded-2xl border-2 border-strong bg-surface p-4 shadow-brutal">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-500 font-black text-white">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500 font-black text-white">
                         <Code2 size={20} />
                       </div>
                       <div className="min-w-0 flex-1">
@@ -556,7 +556,7 @@ export default function Profile() {
                             ? `/video-aula/${firstIncompleteLesson.id}`
                             : `/aula/${firstIncompleteLesson.id}`
                         }
-                        className="rounded-full bg-accent px-5 py-2 text-sm font-black text-white shadow-brutal transition-colors hover:brightness-110"
+                        className="rounded-full bg-brand-500 px-5 py-2 text-sm font-black text-white shadow-brutal transition-colors hover:brightness-110"
                       >
                         Continuar
                       </Link>
@@ -570,8 +570,8 @@ export default function Profile() {
                       Trilhas em andamento
                     </h2>
                     <Link
-                      to="/trilhas"
-                      className="text-sm font-semibold text-accent hover:underline"
+                      to="/cursos"
+                      className="text-sm font-semibold text-brand-600 dark:text-brand-300 hover:underline"
                     >
                       Ver todas as {totalTrails}
                     </Link>
@@ -579,8 +579,8 @@ export default function Profile() {
                   {inProgressTrails.length === 0 ? (
                     <p className="rounded-xl border-2 border bg-surface p-4 text-sm text-secondary">
                       Ainda não iniciaste nenhuma trilha.{" "}
-                      <Link to="/trilhas" className="font-bold text-accent">
-                        Explorar trilhas
+                      <Link to="/cursos" className="font-bold text-brand-600 dark:text-brand-300">
+                        Explorar cursos
                       </Link>
                     </p>
                   ) : (
@@ -590,15 +590,15 @@ export default function Profile() {
                         return (
                           <Link
                             key={trail.id}
-                            to={`/trilhas/${trail.id}`}
-                            className="block min-w-0 rounded-xl border-2 border-strong bg-surface p-4 transition-colors hover:border-accent"
+                            to={`/cursos/${trail.id}`}
+                            className="block min-w-0 rounded-xl border-2 border-strong bg-surface p-4 transition-colors hover:border-brand-500"
                           >
                             <div className="flex items-center gap-2.5">
                               <span
                                 className="h-3 w-3 shrink-0 rounded-sm"
                                 style={{ backgroundColor: trailColor(trail.id) }}
                               />
-                              <span className="truncate font-bold text-accent">
+                              <span className="truncate font-bold text-brand-600 dark:text-brand-300">
                                 {trail.title}
                               </span>
                               <span className="ml-auto shrink-0 rounded-full border-2 border-strong px-2 text-[11px] font-bold text-secondary">
@@ -609,7 +609,7 @@ export default function Profile() {
                             </div>
                             <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-hover">
                               <div
-                                className="h-full rounded-full bg-accent transition-all"
+                                className="h-full rounded-full bg-brand-500 transition-all"
                                 style={{ width: `${stats.progress}%` }}
                               />
                             </div>
@@ -630,7 +630,7 @@ export default function Profile() {
                     <button
                       type="button"
                       onClick={openCreate}
-                      className="text-sm font-semibold text-accent hover:underline"
+                      className="text-sm font-semibold text-brand-600 dark:text-brand-300 hover:underline"
                     >
                       Publicar projeto
                     </button>
@@ -642,7 +642,7 @@ export default function Profile() {
                         className="min-w-0 rounded-xl border-2 border-strong bg-surface p-4"
                       >
                         <div className="flex items-center gap-2.5">
-                          <span className="truncate font-bold text-accent">
+                          <span className="truncate font-bold text-brand-600 dark:text-brand-300">
                             {project.title}
                           </span>
                           <span className="ml-auto shrink-0 rounded-full border-2 border-strong px-2 text-[11px] font-bold text-secondary">
@@ -657,7 +657,7 @@ export default function Profile() {
                             {project.tags.slice(0, 4).map((tag) => (
                               <span
                                 key={tag}
-                                className="text-sm font-semibold text-accent"
+                                className="text-sm font-semibold text-brand-600 dark:text-brand-300"
                               >
                                 #{tag}
                               </span>
@@ -678,7 +678,7 @@ export default function Profile() {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Abrir projeto ${project.title}`}
-                              className="ml-auto rounded p-1 hover:text-accent"
+                              className="ml-auto rounded p-1 hover:text-brand-600 dark:hover:text-brand-300"
                             >
                               <ExternalLink size={16} />
                             </a>
@@ -689,7 +689,7 @@ export default function Profile() {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Abrir GitHub de ${project.title}`}
-                              className="rounded p-1 hover:text-accent"
+                              className="rounded p-1 hover:text-brand-600 dark:hover:text-brand-300"
                             >
                               <Github size={16} />
                             </a>
@@ -700,7 +700,7 @@ export default function Profile() {
                     <button
                       type="button"
                       onClick={openCreate}
-                      className="grid min-h-[140px] place-items-center rounded-xl border-2 border-dashed border-strong bg-surface p-4 text-center text-secondary transition-colors hover:border-accent hover:text-accent"
+                      className="grid min-h-[140px] place-items-center rounded-xl border-2 border-dashed border-strong bg-surface p-4 text-center text-secondary transition-colors hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-300"
                     >
                       <span>
                         <Plus size={20} className="mx-auto mb-1" />
@@ -750,7 +750,7 @@ export default function Profile() {
                               : ""
                           }`}
                         >
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-600 dark:text-brand-300">
                             <CheckCircle2 size={16} />
                           </div>
                           <p className="flex-1 text-sm text-primary">
@@ -782,15 +782,15 @@ export default function Profile() {
                     return (
                       <Link
                         key={trail.id}
-                        to={`/trilhas/${trail.id}`}
-                        className="block min-w-0 rounded-xl border-2 border-strong bg-surface p-4 transition-colors hover:border-accent"
+                        to={`/cursos/${trail.id}`}
+                        className="block min-w-0 rounded-xl border-2 border-strong bg-surface p-4 transition-colors hover:border-brand-500"
                       >
                         <div className="flex items-center gap-2.5">
                           <span
                             className="h-3 w-3 shrink-0 rounded-sm"
                             style={{ backgroundColor: trailColor(trail.id) }}
                           />
-                          <span className="truncate font-bold text-accent">
+                          <span className="truncate font-bold text-brand-600 dark:text-brand-300">
                             {trail.title}
                           </span>
                           <span className="ml-auto shrink-0 rounded-full border-2 border-strong px-2 text-[11px] font-bold text-secondary">
@@ -803,7 +803,7 @@ export default function Profile() {
                         </div>
                         <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-hover">
                           <div
-                            className="h-full rounded-full bg-accent transition-all"
+                            className="h-full rounded-full bg-brand-500 transition-all"
                             style={{ width: `${stats.progress}%` }}
                           />
                         </div>
@@ -827,7 +827,7 @@ export default function Profile() {
                   <button
                     type="button"
                     onClick={openCreate}
-                    className="text-sm font-semibold text-accent hover:underline"
+                    className="text-sm font-semibold text-brand-600 dark:text-brand-300 hover:underline"
                   >
                     Publicar projeto
                   </button>
@@ -858,7 +858,7 @@ export default function Profile() {
                         className="min-w-0 rounded-xl border-2 border-strong bg-surface p-4"
                       >
                         <div className="flex items-center gap-2.5">
-                          <span className="truncate font-bold text-accent">
+                          <span className="truncate font-bold text-brand-600 dark:text-brand-300">
                             {project.title}
                           </span>
                           <span className="ml-auto shrink-0 rounded-full border-2 border-strong px-2 text-[11px] font-bold text-secondary">
@@ -873,7 +873,7 @@ export default function Profile() {
                             {project.tags.map((tag) => (
                               <span
                                 key={tag}
-                                className="text-sm font-semibold text-accent"
+                                className="text-sm font-semibold text-brand-600 dark:text-brand-300"
                               >
                                 #{tag}
                               </span>
@@ -893,7 +893,7 @@ export default function Profile() {
                               href={project.projectUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="ml-auto rounded p-1 hover:text-accent"
+                              className="ml-auto rounded p-1 hover:text-brand-600 dark:hover:text-brand-300"
                             >
                               <ExternalLink size={16} />
                             </a>
@@ -903,7 +903,7 @@ export default function Profile() {
                               href={project.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded p-1 hover:text-accent"
+                              className="rounded p-1 hover:text-brand-600 dark:hover:text-brand-300"
                             >
                               <Github size={16} />
                             </a>
@@ -911,7 +911,7 @@ export default function Profile() {
                           <button
                             type="button"
                             onClick={() => openEdit(project)}
-                            className="text-xs font-bold text-secondary hover:text-accent"
+                            className="text-xs font-bold text-secondary hover:text-brand-600 dark:hover:text-brand-300"
                           >
                             Editar
                           </button>

@@ -8,8 +8,6 @@ import { Button } from '../components/ui/Button'
 import { Badge } from '../components/ui/Badge'
 import { PageSkeleton } from '../components/ui/Skeleton.jsx'
 import { LessonRenderer } from '../components/lesson/LessonRenderer.jsx'
-import { AITutor } from '../components/ai/AITutor'
-import { ProactiveTutorTrigger } from '../components/ai/ProactiveTutorTrigger'
 import { getCourseById } from '../services/courseService.js'
 import { getLessonById, getNextLesson } from '../services/lessonService.js'
 import { useProgress } from '../hooks/useProgress.js'
@@ -33,7 +31,6 @@ export default function Lesson() {
         const courseData = await getCourseById(data.courseId)
         setCourse(courseData)
       }
-
       setLoading(false)
     }
 
@@ -63,8 +60,8 @@ export default function Lesson() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Aula não encontrada</h1>
-        <Link to="/trilhas" className="mt-4 inline-block font-bold text-brand-600 underline">
-          Voltar às trilhas
+        <Link to="/cursos" className="mt-4 inline-block font-bold text-brand-600 underline">
+          Voltar aos cursos
         </Link>
       </div>
     )
@@ -88,7 +85,7 @@ export default function Lesson() {
     <>
     <SEO title={lesson.hero?.title || lesson.title} description={lesson.hero?.subtitle || lesson.description} url={`/aula/${lessonId}`} />
     <div>
-      <Link to={`/trilhas/${lesson.courseId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-secondary hover:underline">
+      <Link to={`/cursos/${lesson.courseId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-secondary hover:underline">
         <ArrowLeft size={16} />
         Voltar para {course?.title}
       </Link>
@@ -96,7 +93,7 @@ export default function Lesson() {
       <motion.section
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-8 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-8 text-white shadow-[6px_6px_0_0_#064e3b] dark:border-brand-400 dark:shadow-[6px_6px_0_0_#34d399]"
+        className="mb-8 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-8 text-white shadow-brand-lg dark:border-brand-400"
       >
         <Badge className="mb-4 !border-white/30 !bg-white/20 !text-white">{course?.title}</Badge>
         <h1 className="mb-2 text-3xl font-black md:text-4xl">{lesson.hero?.title || lesson.title}</h1>
@@ -104,12 +101,6 @@ export default function Lesson() {
       </motion.section>
 
       <LessonRenderer lesson={lesson} />
-
-      <div id="ai-tutor" className="mt-8 scroll-mt-24">
-        <Card>
-          <AITutor lessonContext={lesson.title} />
-        </Card>
-      </div>
 
       {nextLesson && (
         <div className="mt-6 flex justify-end">
@@ -120,15 +111,6 @@ export default function Lesson() {
         </div>
       )}
     </div>
-    <ProactiveTutorTrigger />
     </>
-  )
-}
-
-function Card({ children, className = '' }) {
-  return (
-    <div className={`rounded-xl border-3 border-strong bg-surface p-5 ${className}`}>
-      {children}
-    </div>
   )
 }

@@ -44,6 +44,7 @@ export function ProfileView({
   const level = profile?.level ?? 0;
   const xp = profile?.xp ?? 0;
   const streak = profile?.streak ?? 0;
+  const longestStreak = profile?.longestStreak ?? 0;
   const completedLessonsCount = profile?.completedLessonsCount ?? 0;
 
   const links = [
@@ -69,7 +70,7 @@ export function ProfileView({
             <button
               type="button"
               onClick={onEdit}
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-800 bg-brand-500 px-4 py-2 text-sm font-black text-white shadow-[3px_3px_0_0_#064e3b] transition hover:bg-brand-600 dark:border-brand-400"
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-800 bg-brand-500 px-4 py-2 text-sm font-black text-white shadow-brand transition hover:bg-brand-600 dark:border-brand-400"
             >
               Editar perfil
             </button>
@@ -134,16 +135,21 @@ export function ProfileView({
               </div>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
-              <span className="rounded-full border-2 border-strong bg-accent-soft px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
+              <span className="rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
                 Nível {level}
               </span>
-              <span className="rounded-full border-2 border-strong bg-accent-soft px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
+              <span className="rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
                 {xp} XP
               </span>
-              <span className="rounded-full border-2 border-strong bg-accent-soft px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
+              <span className="rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
                 {streak} dias seguidos
               </span>
-              <span className="rounded-full border-2 border-strong bg-accent-soft px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
+              {longestStreak > 0 && (
+                <span className="rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
+                  Recorde: {longestStreak} dias
+                </span>
+              )}
+              <span className="rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-xs font-bold text-primary dark:bg-surface">
                 {completedLessonsCount} aulas concluídas
               </span>
             </div>
@@ -226,7 +232,7 @@ export function ProfileView({
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border-2 border-strong bg-accent-soft px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary dark:bg-surface"
+                        className="rounded-md border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary dark:bg-surface"
                       >
                         #{tag}
                       </span>

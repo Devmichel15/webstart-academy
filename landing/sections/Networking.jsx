@@ -22,8 +22,8 @@ export function Networking() {
               cx={cx}
               cy={cy}
               r="34"
-              fill="#10b981"
-              stroke="#022c22"
+              fill="#059669"
+              stroke="#01241a"
               strokeWidth="3"
               initial={reduced ? false : { scale: 0 }}
               whileInView={{ scale: 1 }}
@@ -33,7 +33,7 @@ export function Networking() {
             <text x={cx} y={cy - 4} textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800">
               Você
             </text>
-            <text x={cx} y={cy + 12} textAnchor="middle" fill="#ecfdf5" fontSize="9" fontWeight="600">
+            <text x={cx} y={cy + 12} textAnchor="middle" fill="#ebf7f3" fontSize="9" fontWeight="600">
               WebStart
             </text>
 
@@ -54,7 +54,7 @@ export function Networking() {
                     y1={y1}
                     x2={x2}
                     y2={y2}
-                    stroke="#34d399"
+                    stroke="#4bb393"
                     strokeWidth="1.5"
                     strokeDasharray="5 4"
                     initial={reduced ? false : { pathLength: 0, opacity: 0 }}

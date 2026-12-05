@@ -34,18 +34,33 @@ function toFormValues(project) {
   }
 }
 
-export function ProjectFormModal({ open, project = null, author = null, submitting = false, onClose, onSave }) {
-  const [form, setForm] = useState(EMPTY_FORM)
+export function ProjectFormModal(props) {
+  if (!props.open) return null
+  return <ProjectFormModalContent key={props.project?.id || 'new'} {...props} />
+}
+
+function ProjectFormModalContent({ open, project = null, author = null, submitting = false, onClose, onSave }) {
+  const initialForm = toFormValues(project)
+  const initialTags = project ? project.tags || [] : []
+  const initialKeptPaths = project ? project.imagePaths || [] : []
+  const [form, setForm] = useState(() => initialForm)
   const [touched, setTouched] = useState({})
   const [tagsLimitError, setTagsLimitError] = useState(null)
-  const [tagsPreview, setTagsPreview] = useState([])
+  const [tagsPreview, setTagsPreview] = useState(() => initialTags)
   const [imageFiles, setImageFiles] = useState([])
-  const [keptPaths, setKeptPaths] = useState([])
+  const [keptPaths, setKeptPaths] = useState(() => initialKeptPaths)
   const [imageErrors, setImageErrors] = useState([])
   const [activeIndex, setActiveIndex] = useState(0)
   const [dragActive, setDragActive] = useState(false)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
-  const [initialSnapshot, setInitialSnapshot] = useState(null)
+  const [initialSnapshot] = useState(() =>
+    JSON.stringify({
+      form: initialForm,
+      tags: initialTags,
+      kept: initialKeptPaths,
+      files: 0,
+    }),
+  )
   const fileInputRef = useRef(null)
   const panelRef = useRef(null)
   const titleRef = useRef(null)
@@ -55,40 +70,6 @@ export function ProjectFormModal({ open, project = null, author = null, submitti
   useEffect(() => {
     fileUrlsRef.current = fileUrls
   }, [fileUrls])
-
-  const revokeFileUrls = (map = fileUrlsRef.current) => {
-    map.forEach((url) => URL.revokeObjectURL(url))
-    setFileUrls(new Map())
-  }
-
-  useEffect(() => {
-    if (open) {
-      const nextForm = toFormValues(project)
-      setForm(nextForm)
-      setTouched({})
-      setTagsLimitError(null)
-      setTagsPreview(project ? project.tags || [] : [])
-      setImageFiles([])
-      setKeptPaths(project ? (project.imagePaths || []) : [])
-      setImageErrors([])
-      setActiveIndex(0)
-      setConfirmDiscard(false)
-      setDragActive(false)
-      setInitialSnapshot(
-        JSON.stringify({
-          form: nextForm,
-          tags: project ? project.tags || [] : [],
-          kept: project ? project.imagePaths || [] : [],
-          files: 0,
-        }),
-      )
-    } else {
-      revokeFileUrls()
-      setImageFiles([])
-      setKeptPaths([])
-      setImageErrors([])
-    }
-  }, [open, project])
 
   useEffect(() => {
     if (!open) return undefined
@@ -399,7 +380,7 @@ export function ProjectFormModal({ open, project = null, author = null, submitti
                 disabled={submitting}
                 onClick={() => fileInputRef.current?.click()}
                 className={`flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center transition-colors disabled:cursor-not-allowed ${
-                  dragActive ? 'bg-accent-soft' : ''
+                  dragActive ? 'bg-brand-50 dark:bg-brand-900/40' : ''
                 }`}
               >
                 <ImageIcon size={48} strokeWidth={1.4} className="text-secondary" />
@@ -428,7 +409,7 @@ export function ProjectFormModal({ open, project = null, author = null, submitti
                           aria-label={`Ver imagem ${index + 1}`}
                           onClick={() => setActiveIndex(index)}
                           className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                            index === currentIndex ? 'bg-accent' : 'bg-primary/30'
+                            index === currentIndex ? 'bg-brand-500' : 'bg-primary/30'
                           }`}
                         />
                       ))}
@@ -451,7 +432,7 @@ export function ProjectFormModal({ open, project = null, author = null, submitti
                     <div
                       key={entry.key}
                       className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 ${
-                        index === currentIndex ? 'border-accent' : 'border-border'
+                        index === currentIndex ? 'border-brand-500' : 'border-border'
                       }`}
                     >
                       <button
@@ -503,7 +484,7 @@ export function ProjectFormModal({ open, project = null, author = null, submitti
                   className="h-8 w-8 shrink-0 rounded-full border-2 border-border object-cover"
                 />
               ) : (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-border bg-accent-soft">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-border bg-brand-50 dark:bg-brand-900/40">
                   <User size={15} className="text-secondary" />
                 </div>
               )}
@@ -559,7 +540,7 @@ export function ProjectFormModal({ open, project = null, author = null, submitti
                   disabled={submitting}
                   onClick={() => removeTag(tag)}
                   aria-label={`Remover tag ${tag}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent transition-colors hover:bg-accent/20 disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-full bg-brand-50 dark:bg-brand-900/40 px-2.5 py-1 text-xs font-bold text-brand-600 dark:text-brand-300 transition-colors hover:bg-brand-500/20 disabled:opacity-50"
                 >
                   #{tag}
                   <X size={11} />

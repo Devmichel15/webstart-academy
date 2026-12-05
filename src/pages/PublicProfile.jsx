@@ -10,6 +10,7 @@ import {
   getPublicProjectsByUsername,
 } from "../services/publicProfileService.js";
 import { useAuth } from "../hooks/useAuth.js";
+import { getMyStreak } from "../services/streakService.js";
 
 export default function PublicProfile() {
   const { username } = useParams();
@@ -38,7 +39,9 @@ export default function PublicProfile() {
           setActivity([]);
           setProjects([]);
         } else {
-          setProfile(p);
+          const streakRow = await getMyStreak(p.id).catch(() => null);
+          if (!active) return;
+          setProfile({ ...p, longestStreak: streakRow?.longest_streak || 0 });
           setActivity(a || []);
           setProjects(pr || []);
         }
@@ -77,7 +80,7 @@ export default function PublicProfile() {
         <Header title="Perfil não encontrado" subtitle="Este perfil não está disponível." />
         <div className="rounded-xl border-2 border-strong bg-surface p-8 text-center">
           <p className="text-sm text-secondary">Perfil não encontrado</p>
-          <Link to="/" className="mt-4 inline-block rounded-xl border-2 border-brand-800 bg-brand-500 px-4 py-2 text-sm font-black text-white shadow-[3px_3px_0_0_#064e3b]">
+          <Link to="/" className="mt-4 inline-block rounded-xl border-2 border-brand-800 bg-brand-500 px-4 py-2 text-sm font-black text-white shadow-brand">
             Voltar ao início
           </Link>
         </div>

@@ -23,13 +23,8 @@ export default function AdminReports() {
   const [pendingAction, setPendingAction] = useState(null)
   const [acting, setActing] = useState(false)
 
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError(false)
-    try {
+  const fetchReportDetails = useCallback(async () => {
       const list = await listReports()
-      setReports(list)
-
       const reporterIds = [...new Set(list.map((r) => r.reporter_id))]
       const authors = await hydrateAuthors([...reporterIds.map((id) => ({ authorId: id }))])
 
@@ -58,18 +53,48 @@ export default function AdminReports() {
         }
         enriched[report.id] = item
       }
-      setDetails(enriched)
+      return { list, details: enriched }
+  }, [])
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    setError(false)
+    try {
+      const { list, details } = await fetchReportDetails()
+      setReports(list)
+      setDetails(details)
     } catch {
       setError(true)
       showError('Não foi possível carregar as denúncias.')
     } finally {
       setLoading(false)
     }
-  }, [showError])
+  }, [fetchReportDetails, showError])
 
   useEffect(() => {
-    load()
-  }, [load])
+    let active = true
+    const loadInitialReports = async () => {
+      try {
+        const { list, details } = await fetchReportDetails()
+        if (active) {
+          setReports(list)
+          setDetails(details)
+          setError(false)
+        }
+      } catch {
+        if (active) {
+          setError(true)
+          showError('Não foi possível carregar as denúncias.')
+        }
+      } finally {
+        if (active) setLoading(false)
+      }
+    }
+    loadInitialReports()
+    return () => {
+      active = false
+    }
+  }, [fetchReportDetails, showError])
 
   const handleResolve = async () => {
     if (!pendingAction || acting) return

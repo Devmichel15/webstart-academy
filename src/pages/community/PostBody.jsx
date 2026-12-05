@@ -68,7 +68,7 @@ export function PostBody({
               href={linkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="mt-3 flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-300 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
             >
               <Link2 size={16} className="shrink-0" />
               <span className="truncate">{linkDomain(linkUrl)}</span>
@@ -84,7 +84,7 @@ export function PostBody({
                   key={tag}
                   type="button"
                   onClick={() => onTagClick?.(tag)}
-                  className="font-semibold text-accent transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="font-semibold text-brand-600 dark:text-brand-300 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                 >
                   #{tag}
                 </button>

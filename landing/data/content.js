@@ -1,6 +1,6 @@
 export const stats = {
-  members: 160,
-  trails: 12,
+  members: 203,
+  trails: 15,
   achievements: 12,
 }
 
@@ -11,12 +11,15 @@ export const trails = [
   { id: 'css', title: 'CSS3', color: '#2196F3', status: 'available', devicon: 'devicon-css3-plain-wordmark' },
   { id: 'javascript', title: 'JavaScript Completo & Prático', color: '#F7DF1E', textDark: true, status: 'available', devicon: 'devicon-javascript-plain' },
   { id: 'php', title: 'PHP Moderno', color: '#9B9DD4', status: 'available', devicon: 'devicon-php-plain' },
+  { id: 'python', title: 'Python 3', color: '#3776AB', status: 'available', devicon: 'devicon-python-plain' },
   { id: 'git-github', title: 'Git & GitHub', color: '#F4725B', status: 'available', devicon: 'devicon-git-plain' },
-  { id: 'react', title: 'React', color: '#90E0EF', textDark: true, status: 'soon', devicon: 'devicon-react-original' },
+  { id: 'react', title: 'ReactJS para Iniciantes', color: '#90E0EF', textDark: true, status: 'available', devicon: 'devicon-react-original' },
   { id: 'backend', title: 'Back-end com Node.js', color: '#4ADE80', textDark: true, status: 'soon', devicon: 'devicon-nodejs-plain' },
   { id: 'database', title: 'Banco de Dados', color: '#60A5FA', status: 'soon', devicon: 'devicon-postgresql-plain' },
   { id: 'apis', title: 'APIs REST', color: '#FF8A5C', status: 'soon', devicon: null, lucideIcon: 'link' },
   { id: 'deploy', title: 'Deploy & DevOps', color: '#60C4F0', status: 'soon', devicon: 'devicon-docker-plain' },
+  { id: 'sql-intensive', title: 'SQL Intensivo com PostgreSQL', color: '#60A5FA', status: 'available', devicon: 'devicon-postgresql-plain' },
+  { id: 'java-spring', title: 'Java + Spring', color: '#E76F00', status: 'available', devicon: 'devicon-spring-original' },
 ]
 
 export const featuredAchievements = [

@@ -47,7 +47,6 @@ export function CodeEditor({
   const textareaRef = useRef(null)
   const highlightRef = useRef(null)
   const [activeLine, setActiveLine] = useState(1)
-  const [scrollTop, setScrollTop] = useState(0)
 
   const safeValue = value ?? ''
   const lineCount = safeValue.split('\n').length
@@ -59,7 +58,6 @@ export function CodeEditor({
     if (ta && hl) {
       hl.scrollTop = ta.scrollTop
       hl.scrollLeft = ta.scrollLeft
-      setScrollTop(ta.scrollTop)
     }
   }, [])
 

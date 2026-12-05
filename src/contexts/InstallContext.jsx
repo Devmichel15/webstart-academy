@@ -206,6 +206,7 @@ export function InstallProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useInstall() {
   const context = useContext(InstallContext);
   if (!context) {

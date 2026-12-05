@@ -41,7 +41,7 @@ export function PostImages({ imagePaths = [], title = '' }) {
             type="button"
             onClick={() => setLightboxIndex(index)}
             aria-label={`Ampliar ${image.alt}`}
-            className="group relative block w-full overflow-hidden bg-accent-soft"
+            className="group relative block w-full overflow-hidden bg-brand-50 dark:bg-brand-900/40"
           >
             <PostImage src={image.src} alt={image.alt} />
             <span className="pointer-events-none absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/10" />

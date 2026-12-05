@@ -4,6 +4,19 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+const DEV_RESET_SW = `self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    await self.clients.claim();
+    const keys = await caches.keys();
+    await Promise.all(keys.map((key) => caches.delete(key)));
+    const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    await self.registration.unregister();
+    await Promise.all(clients.map((client) => client.navigate(client.url).catch(() => undefined)));
+  })());
+});
+`;
+
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, fileURLToPath(new URL(".", import.meta.url)), "");
@@ -42,6 +55,22 @@ export default defineConfig(({ command, mode }) => {
       },
     },
     plugins: [
+      {
+        name: "webstart-dev-service-worker-reset",
+        apply: "serve",
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (req.url?.split("?")[0] !== "/sw.js") {
+              next();
+              return;
+            }
+            res.statusCode = 200;
+            res.setHeader("Content-Type", "text/javascript; charset=utf-8");
+            res.setHeader("Cache-Control", "no-store");
+            res.end(DEV_RESET_SW);
+          });
+        },
+      },
       react(),
       tailwindcss(),
       VitePWA({
@@ -50,7 +79,12 @@ export default defineConfig(({ command, mode }) => {
         srcDir: "public",
         filename: "sw.js",
         devOptions: {
-          enabled: true,
+          // Não registar service worker em desenvolvimento: evita que um SW
+          // antigo interfira com o fluxo de login/navegação em localhost. O
+          // middleware "webstart-dev-service-worker-reset" acima continua a
+          // servir /sw.js para desregistar SWs antigos. Em produção o SW é
+          // registado normalmente (ver src/main.jsx).
+          enabled: false,
           type: "module",
         },
         includeAssets: ["offline.html", "icons/*.png"],

@@ -5,6 +5,7 @@ export default function EmailPreferences() {
   const [searchParams] = useSearchParams()
   const uid = searchParams.get('uid')
   const token = searchParams.get('token')
+  const hasValidLink = Boolean(uid && token)
 
   const [marketingOptOut, setMarketingOptOut] = useState(false)
   const [notificationsOptOut, setNotificationsOptOut] = useState(false)
@@ -12,11 +13,7 @@ export default function EmailPreferences() {
   const [message, setMessage] = useState('')
 
   useEffect(() => {
-    if (!uid || !token) {
-      setStatus('error')
-      setMessage('Parâmetros inválidos.')
-      return
-    }
+    if (!hasValidLink) return undefined
 
     const appUrl = import.meta.env.VITE_APP_URL || window.location.origin
     fetch(`${appUrl}/api/email-preferences?uid=${encodeURIComponent(uid)}&token=${encodeURIComponent(token)}`)
@@ -31,7 +28,8 @@ export default function EmailPreferences() {
         setStatus('error')
         setMessage('Link inválido ou expirado.')
       })
-  }, [uid, token])
+    return undefined
+  }, [hasValidLink, uid, token])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -63,22 +61,22 @@ export default function EmailPreferences() {
     }
   }
 
-  if (status === 'loading') {
+  if (!hasValidLink) {
     return (
       <div style={styles.container}>
         <div style={styles.card}>
-          <p style={styles.loading}>A carregar...</p>
+          <h1 style={styles.title}>Preferências de Email</h1>
+          <div style={styles.error}>Parâmetros inválidos.</div>
         </div>
       </div>
     )
   }
 
-  if (status === 'error' && !uid) {
+  if (status === 'loading') {
     return (
       <div style={styles.container}>
         <div style={styles.card}>
-          <h1 style={styles.title}>Preferências de Email</h1>
-          <div style={styles.error}>{message}</div>
+          <p style={styles.loading}>A carregar...</p>
         </div>
       </div>
     )
@@ -146,7 +144,7 @@ const styles = {
   title: {
     fontSize: 20,
     fontWeight: 700,
-    color: '#064e3b',
+    color: '#023626',
     margin: '0 0 8px',
   },
   subtitle: {
@@ -170,10 +168,10 @@ const styles = {
   checkbox: {
     width: 18,
     height: 18,
-    accentColor: '#064e3b',
+    accentColor: '#023626',
   },
   button: {
-    background: '#064e3b',
+    background: '#023626',
     color: 'white',
     border: 'none',
     padding: '12px 24px',
@@ -185,8 +183,8 @@ const styles = {
     width: '100%',
   },
   success: {
-    background: '#d1fae5',
-    color: '#064e3b',
+    background: '#d7eee7',
+    color: '#023626',
     padding: 12,
     borderRadius: 8,
     fontSize: 14,

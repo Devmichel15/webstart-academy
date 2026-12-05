@@ -14,7 +14,7 @@ export function PlayerCardMock() {
         whileInView={{ opacity: 1, y: 0, rotate: 0 }}
         viewport={{ once: true, margin: '-64px' }}
         transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
-        className="relative overflow-hidden rounded-2xl border-3 border-brand-800 bg-surface shadow-[6px_6px_0_0_#34d39955] sm:max-w-md"
+        className="relative overflow-hidden rounded-2xl border-3 border-brand-800 bg-surface shadow-[6px_6px_0_0_#4bb39355] sm:max-w-md"
       >
         <div className="bg-gradient-to-br from-brand-500 to-brand-700 p-5 text-white sm:p-6">
           <div className="flex items-start justify-between gap-4">
@@ -56,7 +56,7 @@ export function PlayerCardMock() {
             {featuredAchievements.map((a) => (
               <span
                 key={a.id}
-                className="inline-flex items-center gap-1.5 rounded-md border-2 border-brand-500/40 bg-accent-soft px-2 py-1 text-[11px] font-bold text-accent"
+                className="inline-flex items-center gap-1.5 rounded-md border-2 border-brand-500/40 bg-brand-500-soft px-2 py-1 text-[11px] font-bold text-accent"
               >
                 {a.title}
               </span>

@@ -129,7 +129,10 @@ Explique de forma progressiva: o que é, como usar, por que é importante, boas 
       }),
     })
   } catch (fetchErr) {
-    throw new Error('Erro de rede ao contactar a IA. Verifica a tua ligação à internet.')
+    throw new Error(
+      'Erro de rede ao contactar a IA. Verifica a tua ligação à internet.',
+      { cause: fetchErr },
+    )
   }
 
   if (!response.ok) {

@@ -21,7 +21,7 @@ export function Hero() {
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border-2 border-brand-500/40 bg-accent-soft px-4 py-1.5 text-sm font-bold text-accent"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-lilac/40 bg-lilac-soft px-4 py-1.5 text-sm font-bold text-lilac"
           >
             <Sparkles size={14} aria-hidden="true" />
             Comunidade de programadores · 100% gratuita
@@ -34,7 +34,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.08 }}
             className="mt-6 text-5xl font-black leading-[1.04] tracking-tight sm:text-6xl xl:text-7xl"
           >
-            Seu próximo projeto <span className="text-accent">começa aqui.</span>
+            Seu próximo projeto <span className="text-brand-400">começa aqui.</span>
           </motion.h1>
 
           <motion.p
@@ -78,7 +78,7 @@ export function Hero() {
               <CountUp value={stats.members} prefix="+" suffix="" />
             </HeroStat>
             <HeroStat label="trilhas e cursos">
-              <CountUp value={12} prefix="+" />
+              <CountUp value={stats.trails} prefix="+" />
             </HeroStat>
             <HeroStat label="gratuito, sempre">100%</HeroStat>
           </motion.dl>

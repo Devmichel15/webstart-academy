@@ -30,7 +30,7 @@ export function Navbar() {
         <a href="#" className="flex items-center gap-2.5" aria-label="WebStart Academy — início">
           <img src={logoUrl} alt="" className="h-9 w-auto" width="36" height="37" />
           <span className="text-lg font-black tracking-tight">
-            WebStart<span className="text-accent">.</span>
+            WebStart<span className="text-brand-400">.</span>
           </span>
         </a>
 
@@ -50,7 +50,7 @@ export function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <a
             href="/login"
-            className="rounded-lg px-3 py-2 text-sm font-bold text-primary transition-colors hover:text-accent"
+            className="rounded-lg px-3 py-2 text-sm font-bold text-primary transition-colors hover:text-brand-400"
           >
             Entrar
           </a>

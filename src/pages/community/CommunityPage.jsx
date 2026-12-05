@@ -76,7 +76,8 @@ export default function CommunityPage() {
   const [sort, setSort] = useState('recent')
   const [activeTag, setActiveTag] = useState(null)
 
-  const [loading, setLoading] = useState(true)
+  const [feedRetryCount, setFeedRetryCount] = useState(0)
+  const [loadedFeedQuery, setLoadedFeedQuery] = useState(null)
   const [error, setError] = useState(null)
   const [lastDoc, setLastDoc] = useState(null)
   const [hasMore, setHasMore] = useState(false)
@@ -89,6 +90,8 @@ export default function CommunityPage() {
   const [deleting, setDeleting] = useState(false)
 
   const sentinelRef = useRef(null)
+  const feedRequestKey = JSON.stringify([user?.id || null, activeTag, sort, feedRetryCount])
+  const loading = loadedFeedQuery !== feedRequestKey
 
   useEffect(() => {
     if (!user) return undefined
@@ -105,32 +108,43 @@ export default function CommunityPage() {
     }
   }, [user])
 
-  const loadFeed = useCallback(
-    async ({ tag, sortMode }) => {
-      setLoading(true)
-      setError(null)
-      try {
-        const result = await getProjectsFeed({ pageSize: FEED_PAGE_SIZE, tag, sort: sortMode })
-        setProjects(result.projects)
-        setLastDoc(result.lastDoc)
-        setHasMore(result.hasMore)
-        setAuthors(await hydrateAuthors(result.projects))
-        if (user && result.projects.length > 0) {
-          const liked = await getLikedProjectIds(user.id, result.projects.map((p) => p.id))
-          setLikedIds(liked)
-        }
-      } catch (err) {
-        setError(toUserMessage(err, 'Não foi possível carregar o feed.'))
-      } finally {
-        setLoading(false)
-      }
-    },
-    [user],
-  )
+  const fetchFeed = useCallback(async ({ tag, sortMode }) => {
+    const result = await getProjectsFeed({ pageSize: FEED_PAGE_SIZE, tag, sort: sortMode })
+    const nextAuthors = await hydrateAuthors(result.projects)
+    const nextLikedIds =
+      user?.id && result.projects.length > 0
+        ? await getLikedProjectIds(user.id, result.projects.map((p) => p.id))
+        : null
+    return { result, nextAuthors, nextLikedIds }
+  }, [user])
 
   useEffect(() => {
-    loadFeed({ tag: activeTag, sortMode: sort })
-  }, [activeTag, sort, loadFeed])
+    let active = true
+    const loadFeed = async () => {
+      try {
+        const { result, nextAuthors, nextLikedIds } = await fetchFeed({
+          tag: activeTag,
+          sortMode: sort,
+        })
+        if (active) {
+          setProjects(result.projects)
+          setLastDoc(result.lastDoc)
+          setHasMore(result.hasMore)
+          setAuthors(nextAuthors)
+          if (nextLikedIds) setLikedIds(nextLikedIds)
+          setError(null)
+        }
+      } catch (err) {
+        if (active) setError(toUserMessage(err, 'Não foi possível carregar o feed.'))
+      } finally {
+        if (active) setLoadedFeedQuery(feedRequestKey)
+      }
+    }
+    loadFeed()
+    return () => {
+      active = false
+    }
+  }, [activeTag, feedRequestKey, fetchFeed, sort])
 
   const loadMore = useCallback(async () => {
     if (loading || loadingMore || !hasMore) return
@@ -306,7 +320,7 @@ export default function CommunityPage() {
 
   const tagFilterClass = (active) =>
     `shrink-0 whitespace-nowrap border-b-2 pb-1 text-xs font-bold uppercase tracking-wide transition-colors ${
-      active ? 'border-accent text-primary' : 'border-transparent text-secondary hover:text-primary'
+      active ? 'border-brand-500 text-primary' : 'border-transparent text-secondary hover:text-primary'
     }`
 
   const modalAuthor = {
@@ -336,13 +350,13 @@ export default function CommunityPage() {
               <button type="button" onClick={() => handleSelectSort('recent')} className={tabClass(sort === 'recent')}>
                 Recentes
                 {sort === 'recent' && (
-                  <span className="absolute bottom-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-accent" />
+                  <span className="absolute bottom-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-brand-500" />
                 )}
               </button>
               <button type="button" onClick={() => handleSelectSort('popular')} className={tabClass(sort === 'popular')}>
                 Populares
                 {sort === 'popular' && (
-                  <span className="absolute bottom-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-accent" />
+                  <span className="absolute bottom-0 left-1/2 h-1 w-14 -translate-x-1/2 rounded-full bg-brand-500" />
                 )}
               </button>
             </div>
@@ -380,7 +394,7 @@ export default function CommunityPage() {
                     className="h-10 w-10 shrink-0 rounded-full border-2 border-strong object-cover"
                   />
                 ) : (
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-strong bg-accent-soft">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40">
                     <User size={18} className="text-secondary" />
                   </div>
                 )}
@@ -402,7 +416,7 @@ export default function CommunityPage() {
             {!loading && error && (
               <div className="rounded-hard border border-border bg-surface p-8 text-center shadow-hard">
                 <p className="mb-4 font-bold text-red-500">{error}</p>
-                <Button variant="secondary" onClick={() => loadFeed({ tag: activeTag, sortMode: sort })}>
+                <Button variant="secondary" onClick={() => setFeedRetryCount((count) => count + 1)}>
                   Tentar novamente
                 </Button>
               </div>

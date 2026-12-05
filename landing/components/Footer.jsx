@@ -29,14 +29,14 @@ export function Footer() {
           <a href="#" className="flex items-center gap-2.5" aria-label="WebStart Academy — voltar ao topo">
             <img src={logoUrl} alt="" className="h-9 w-auto" width="36" height="37" loading="lazy" />
             <span className="text-lg font-black tracking-tight">
-              WebStart<span className="text-accent">.</span>
+              WebStart<span className="text-lilac">.</span>
             </span>
           </a>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-secondary">
             Uma comunidade gratuita para aprender programação, construir projetos reais e evoluir junto com outras
             pessoas da área de tecnologia.
           </p>
-          <p className="mt-4 inline-flex rounded-lg border-2 border-border bg-elevated px-3 py-1.5 font-mono text-xs font-semibold text-accent">
+          <p className="mt-4 inline-flex rounded-lg border-2 border-border bg-elevated px-3 py-1.5 font-mono text-xs font-semibold text-brand-400">
             +{stats.members} membros · +{stats.trails} trilhas · 100% gratuito
           </p>
         </div>
@@ -49,7 +49,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm font-semibold text-secondary transition-colors hover:text-accent"
+                    className="text-sm font-semibold text-secondary transition-colors hover:text-brand-400"
                   >
                     {link.label}
                   </a>

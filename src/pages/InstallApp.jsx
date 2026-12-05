@@ -41,7 +41,7 @@ function StepList({ steps }) {
     <ol className="space-y-3">
       {steps.map((step, index) => (
         <li key={step} className="flex items-start gap-3">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-strong bg-accent font-black text-white">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-strong bg-brand-500 font-black text-white">
             {index + 1}
           </span>
           <span className="pt-1 text-sm leading-6 text-reading">{step}</span>
@@ -98,7 +98,7 @@ function InstallAction() {
         type="button"
         onClick={handleInstall}
         disabled={busy}
-        className="brutal-btn inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 font-black text-white disabled:opacity-60"
+        className="brutal-btn inline-flex items-center justify-center gap-2 bg-brand-500 px-5 py-3 font-black text-white disabled:opacity-60"
       >
         <Download size={19} />
         Instalar agora
@@ -119,7 +119,7 @@ function InstallAction() {
       <button
         type="button"
         disabled
-        className="brutal-btn inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 font-black text-white opacity-60"
+        className="brutal-btn inline-flex items-center justify-center gap-2 bg-brand-500 px-5 py-3 font-black text-white opacity-60"
       >
         <Download size={19} />
         A preparar instalação...
@@ -135,7 +135,7 @@ function InstallAction() {
       <button
         type="button"
         onClick={scrollToGuide}
-        className="brutal-btn inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 font-black text-white"
+        className="brutal-btn inline-flex items-center justify-center gap-2 bg-brand-500 px-5 py-3 font-black text-white"
       >
         <Download size={19} />
         Ver passos manuais
@@ -147,7 +147,7 @@ function InstallAction() {
 function DeviceBadge({ active }) {
   if (!active) return null;
   return (
-    <span className="ml-auto rounded-full bg-accent px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">
+    <span className="ml-auto rounded-full bg-brand-500 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">
       O teu dispositivo
     </span>
   );
@@ -156,11 +156,11 @@ function DeviceBadge({ active }) {
 export default function InstallApp() {
   const { device, installed, openWelcome } = useInstall();
   const androidCardClass = device.android
-    ? "border-3 border-accent"
+    ? "border-3 border-brand-500"
     : "";
-  const iosCardClass = device.ios ? "border-3 border-accent" : "";
+  const iosCardClass = device.ios ? "border-3 border-brand-500" : "";
   const desktopCardClass = device.desktop
-    ? "border-3 border-accent"
+    ? "border-3 border-brand-500"
     : "";
   return (
     <>
@@ -192,10 +192,10 @@ export default function InstallApp() {
           </div>
         )}
 
-        <section className="mb-8 border-3 border-strong bg-accent-soft p-5 shadow-brutal md:p-7">
+        <section className="mb-8 border-3 border-strong bg-brand-50 dark:bg-brand-900/40 p-5 shadow-brutal md:p-7">
           <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center border-3 border-strong bg-accent text-white">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center border-3 border-strong bg-brand-500 text-white">
                 <Smartphone size={28} />
               </div>
               <div>
@@ -217,7 +217,7 @@ export default function InstallApp() {
           id="guia-manual"
           className="mb-4 flex items-center gap-2 scroll-mt-24"
         >
-          <Home size={21} className="text-accent" />
+          <Home size={21} className="text-brand-600 dark:text-brand-300" />
           <h2 className="text-xl font-black">Escolhe o teu aparelho</h2>
         </section>
 
@@ -285,7 +285,7 @@ export default function InstallApp() {
         <section className="mt-8 grid gap-5 md:grid-cols-2">
           <Card>
             <div className="mb-3 flex items-center gap-2">
-              <HelpCircle size={21} className="text-accent" />
+              <HelpCircle size={21} className="text-brand-600 dark:text-brand-300" />
               <h2 className="font-black">Não encontras a opção?</h2>
             </div>
             <ul className="space-y-2 text-sm leading-6 text-reading">
@@ -304,7 +304,7 @@ export default function InstallApp() {
           </Card>
           <Card>
             <div className="mb-3 flex items-center gap-2">
-              <Home size={21} className="text-accent" />
+              <Home size={21} className="text-brand-600 dark:text-brand-300" />
               <h2 className="font-black">Como sei que deu certo?</h2>
             </div>
             <p className="text-sm leading-6 text-reading">

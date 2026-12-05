@@ -102,7 +102,7 @@ export const labChallenges = [
     title: 'Grid de Cursos',
     description: 'Grid 2x2 com cards de cursos.',
     starterHtml: '<div class="grid">\n  <div class="item">HTML</div>\n  <div class="item">CSS</div>\n  <div class="item">JS</div>\n  <div class="item">React</div>\n</div>',
-    starterCss: '.grid {\n  \n}\n.item {\n  padding: 1rem;\n  border: 2px solid #064e3b;\n}',
+    starterCss: '.grid {\n  \n}\n.item {\n  padding: 1rem;\n  border: 2px solid #023626;\n}',
     hint: 'grid-template-columns: repeat(2, 1fr); gap: 1rem;',
   },
 ]

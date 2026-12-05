@@ -19,9 +19,9 @@ function buildWelcomeEmail(
     <html>
     <head><meta charset="utf-8"></head>
     <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #1a1a1a;">
-      <div style="background: linear-gradient(135deg, #064e3b, #065f46); padding: 32px; border-radius: 12px; text-align: center; margin-bottom: 24px;">
+      <div style="background: linear-gradient(135deg, #023626, #036647); padding: 32px; border-radius: 12px; text-align: center; margin-bottom: 24px;">
         <h1 style="color: white; margin: 0; font-size: 24px;">${message.title}</h1>
-        <p style="color: #a7f3d0; margin: 8px 0 0;">${message.body}</p>
+        <p style="color: #afddcf; margin: 8px 0 0;">${message.body}</p>
       </div>
 
       <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
@@ -32,7 +32,7 @@ function buildWelcomeEmail(
 
       <div style="text-align: center; margin-bottom: 32px;">
         <a href="${appUrl}"
-           style="display: inline-block; background: #064e3b; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px;">
+           style="display: inline-block; background: #023626; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 16px;">
           Começar agora →
         </a>
       </div>

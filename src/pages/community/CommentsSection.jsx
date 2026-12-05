@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Send, User } from 'lucide-react'
 import { useToast } from '../../contexts/ToastContext.jsx'
@@ -10,30 +10,37 @@ export function CommentsSection({ projectId, currentUser, onCountChange }) {
   const { showError } = useToast()
   const [comments, setComments] = useState([])
   const [authors, setAuthors] = useState({})
-  const [loading, setLoading] = useState(true)
+  const [loadedCommentsKey, setLoadedCommentsKey] = useState(null)
   const [error, setError] = useState(false)
   const [text, setText] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [reloadCount, setReloadCount] = useState(0)
   const listRef = useRef(null)
-
-  const loadComments = useCallback(async () => {
-    setLoading(true)
-    setError(false)
-    try {
-      const { comments } = await getComments({ projectId })
-      setComments(comments)
-      const hydrated = await hydrateAuthors(comments)
-      setAuthors(hydrated)
-    } catch {
-      setError(true)
-    } finally {
-      setLoading(false)
-    }
-  }, [projectId])
+  const commentsRequestKey = JSON.stringify([projectId, reloadCount])
+  const loading = loadedCommentsKey !== commentsRequestKey
 
   useEffect(() => {
+    let active = true
+    const loadComments = async () => {
+      try {
+        const { comments } = await getComments({ projectId })
+        const hydrated = await hydrateAuthors(comments)
+        if (active) {
+          setComments(comments)
+          setAuthors(hydrated)
+          setError(false)
+        }
+      } catch {
+        if (active) setError(true)
+      } finally {
+        if (active) setLoadedCommentsKey(commentsRequestKey)
+      }
+    }
     loadComments()
-  }, [loadComments])
+    return () => {
+      active = false
+    }
+  }, [commentsRequestKey, projectId])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -67,7 +74,7 @@ export function CommentsSection({ projectId, currentUser, onCountChange }) {
         {avatar ? (
           <img src={avatar} alt={name} className="h-8 w-8 rounded-full border-2 border-strong object-cover" />
         ) : (
-          <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-strong bg-accent-soft">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40">
             <User size={16} className="text-secondary" />
           </div>
         )}
@@ -99,7 +106,7 @@ export function CommentsSection({ projectId, currentUser, onCountChange }) {
           <button
             type="submit"
             disabled={!text.trim() || submitting}
-            className="flex items-center justify-center rounded-lg border-2 border-brand-800 bg-brand-500 px-3 text-sm font-black text-white shadow-[2px_2px_0_0_#064e3b] transition hover:bg-brand-600 disabled:opacity-60 dark:border-brand-400"
+            className="flex items-center justify-center rounded-lg border-2 border-brand-800 bg-brand-500 px-3 text-sm font-black text-white shadow-brand-xs transition hover:bg-brand-600 disabled:opacity-60 dark:border-brand-400"
           >
             {submitting ? '...' : <Send size={16} />}
           </button>
@@ -108,7 +115,11 @@ export function CommentsSection({ projectId, currentUser, onCountChange }) {
 
       {loading && <p className="text-sm text-secondary">A carregar comentários...</p>}
       {error && (
-        <button type="button" onClick={loadComments} className="text-sm font-bold text-brand-600 dark:text-brand-300">
+        <button
+          type="button"
+          onClick={() => setReloadCount((count) => count + 1)}
+          className="text-sm font-bold text-brand-600 dark:text-brand-300"
+        >
           Tentar novamente
         </button>
       )}

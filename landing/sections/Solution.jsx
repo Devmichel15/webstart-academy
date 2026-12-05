@@ -45,7 +45,7 @@ export function Solution() {
               eyebrow="a resposta"
               title={
                 <>
-                  Foi por isso que criamos a <span className="text-accent">WebStart</span>.
+                  Foi por isso que criamos a <span className="text-brand-400">WebStart</span>.
                 </>
               }
               id="metodo-title"
@@ -71,7 +71,7 @@ export function Solution() {
                   </div>
                   <div className="rounded-2xl border-2 border-border bg-surface p-5 transition-colors hover:border-brand-500/50 sm:p-6 flex-1">
                     <h3 className="flex items-center gap-2.5 text-lg font-black tracking-wide">
-                      <pillar.icon className="h-5 w-5 text-accent" aria-hidden="true" />
+                      <pillar.icon className="h-5 w-5 text-brand-400" aria-hidden="true" />
                       {pillar.key}
                     </h3>
                     <p className="mt-2 leading-relaxed text-secondary">{pillar.text}</p>

@@ -69,6 +69,39 @@
   </head>
   <body>
     <div id="root"></div>
+    <script type="module">
+      // Em desenvolvimento, remove um service worker de produção antigo que
+      // tenha ficado registado em /sw.js e esteja a servir módulos em cache.
+      // Sem isto, /sw.js no dev server é o ficheiro-fonte e falha a avaliação.
+      if (import.meta.env.DEV && "serviceWorker" in navigator) {
+        const RESET_KEY = "webstart:dev-sw-reset";
+        const scriptUrl = (registration) =>
+          registration.active?.scriptURL ||
+          registration.waiting?.scriptURL ||
+          registration.installing?.scriptURL ||
+          "";
+        navigator.serviceWorker
+          .getRegistrations()
+          .then(async (registrations) => {
+            const stale = registrations.filter((registration) => {
+              return /\/sw\.js(?:[?#]|$)/.test(scriptUrl(registration));
+            });
+            if (stale.length === 0) return;
+            await Promise.all(
+              stale.map((registration) => registration.unregister()),
+            );
+            if ("caches" in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((key) => caches.delete(key)));
+            }
+            if (!sessionStorage.getItem(RESET_KEY)) {
+              sessionStorage.setItem(RESET_KEY, "1");
+              window.location.reload();
+            }
+          })
+          .catch(() => {});
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

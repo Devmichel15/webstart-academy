@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { Crown, Medal, Trophy, User } from 'lucide-react'
 import { Header } from '../components/layout/Header.jsx'
@@ -16,7 +16,6 @@ export default function Ranking() {
 
   useEffect(() => {
     let active = true
-    setLoading(true)
     getTop10Users()
       .then((users) => {
         if (active) {
@@ -68,7 +67,7 @@ export default function Ranking() {
           {topUsers.map((user, index) => {
             const position = index + 1
             const MedalIcon = MEDALS[index] || Medal
-            const medalColor = index === 0 ? 'text-yellow-500' : index === 1 ? 'text-gray-400' : index === 2 ? 'text-orange-500' : 'text-brand-500'
+            const medalColor = index === 0 ? 'text-yellow-500' : index === 1 ? 'text-gray-400' : index === 2 ? 'text-orange-500' : 'text-accent'
             const name = user.name || user.username || 'Aluno'
             const username = user.username
             return (
@@ -104,7 +103,7 @@ export default function Ranking() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-lg font-black text-brand-600 dark:text-brand-300">{user.xp} XP</p>
+                  <p className="text-lg font-black text-accent">{user.xp} XP</p>
                   <p className="text-xs text-secondary">Nível {user.level}</p>
                 </div>
               </Card>

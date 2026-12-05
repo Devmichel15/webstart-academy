@@ -9,23 +9,37 @@ import { formatDatePt as formatPostDate } from '../../utils/formatDate.js'
 
 export function ProfileProjectsSection() {
   const { user } = useAuth()
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
+  const [projectState, setProjectState] = useState({
+    userId: null,
+    projects: [],
+    loading: true,
+    error: false,
+  })
 
   useEffect(() => {
     if (!user?.id) return undefined
     let active = true
-    setLoading(true)
-    setError(false)
     getUserProjects(user.id)
-      .then((list) => active && setProjects(list))
-      .catch(() => active && setError(true))
-      .finally(() => active && setLoading(false))
+      .then((list) => {
+        if (active) {
+          setProjectState({ userId: user.id, projects: list, loading: false, error: false })
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setProjectState({ userId: user.id, projects: [], loading: false, error: true })
+        }
+      })
     return () => {
       active = false
     }
   }, [user?.id])
+
+  const hasCurrentProjects = user?.id === projectState.userId
+  const projects = hasCurrentProjects ? projectState.projects : []
+  const loading =
+    Boolean(user?.id) && (!hasCurrentProjects || projectState.loading)
+  const error = hasCurrentProjects && projectState.error
 
   return (
     <Card className="mb-8">
@@ -110,7 +124,7 @@ export function ProfileProjectsSection() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border-2 border-strong bg-accent-soft px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary dark:bg-surface"
+                      className="rounded-md border-2 border-strong bg-brand-50 dark:bg-brand-900/40 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary dark:bg-surface"
                     >
                       #{tag}
                     </span>

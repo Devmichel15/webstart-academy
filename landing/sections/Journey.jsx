@@ -12,7 +12,7 @@ export function Journey() {
           eyebrow="do zero ao primeiro deploy"
           title={
             <>
-              Comece sem saber nada. <span className="text-accent">Evolua dentro de um ecossistema.</span>
+              Comece sem saber nada. <span className="text-brand-400">Evolua dentro de um ecossistema.</span>
             </>
           }
           id="jornada-title"

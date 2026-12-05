@@ -12,7 +12,7 @@ export function Projects() {
           eyebrow="mão na massa"
           title={
             <>
-              Não basta terminar cursos. <span className="text-accent">Você precisa saber construir.</span>
+              Não basta terminar cursos. <span className="text-brand-400">Você precisa saber construir.</span>
             </>
           }
           id="projetos-title"
@@ -49,7 +49,7 @@ export function Projects() {
             { title: 'Desafios guiados', text: 'Cada módulo termina com prática e projeto real.' },
           ].map((item) => (
             <div key={item.title} className="rounded-2xl border-2 border-border bg-surface p-5">
-              <MonitorPlay className="mx-auto h-5 w-5 text-accent" aria-hidden="true" />
+              <MonitorPlay className="mx-auto h-5 w-5 text-brand-400" aria-hidden="true" />
               <h3 className="mt-2 font-black">{item.title}</h3>
               <p className="mt-1 text-sm text-secondary">{item.text}</p>
             </div>

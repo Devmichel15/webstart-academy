@@ -52,7 +52,7 @@ export function PostHeader({
       />
     )
   ) : (
-    <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-strong bg-accent-soft">
+    <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-strong bg-brand-50 dark:bg-brand-900/40">
       <User size={18} className="text-secondary" />
     </div>
   )
@@ -62,7 +62,7 @@ export function PostHeader({
       <div className="relative shrink-0">
         {avatarNode}
         <span
-          className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-surface bg-accent text-white"
+          className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-surface bg-brand-500 text-white"
           title={action}
         >
           <EventIcon size={11} strokeWidth={3} />
@@ -83,7 +83,7 @@ export function PostHeader({
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Opções do projeto"
             aria-expanded={menuOpen}
-            className="rounded-lg p-1.5 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="rounded-lg p-1.5 text-secondary transition-colors hover:bg-surface-hover hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           >
             <MoreHorizontal size={18} />
           </button>

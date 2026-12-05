@@ -111,7 +111,7 @@ async function migrateCommunityData() {
   // 3. Import into Supabase (in order: projects first, then likes/comments)
   console.log('4. Importing projects into Supabase...')
   if (supabaseProjects.length > 0) {
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from('community_projects')
       .upsert(supabaseProjects, { onConflict: 'id' })
     if (error) {

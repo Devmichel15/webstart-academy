@@ -369,14 +369,14 @@ exports.handleEmailPreferences = onRequest({ cors: true }, async (req, res) => {
           <title>Preferências de Email — WebStart Academy</title>
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; color: #1a1a1a; background: #f8fafc; }
-            h1 { font-size: 20px; color: #064e3b; }
+            h1 { font-size: 20px; color: #023626; }
             label { display: block; margin: 16px 0; padding: 16px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; }
-            label:hover { border-color: #064e3b; }
+            label:hover { border-color: #023626; }
             input[type="checkbox"] { margin-right: 10px; }
-            button { background: #064e3b; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 16px; font-size: 14px; }
-            button:hover { background: #065f46; }
+            button { background: #023626; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 16px; font-size: 14px; }
+            button:hover { background: #036647; }
             .msg { padding: 12px; border-radius: 8px; margin-top: 16px; font-size: 14px; }
-            .ok { background: #d1fae5; color: #064e3b; }
+            .ok { background: #d7eee7; color: #023626; }
             .err { background: #fee2e2; color: #991b1b; }
           </style>
         </head>

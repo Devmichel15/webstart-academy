@@ -13,7 +13,7 @@ export default function Unavailable() {
         className="absolute inset-0 opacity-20"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #34d399 1px, transparent 1px), linear-gradient(to bottom, #34d399 1px, transparent 1px)",
+            "linear-gradient(to right, #4bb393 1px, transparent 1px), linear-gradient(to bottom, #4bb393 1px, transparent 1px)",
           backgroundSize: "44px 44px",
         }}
       />
@@ -23,7 +23,7 @@ export default function Unavailable() {
           <img src="/logo.svg" className="h-20" alt="WebStart Academy" />
         </div>
 
-        <div className="rounded-2xl border-3 border-brand-800 bg-white p-7 text-brand-950 shadow-[6px_6px_0_0_#34d399] sm:p-10">
+        <div className="rounded-2xl border-3 border-brand-800 bg-white p-7 text-brand-950 shadow-brand-lg sm:p-10">
           <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border-3 border-brand-800 bg-brand-100 text-brand-800">
             <Wrench size={30} strokeWidth={2.5} aria-hidden="true" />
           </div>
@@ -45,7 +45,7 @@ export default function Unavailable() {
 
           <a
             href="/landing/"
-            className="brutal-btn mt-6 inline-flex items-center justify-center rounded-lg border-3 border-brand-800 bg-brand-500 px-5 py-3 font-bold text-white shadow-[3px_3px_0_0_#064e3b] transition hover:-translate-x-px hover:-translate-y-px hover:bg-brand-600 hover:shadow-[4px_4px_0_0_#064e3b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+            className="brutal-btn mt-6 inline-flex items-center justify-center rounded-lg border-3 border-brand-800 bg-brand-500 px-5 py-3 font-bold text-white shadow-brand transition hover:-translate-x-px hover:-translate-y-px hover:bg-brand-600 hover:shadow-brand-md active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
           >
             Conhecer a WebStart
           </a>

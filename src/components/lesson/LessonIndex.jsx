@@ -94,7 +94,7 @@ export function LessonIndex({ sections }) {
             {isActive && (
               <motion.span
                 layoutId="index-dot"
-                className="ml-auto h-1.5 w-1.5 rounded-full bg-accent"
+                className="ml-auto h-1.5 w-1.5 rounded-full bg-brand-500"
               />
             )}
           </button>

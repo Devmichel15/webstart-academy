@@ -6,26 +6,46 @@
    Design Tokens — Light Mode
    ══════════════════════════════════════════════ */
 :root {
-  --bg-canvas: #f8fffb;
+  /* Escala da cor principal — verde WebStart */
+  --color-50: #ebf7f3;
+  --color-100: #d7eee7;
+  --color-200: #afddcf;
+  --color-300: #82cbb4;
+  --color-400: #4bb393;
+  --color-500: #059669;
+  --color-600: #047e58;
+  --color-700: #036647;
+  --color-800: #034e37;
+  --color-900: #023626;
+
+  --bg-canvas: #f6fcf9;
   --bg-surface: #ffffff;
-  --bg-surface-hover: #ecfdf5;
+  --bg-surface-hover: #ebf7f3;
   --bg-elevated: #ffffff;
 
-  --text-primary: #064e3b;
-  --text-secondary: #047857;
-  --text-muted: #059669;
+  --text-primary: #023626;
+  --text-secondary: #036647;
+  --text-muted: #047e58;
   --text-reading: #1f2937;
 
-  --border: #a7f3d0;
-  --border-strong: #065f46;
+  --border: #afddcf;
+  --border-strong: #036647;
 
-  --accent: #10b981;
-  --accent-hover: #059669;
-  --accent-soft: #ecfdf5;
+  /* Cor de destaque — roxo WebStart */
+  --accent: #059669;
+  --accent-hover: #047e58;
+  --accent-soft: #d7eee7;
+  --accent-contrast: #ffffff;
+
+  /* Destaque secund?rio ? lil?s (uso ~10%) */
+  --lilac: #865baa;
+  --lilac-soft: #f1eaf7;
+  --lilac-hover: #6f4a8f;
 
   /* Sombras duras (hard shadow, blur 0) — ver @theme */
   --shadow-color: #0e0e12;
-  --shadow-brand-color: #065f46;
+  --shadow-brand-color: #023626;
+  --shadow-accent-color: #036647;
 }
 
 /* ══════════════════════════════════════════════
@@ -45,12 +65,18 @@
   --border: #3c3c44;
   --border-strong: #5a5a6a;
 
-  --accent: #34d399;
-  --accent-hover: #6ee7b7;
-  --accent-soft: #1a2e26;
+  --accent: #4bb393;
+  --accent-hover: #82cbb4;
+  --accent-soft: #10382d;
+  --accent-contrast: #16161e;
+
+  --lilac: #a984c9;
+  --lilac-soft: #2a2036;
+  --lilac-hover: #bd9dd8;
 
   --shadow-color: #0a0a0e;
-  --shadow-brand-color: #0b8f65;
+  --shadow-brand-color: #4bb393;
+  --shadow-accent-color: #059669;
 }
 
 /* ══════════════════════════════════════════════
@@ -73,18 +99,22 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-lilac: var(--lilac);
+  --color-lilac-soft: var(--lilac-soft);
+  --color-lilac-hover: var(--lilac-hover);
 
-  --color-brand-50: #ecfdf5;
-  --color-brand-100: #d1fae5;
-  --color-brand-200: #a7f3d0;
-  --color-brand-300: #6ee7b7;
-  --color-brand-400: #34d399;
-  --color-brand-500: #10b981;
-  --color-brand-600: #059669;
-  --color-brand-700: #047857;
-  --color-brand-800: #065f46;
-  --color-brand-900: #064e3b;
-  --color-brand-950: #022c22;
+  --color-brand-50: #ebf7f3;
+  --color-brand-100: #d7eee7;
+  --color-brand-200: #afddcf;
+  --color-brand-300: #82cbb4;
+  --color-brand-400: #4bb393;
+  --color-brand-500: #059669;
+  --color-brand-600: #047e58;
+  --color-brand-700: #036647;
+  --color-brand-800: #034e37;
+  --color-brand-900: #023626;
+  --color-brand-950: #01241a;
 
   --color-vscode-bg: #1e1e1e;
   --color-vscode-bg-secondary: #252526;
@@ -108,8 +138,15 @@
      shadow-brand: botão primário e item ativo da sidebar */
   --shadow-hard: 5px 5px 0 0 var(--shadow-color);
   --shadow-hard-sm: 3px 3px 0 0 var(--shadow-color);
+  --shadow-brand-xs: 2px 2px 0 0 var(--shadow-brand-color);
   --shadow-brand: 3px 3px 0 0 var(--shadow-brand-color);
+  --shadow-brand-md: 4px 4px 0 0 var(--shadow-brand-color);
+  --shadow-brand-lg: 6px 6px 0 0 var(--shadow-brand-color);
   --shadow-brand-pressed: 1px 1px 0 0 var(--shadow-brand-color);
+  --shadow-accent-xs: 2px 2px 0 0 var(--shadow-accent-color);
+  --shadow-accent: 3px 3px 0 0 var(--shadow-accent-color);
+  --shadow-accent-md: 4px 4px 0 0 var(--shadow-accent-color);
+  --shadow-accent-lg: 6px 6px 0 0 var(--shadow-accent-color);
   --radius-hard: 14px;
 
   /* Aliados legados — redirecionados para os tokens duros acima.
@@ -140,7 +177,7 @@ body {
 
 ::selection {
   background: var(--color-brand-400);
-  color: #064e3b;
+  color: var(--accent-contrast, #16161e);
 }
 
 .dark ::selection {
@@ -221,7 +258,7 @@ body {
 }
 
 .brutal-btn-hard:hover {
-  border-color: var(--accent);
+  border-color: var(--color-brand-500);
 }
 
 .brutal-btn-brand {
@@ -1238,8 +1275,8 @@ body {
   font-size: 0.85em;
   padding: 0.15em 0.4em;
   border-radius: 4px;
-  background: var(--accent-soft);
-  color: var(--accent-hover);
+  background: var(--bg-surface-hover);
+  color: var(--text-secondary);
 }
 
 .reading-level-1 + .reading-level-2 {
@@ -1262,7 +1299,7 @@ section[id^="section-"] {
 }
 
 input[type="checkbox"] {
-  accent-color: var(--accent);
+  accent-color: var(--color-brand-500);
 }
 
 /* A sombra do elemento é definida pelo token (shadow-hard);
@@ -1323,14 +1360,14 @@ body.drawer-open {
   --border: #3c3c44;
   --border-strong: #5a5a6a;
 
-  --accent: #34d399;
-  --accent-hover: #6ee7b7;
-  --accent-soft: #1a2e26;
+  --accent: #4bb393;
+  --accent-hover: #82cbb4;
+  --accent-soft: #10382d;
 
   /* A landing é dark-first: força os tokens de sombra do tema escuro,
      mesmo com o tema claro ativo no app. */
   --shadow-color: #0a0a0e;
-  --shadow-brand-color: #0b8f65;
+  --shadow-brand-color: #4bb393;
 
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
@@ -1356,7 +1393,7 @@ body.drawer-open {
 
 .ws-landing ::selection {
   background: var(--accent);
-  color: #064e3b;
+  color: var(--accent-contrast, #16161e);
 }
 
 .ws-landing section[id] {
@@ -1388,12 +1425,12 @@ body.drawer-open {
   box-shadow: none;
 }
 .ws-landing .brutal-btn-solid {
-  border-color: #065f46;
+  border-color: var(--color-brand-600);
   box-shadow: var(--shadow-brutal-sm);
 }
 .ws-landing .brutal-btn-solid:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 0 #34d39966;
+  box-shadow: 4px 4px 0 0 rgba(169, 132, 201, 0.66);
 }
 .ws-landing .brutal-btn-solid:active {
   transform: translate(2px, 2px);
@@ -1409,13 +1446,13 @@ body.drawer-open {
   transform: translateY(-3px);
   box-shadow:
     0 10px 28px rgba(0, 0, 0, 0.35),
-    4px 4px 0 0 rgba(52, 211, 153, 0.5);
+    4px 4px 0 0 rgba(169, 132, 201, 0.5);
 }
 
 .ws-landing .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(52 211 153 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(52 211 153 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgb(169 132 201 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(169 132 201 / 0.05) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
@@ -1433,7 +1470,7 @@ body.drawer-open {
 }
 
 .ws-landing .glow-accent {
-  box-shadow: 0 0 140px 10px rgb(16 185 129 / 0.16);
+  box-shadow: 0 0 140px 10px rgb(5 150 105 / 0.16);
 }
 
 @keyframes ws-float-y {

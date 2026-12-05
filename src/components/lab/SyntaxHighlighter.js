@@ -1,27 +1,3 @@
-const VSCODE_COLORS = {
-  tag: '#569CD6',
-  attrName: '#9CDCFE',
-  attrValue: '#CE9178',
-  string: '#CE9178',
-  comment: '#6A9955',
-  keyword: '#569CD6',
-  number: '#B5CEA8',
-  selector: '#D7BA7D',
-  property: '#9CDCFE',
-  value: '#CE9178',
-  punctuation: '#D4D4D4',
-  plain: '#D4D4D4',
-  cssClass: '#D7BA7D',
-  cssId: '#F44747',
-  cssPseudo: '#C586C0',
-  cssTag: '#569CD6',
-  jsKeyword: '#569CD6',
-  jsString: '#CE9178',
-  jsNumber: '#B5CEA8',
-  jsFunction: '#DCDCAA',
-  jsComment: '#6A9955',
-}
-
 function escapeHtml(str) {
   if (typeof str !== 'string') return ''
   return str

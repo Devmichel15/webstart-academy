@@ -72,7 +72,7 @@ export function InfoPanel({ lab }) {
       {lab.rubric && lab.rubric.length > 0 && (
         <div className="lab-info-section">
           <button className="lab-info-header" onClick={() => toggle('criteria')}>
-            <Trophy size={16} className="text-purple-400" />
+            <Trophy size={16} className="text-accent" />
             <span>Critérios de Avaliação</span>
             {expandedSections.criteria ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
           </button>

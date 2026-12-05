@@ -5,38 +5,41 @@ import { toUserMessage } from '../utils/errors.js'
 
 export function useUser() {
   const { user, loading: authLoading } = useAuth()
-  const [profile, setProfile] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [profileState, setProfileState] = useState({
+    userId: null,
+    profile: null,
+    loading: true,
+    error: null,
+  })
 
   useEffect(() => {
-    if (authLoading) return undefined
-
-    if (!user) {
-      setProfile(null)
-      setLoading(false)
-      return undefined
-    }
-
-    setLoading(true)
+    if (authLoading || !user?.id) return undefined
+    const userId = user.id
     const unsubscribe = subscribeToUser(
-      user.id,
+      userId,
       (data) => {
-        setProfile(data)
-        setLoading(false)
+        setProfileState({ userId, profile: data, loading: false, error: null })
       },
       (err) => {
-        setError(toUserMessage(err, 'Erro ao carregar o utilizador.'))
-        setLoading(false)
+        setProfileState({
+          userId,
+          profile: null,
+          loading: false,
+          error: toUserMessage(err, 'Erro ao carregar o utilizador.'),
+        })
       },
     )
 
     return unsubscribe
-  }, [user, authLoading])
+  }, [user?.id, authLoading])
+
+  const hasCurrentProfile = user?.id === profileState.userId
 
   return {
-    user: profile,
-    loading: authLoading || loading,
-    error,
+    user: hasCurrentProfile ? profileState.profile : null,
+    loading:
+      authLoading ||
+      (Boolean(user?.id) && (!hasCurrentProfile || profileState.loading)),
+    error: hasCurrentProfile ? profileState.error : null,
   }
 }
