@@ -2,11 +2,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ══════════════════════════════════════════════
-   Design Tokens — Light Mode
-   ══════════════════════════════════════════════ */
+/* ------------------------------------------------------------
+   Design Tokens - Light Mode (60% verde / 30% preto-branco / 10% lilas)
+   ------------------------------------------------------------ */
 :root {
-  /* Escala da cor principal — verde WebStart */
+  /* Escala da cor principal - verde WebStart */
   --color-50: #ebf7f3;
   --color-100: #d7eee7;
   --color-200: #afddcf;
@@ -17,6 +17,7 @@
   --color-700: #036647;
   --color-800: #034e37;
   --color-900: #023626;
+  --color-950: #01241a;
 
   --bg-canvas: #f6fcf9;
   --bg-surface: #ffffff;
@@ -29,115 +30,43 @@
   --text-reading: #1f2937;
 
   --border: #afddcf;
-  --border-strong: #036647;
+  --border-strong: #0e0e12;
 
-  /* Cor de destaque — roxo WebStart */
+  /* Cor de destaque - verde WebStart */
   --accent: #059669;
   --accent-hover: #047e58;
   --accent-soft: #d7eee7;
   --accent-contrast: #ffffff;
 
-  /* Destaque secund?rio ? lil?s (uso ~10%) */
+  /* Destaque secundario - lilas (uso ~10%) */
   --lilac: #865baa;
   --lilac-soft: #f1eaf7;
   --lilac-hover: #6f4a8f;
+  --accent-lilac: var(--lilac);
+  --accent-lilac-soft: var(--lilac-soft);
+  --accent-lilac-hover: var(--lilac-hover);
 
-  /* Sombras duras (hard shadow, blur 0) — ver @theme */
-  --shadow-color: #0e0e12;
-  --shadow-brand-color: #023626;
-  --shadow-accent-color: #036647;
-}
+  /* Neutros de estrutura (30%) */
+  --ink: #0e0e12;
+  --paper: #f6fcf9;
+  --paper-2: #ffffff;
+  --ring: #865baa;
 
-/* ══════════════════════════════════════════════
-   Design Tokens — Dark Mode
-   ══════════════════════════════════════════════ */
-.dark {
-  --bg-canvas: #16161e;
-  --bg-surface: #1e1e24;
-  --bg-surface-hover: #26262e;
-  --bg-elevated: #2a2a32;
+  /* Bordas / raios */
+  --border-w-1: 1px;
+  --border-w-2: 2px;
+  --border-w-3: 3px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
 
-  --text-primary: #e8e8e8;
-  --text-secondary: #a0a0b0;
-  --text-muted: #707080;
-  --text-reading: #f3f4f6;
-
-  --border: #3c3c44;
-  --border-strong: #5a5a6a;
-
-  --accent: #4bb393;
-  --accent-hover: #82cbb4;
-  --accent-soft: #10382d;
-  --accent-contrast: #16161e;
-
-  --lilac: #a984c9;
-  --lilac-soft: #2a2036;
-  --lilac-hover: #bd9dd8;
-
-  --shadow-color: #0a0a0e;
-  --shadow-brand-color: #4bb393;
-  --shadow-accent-color: #059669;
-}
-
-/* ══════════════════════════════════════════════
-   Tailwind Theme Configuration
-   ══════════════════════════════════════════════ */
-@theme {
-  --color-canvas: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-surface-hover: var(--bg-surface-hover);
-  --color-elevated: var(--bg-elevated);
-
-  --color-primary: var(--text-primary);
-  --color-secondary: var(--text-secondary);
-  --color-muted: var(--text-muted);
-  --color-reading: var(--text-reading);
-
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-contrast: var(--accent-contrast);
-  --color-lilac: var(--lilac);
-  --color-lilac-soft: var(--lilac-soft);
-  --color-lilac-hover: var(--lilac-hover);
-
-  --color-brand-50: #ebf7f3;
-  --color-brand-100: #d7eee7;
-  --color-brand-200: #afddcf;
-  --color-brand-300: #82cbb4;
-  --color-brand-400: #4bb393;
-  --color-brand-500: #059669;
-  --color-brand-600: #047e58;
-  --color-brand-700: #036647;
-  --color-brand-800: #034e37;
-  --color-brand-900: #023626;
-  --color-brand-950: #01241a;
-
-  --color-vscode-bg: #1e1e1e;
-  --color-vscode-bg-secondary: #252526;
-  --color-vscode-sidebar: #181818;
-  --color-vscode-text: #d4d4d4;
-  --color-vscode-text-secondary: #9da5b4;
-  --color-vscode-link: #4fc1ff;
-  --color-vscode-success: #4ec9b0;
-  --color-vscode-error: #f14c4c;
-  --color-vscode-html: #e34c26;
-  --color-vscode-css: #1572b6;
-  --color-vscode-js: #f7df1e;
-
-  --font-display: "Segoe UI", system-ui, sans-serif;
-  --font-body: "Segoe UI", system-ui, sans-serif;
-  --font-mono:
-    "Cascadia Code", "Fira Code", "JetBrains Mono", "Consolas", monospace;
-
-  /* Sombras duras — blur sempre 0, só direção baixo-direita.
-     shadow-hard: painéis/cards/modais | shadow-hard-sm: botões/itens pequenos
-     shadow-brand: botão primário e item ativo da sidebar */
+  /* Sombras duras - blur 0, apenas baixo-direita.
+     sm: botoes/itens | md: cards/paineis | lg: modais/blocos decorativos */
   --shadow-hard: 5px 5px 0 0 var(--shadow-color);
   --shadow-hard-sm: 3px 3px 0 0 var(--shadow-color);
+  --shadow-hard-md: 5px 5px 0 0 var(--shadow-color);
+  --shadow-hard-lg: 8px 8px 0 0 var(--shadow-color);
+  --shadow-lilac-sm: 3px 3px 0 0 var(--shadow-lilac-color);
+  --shadow-lilac: 4px 4px 0 0 var(--shadow-lilac-color);
   --shadow-brand-xs: 2px 2px 0 0 var(--shadow-brand-color);
   --shadow-brand: 3px 3px 0 0 var(--shadow-brand-color);
   --shadow-brand-md: 4px 4px 0 0 var(--shadow-brand-color);
@@ -148,9 +77,10 @@
   --shadow-accent-md: 4px 4px 0 0 var(--shadow-accent-color);
   --shadow-accent-lg: 6px 6px 0 0 var(--shadow-accent-color);
   --radius-hard: 14px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
 
-  /* Aliados legados — redirecionados para os tokens duros acima.
-     A landing (.ws-landing) sobrescreve estes valores com a paleta própria. */
+  /* Aliases legados (landing sobrescreve --shadow-brutal*) */
   --shadow-brutal: 5px 5px 0 0 var(--shadow-color);
   --shadow-brutal-sm: 3px 3px 0 0 var(--shadow-color);
   --shadow-brutal-lg: 5px 5px 0 0 var(--shadow-color);
@@ -178,6 +108,11 @@ body {
 ::selection {
   background: var(--color-brand-400);
   color: var(--accent-contrast, #16161e);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
 }
 
 .dark ::selection {
@@ -226,7 +161,7 @@ body {
   color: #ce9178;
 }
 
-/* Brutalist Cards — painel principal: borda 2px forte + radius 14px + sombra dura */
+/* Brutalist Cards ÔÇö painel principal: borda 2px forte + radius 14px + sombra dura */
 .brutal-card {
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-hard);
@@ -234,9 +169,9 @@ body {
   background: var(--bg-surface);
 }
 
-/* Brutalist Buttons — base (moldura) + modificadores de sombra dura.
-   .brutal-btn-hard  → botão secundário: sombra 3px e hover só na cor da borda
-   .brutal-btn-brand → botão primário: sombra da marca e press de 1px
+/* Brutalist Buttons ÔÇö base (moldura) + modificadores de sombra dura.
+   .brutal-btn-hard  ÔåÆ bot├úo secund├írio: sombra 3px e hover s├│ na cor da borda
+   .brutal-btn-brand ÔåÆ bot├úo prim├írio: sombra da marca e press de 1px
    Ambos funcionam com ou sem .brutal-btn (moldura). */
 .brutal-btn,
 .brutal-btn-hard,
@@ -325,23 +260,30 @@ body {
 
 /* Status badges for trails */
 .trail-status-available {
-  border-color: #4ec9b0;
-  color: #4ec9b0;
+  border-color: var(--color-brand-500);
+  color: var(--color-brand-700);
+}
+.dark .trail-status-available {
+  border-color: var(--color-brand-400);
+  color: var(--color-brand-200);
 }
 
 .trail-status-building {
-  border-color: #f7df1e;
-  color: #f7df1e;
+  border-color: var(--lilac);
+  color: var(--lilac-hover);
+}
+.dark .trail-status-building {
+  color: var(--lilac);
 }
 
 .trail-status-soon {
-  border-color: #9da5b4;
-  color: #9da5b4;
+  border-color: var(--border-strong);
+  color: var(--text-muted);
 }
 
-/* ══════════════════════════════════════════════
+/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
    VS Code Dark+ Lab Environment
-   ══════════════════════════════════════════════ */
+   ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 
 .lab-container .syn-comment {
   color: #6a9955;
@@ -384,7 +326,7 @@ body {
   color: #569cd6;
 }
 
-/* ─── Main Container ─── */
+/* ÔöÇÔöÇÔöÇ Main Container ÔöÇÔöÇÔöÇ */
 
 .lab-container {
   --lab-bg: #1e1e1e;
@@ -418,7 +360,7 @@ body {
   flex-direction: column;
 }
 
-/* ─── Toolbar ─── */
+/* ÔöÇÔöÇÔöÇ Toolbar ÔöÇÔöÇÔöÇ */
 
 .lab-toolbar {
   display: flex;
@@ -452,7 +394,7 @@ body {
   color: var(--lab-text-secondary);
 }
 
-/* ─── Buttons ─── */
+/* ÔöÇÔöÇÔöÇ Buttons ÔöÇÔöÇÔöÇ */
 
 .lab-btn {
   display: inline-flex;
@@ -516,7 +458,7 @@ body {
   flex-shrink: 0;
 }
 
-/* ─── Main Grid ─── */
+/* ÔöÇÔöÇÔöÇ Main Grid ÔöÇÔöÇÔöÇ */
 
 .lab-main {
   display: grid;
@@ -544,7 +486,7 @@ body {
   }
 }
 
-/* ─── Editor Panel ─── */
+/* ÔöÇÔöÇÔöÇ Editor Panel ÔöÇÔöÇÔöÇ */
 
 .lab-editor-panel {
   display: flex;
@@ -559,7 +501,7 @@ body {
   display: none;
 }
 
-/* ─── Editor Tabs ─── */
+/* ÔöÇÔöÇÔöÇ Editor Tabs ÔöÇÔöÇÔöÇ */
 
 .lab-editor-tabs {
   display: flex;
@@ -613,7 +555,7 @@ body {
   color: #1572b6;
 }
 
-/* ─── Editor Area ─── */
+/* ÔöÇÔöÇÔöÇ Editor Area ÔöÇÔöÇÔöÇ */
 
 .lab-editor-area {
   flex: 1;
@@ -625,7 +567,7 @@ body {
   height: 100%;
 }
 
-/* ─── Editor Component ─── */
+/* ÔöÇÔöÇÔöÇ Editor Component ÔöÇÔöÇÔöÇ */
 
 .lab-editor-wrapper {
   height: 100%;
@@ -665,7 +607,7 @@ body {
   position: relative;
 }
 
-/* ─── Gutter (Line Numbers) ─── */
+/* ÔöÇÔöÇÔöÇ Gutter (Line Numbers) ÔöÇÔöÇÔöÇ */
 
 .lab-gutter {
   display: flex;
@@ -693,7 +635,7 @@ body {
   color: var(--lab-text);
 }
 
-/* ─── Editor Content (textarea + highlight overlay) ─── */
+/* ÔöÇÔöÇÔöÇ Editor Content (textarea + highlight overlay) ÔöÇÔöÇÔöÇ */
 
 .lab-editor-content {
   flex: 1;
@@ -798,7 +740,7 @@ body {
   z-index: 0;
 }
 
-/* ─── Preview Panel ─── */
+/* ÔöÇÔöÇÔöÇ Preview Panel ÔöÇÔöÇÔöÇ */
 
 .lab-preview-panel {
   display: flex;
@@ -818,7 +760,7 @@ body {
   }
 }
 
-/* ─── Preview Frame ─── */
+/* ÔöÇÔöÇÔöÇ Preview Frame ÔöÇÔöÇÔöÇ */
 
 .lab-preview {
   display: flex;
@@ -830,7 +772,7 @@ body {
   height: 100%;
 }
 
-/* ─── Browser Chrome ─── */
+/* ÔöÇÔöÇÔöÇ Browser Chrome ÔöÇÔöÇÔöÇ */
 
 .lab-preview-chrome {
   display: flex;
@@ -906,7 +848,7 @@ body {
   color: var(--lab-text);
 }
 
-/* ─── Iframe Viewport ─── */
+/* ÔöÇÔöÇÔöÇ Iframe Viewport ÔöÇÔöÇÔöÇ */
 
 .lab-preview-viewport {
   flex: 1;
@@ -921,7 +863,7 @@ body {
   display: block;
 }
 
-/* ─── Console ─── */
+/* ÔöÇÔöÇÔöÇ Console ÔöÇÔöÇÔöÇ */
 
 .lab-console {
   border-top: 1px solid var(--lab-border);
@@ -1041,7 +983,7 @@ body {
   font-size: 11px;
 }
 
-/* ─── Info Panel ─── */
+/* ÔöÇÔöÇÔöÇ Info Panel ÔöÇÔöÇÔöÇ */
 
 .lab-info {
   border-top: 1px solid var(--lab-border);
@@ -1158,7 +1100,7 @@ body {
   background: #c586c0;
 }
 
-/* ─── Solution Overlay ─── */
+/* ÔöÇÔöÇÔöÇ Solution Overlay ÔöÇÔöÇÔöÇ */
 
 .lab-solution {
   border-top: 2px solid #0e639c;
@@ -1217,7 +1159,7 @@ body {
   color: inherit;
 }
 
-/* ─── Responsive ─── */
+/* ÔöÇÔöÇÔöÇ Responsive ÔöÇÔöÇÔöÇ */
 
 @media (max-width: 480px) {
   .lab-toolbar {
@@ -1239,9 +1181,9 @@ body {
   }
 }
 
-/* ══════════════════════════════════════════════
-   Reading Experience — Lesson Content
-   ══════════════════════════════════════════════ */
+/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+   Reading Experience ÔÇö Lesson Content
+   ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 
 .reading-level-1 {
   max-width: 720px;
@@ -1302,8 +1244,8 @@ input[type="checkbox"] {
   accent-color: var(--color-brand-500);
 }
 
-/* A sombra do elemento é definida pelo token (shadow-hard);
-   o hover só levanta, sem aumentar a sombra. */
+/* A sombra do elemento ├® definida pelo token (shadow-hard);
+   o hover s├│ levanta, sem aumentar a sombra. */
 .hover-lift {
   transition:
     transform 0.15s ease,
@@ -1314,9 +1256,9 @@ input[type="checkbox"] {
   transform: translateY(-2px);
 }
 
-/* ══════════════════════════════════════════════
+/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
    Trail Badge Cards
-   ══════════════════════════════════════════════ */
+   ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 .trail-badge-card {
   transition:
     transform 0.2s ease,
@@ -1332,20 +1274,20 @@ input[type="checkbox"] {
   border-radius: 1rem 1rem 0 0;
 }
 
-/* ══════════════════════════════════════════════
+/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
    Mobile Nav Drawer
-   ══════════════════════════════════════════════ */
+   ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 body.drawer-open {
   overflow: hidden;
   position: fixed;
   width: 100%;
 }
 
-/* ══════════════════════════════════════════════
-   Landing em "/" (visitantes) — escopo .ws-landing
+/* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+   Landing em "/" (visitantes) ÔÇö escopo .ws-landing
    Espelha landing/styles/landing.css sem afetar o app:
    a landing permanece dark-first mesmo com o tema claro ativo.
-   ══════════════════════════════════════════════ */
+   ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ */
 .ws-landing {
   --bg-canvas: #16161e;
   --bg-surface: #1e1e24;
@@ -1364,7 +1306,7 @@ body.drawer-open {
   --accent-hover: #82cbb4;
   --accent-soft: #10382d;
 
-  /* A landing é dark-first: força os tokens de sombra do tema escuro,
+  /* A landing ├® dark-first: for├ºa os tokens de sombra do tema escuro,
      mesmo com o tema claro ativo no app. */
   --shadow-color: #0a0a0e;
   --shadow-brand-color: #4bb393;
@@ -1400,7 +1342,7 @@ body.drawer-open {
   scroll-margin-top: 88px;
 }
 
-/* Utilitárias exclusivas da landing (não existem no CSS do app) */
+/* Utilit├írias exclusivas da landing (n├úo existem no CSS do app) */
 .ws-landing .wrap {
   margin-inline: auto;
   width: 100%;
@@ -1418,8 +1360,8 @@ body.drawer-open {
   }
 }
 
-/* Restaura a semântica da landing para brutal-btn
-   (o .brutal-btn do app tem borda forte + sombra por padrão) */
+/* Restaura a sem├óntica da landing para brutal-btn
+   (o .brutal-btn do app tem borda forte + sombra por padr├úo) */
 .ws-landing .brutal-btn {
   border-color: transparent;
   box-shadow: none;
