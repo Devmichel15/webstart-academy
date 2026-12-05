@@ -9,6 +9,7 @@ import { getAssessmentStatus } from '../services/learningProfileService.js'
 import { getOnboardingStatus, saveOnboardingProgress } from '../services/onboardingService.js'
 import { generateAndSaveStudyPlan, getStudyPlan } from '../services/studyPlanService.js'
 import { getLessonById } from '../data/lessons/index.js'
+import { ONBOARDING_RULE_OPTIONS } from '../utils/onboardingRuleOptions.js'
 
 const STEPS = [
   { title: 'Como queres que te chamemos?', description: 'Dá um nome à tua nova rotina de estudos.' },
@@ -21,15 +22,18 @@ const STEPS = [
   { title: 'O teu plano está pronto para nascer', description: 'Confirma as escolhas antes de gerar.' },
 ]
 
-const OPTIONS = [
-  null,
-  ['Desenvolvimento Web', 'Dev mobile', 'Cibersegurança'],
-  ['Nunca programei antes', 'Estou iniciando', 'Já comecei, mas deixei', 'Já tenho experiência'],
-  ['Não sei por onde começar', 'Há conteúdo demais e confundo-me', 'Falta de disciplina', 'Ninguém me orienta', 'Internet/dados', 'Falta de tempo', 'Conteúdo muito difícil de entender'],
-  ['Até 30 minutos', '1 hora', 'Mais de 1 hora'],
-  ['07:00', '12:00', '18:00', '20:00', '21:30'],
-  [7, 14, 30, 50],
-]
+const QUESTIONS = {
+  2: { column: 'objetivo', options: ONBOARDING_RULE_OPTIONS.objetivo },
+  3: { column: 'nivel', options: ONBOARDING_RULE_OPTIONS.nivel },
+  4: {
+    column: 'bloqueios',
+    multiple: true,
+    options: ['Não sei por onde começar', 'Há conteúdo demais e confundo-me', 'Falta de disciplina', 'Ninguém me orienta', 'Internet/dados', 'Falta de tempo', 'Conteúdo muito difícil de entender'],
+  },
+  5: { column: 'tempo_diario', options: ONBOARDING_RULE_OPTIONS.tempo_diario },
+  6: { column: 'hora_estudo', options: ['07:00', '12:00', '18:00', '20:00', '21:30'] },
+  7: { column: 'foguinho_dias', options: ONBOARDING_RULE_OPTIONS.foguinho_dias },
+}
 
 const LOADING_STEPS = [
   'A analisar o teu objetivo',
@@ -46,6 +50,7 @@ export default function Onboarding() {
   const [loadingStep, setLoadingStep] = useState(0)
   const [plan, setPlan] = useState(null)
   const [hasExistingAccount, setHasExistingAccount] = useState(false)
+  const [saveError, setSaveError] = useState('')
   const [answers, setAnswers] = useState({
     display_name: '',
     objetivo: '',
@@ -72,11 +77,12 @@ export default function Onboarding() {
         return
       }
       if (row) {
+        const blockers = row.bloqueios
         setAnswers({
           display_name: row.display_name || '',
           objetivo: row.objetivo || '',
           nivel: row.nivel || '',
-          bloqueios: row.bloqueios || [],
+          bloqueios: Array.isArray(blockers) ? blockers : (blockers ? [blockers] : []),
           tempo_diario: row.tempo_diario || '',
           hora_estudo: row.hora_estudo || '',
           foguinho_dias: row.foguinho_dias || null,
@@ -101,18 +107,19 @@ export default function Onboarding() {
   }, [generating])
 
   const current = STEPS[step - 1]
+  const question = QUESTIONS[step]
   const progress = (step / STEPS.length) * 100
 
   const canContinue = useMemo(() => {
     if (step === 1) return answers.display_name.trim().length >= 2
-    if (step === 4) return answers.bloqueios.length > 0
-    const keys = ['', 'objetivo', 'nivel', 'bloqueios', 'tempo_diario', 'hora_estudo', 'foguinho_dias', '']
-    const key = keys[step]
-    return Boolean(answers[key])
-  }, [step, answers])
+    if (!question) return false
+    if (question.multiple) return answers[question.column].length > 0
+    return Boolean(answers[question.column])
+  }, [step, answers, question])
 
   async function persist(nextAnswers, nextStep) {
-    if (!user?.id) return
+    if (!user?.id) return false
+    setSaveError('')
     setSaving(true)
     try {
       await saveOnboardingProgress(user.id, {
@@ -121,43 +128,46 @@ export default function Onboarding() {
         passo_atual: nextStep,
         completed_at: null,
       })
+      return true
+    } catch (error) {
+      console.error(JSON.stringify(error, null, 2))
+      setSaveError('Não foi possível guardar a tua resposta. Verifica a ligação e tenta novamente.')
+      return false
     } finally {
       setSaving(false)
     }
   }
 
-  async function choose(key, value, multiple = false) {
+  function choose(questionStep, value) {
+    const activeQuestion = QUESTIONS[questionStep]
+    if (!activeQuestion) return
+    const { column, multiple } = activeQuestion
     let nextAnswers
     if (multiple) {
-      const exists = answers[key].includes(value)
+      const currentValues = answers[column]
+      const exists = currentValues.includes(value)
       const values = exists
-        ? answers[key].filter((item) => item !== value)
-        : [...answers[key], value]
-      nextAnswers = { ...answers, [key]: values }
+        ? currentValues.filter((item) => item !== value)
+        : [...currentValues, value]
+      nextAnswers = { ...answers, [column]: values }
     } else {
-      nextAnswers = { ...answers, [key]: value }
+      nextAnswers = { ...answers, [column]: value }
     }
     setAnswers(nextAnswers)
-    if (multiple) {
-      await persist(nextAnswers, step)
-    } else {
-      await persist(nextAnswers, step)
-    }
+    setSaveError('')
   }
 
   async function nameChange(event) {
     const nextAnswers = { ...answers, display_name: event.target.value }
     setAnswers(nextAnswers)
-  }
-
-  async function nameBlur() {
-    await persist(answers, step)
+    setSaveError('')
   }
 
   async function continueStep() {
     if (!canContinue) return
     const nextStep = Math.min(step + 1, 8)
-    await persist(answers, nextStep)
+    const saved = await persist(answers, nextStep)
+    if (!saved) return
     setStep(nextStep)
   }
 
@@ -165,18 +175,25 @@ export default function Onboarding() {
     if (!user?.id) return
     setGenerating(true)
     setLoadingStep(0)
-    await persist({ ...answers }, 8)
-    await new Promise((resolve) => window.setTimeout(resolve, 2100))
+    setSaveError('')
+    try {
+      const saved = await persist({ ...answers }, 8)
+      if (!saved) return
+      await new Promise((resolve) => window.setTimeout(resolve, 2100))
 
-    const completed = await saveOnboardingProgress(user.id, {
-      ...answers,
-      status: 'completed',
-      passo_atual: 8,
-      completed_at: new Date().toISOString(),
-    })
-    if (completed) {
+      const completed = await saveOnboardingProgress(user.id, {
+        ...answers,
+        status: 'completed',
+        passo_atual: 8,
+        completed_at: new Date().toISOString(),
+      })
+      if (!completed) throw new Error('Não foi possível concluir o onboarding.')
       const savedPlan = await generateAndSaveStudyPlan(user.id, answers)
       setPlan(savedPlan)
+    } catch (error) {
+      console.error(JSON.stringify(error, null, 2))
+      setSaveError('Não foi possível guardar a tua resposta. Verifica a ligação e tenta novamente.')
+    } finally {
       setGenerating(false)
     }
   }
@@ -260,7 +277,7 @@ export default function Onboarding() {
             <h1 className="mt-8 text-3xl font-black leading-tight sm:text-4xl">{current.title}</h1>
             <p className="mt-3 text-secondary">{current.description}</p>
             {step > 1 && (
-              <button type="button" onClick={() => setStep((value) => Math.max(value - 1, 1))} className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-secondary hover:text-primary">
+              <button type="button" disabled={saving} onClick={() => setStep((value) => Math.max(value - 1, 1))} className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-secondary hover:text-primary disabled:opacity-50">
                 <ArrowLeft size={16} /> Voltar
               </button>
             )}
@@ -302,7 +319,7 @@ export default function Onboarding() {
                       id="display-name"
                       value={answers.display_name}
                       onChange={nameChange}
-                      onBlur={nameBlur}
+                      disabled={saving}
                       placeholder="O teu nome"
                       className="w-full rounded-lg border-3 border-strong bg-surface px-4 py-3 text-primary outline-none focus:ring-4 focus:ring-accent-soft"
                     />
@@ -311,16 +328,16 @@ export default function Onboarding() {
 
                 {step >= 2 && step <= 7 && (
                   <div className="ml-13 flex flex-wrap gap-2">
-                    {OPTIONS[step].map((option) => {
-                      const key = ['', 'objetivo', 'nivel', 'bloqueios', 'tempo_diario', 'hora_estudo', 'foguinho_dias'][step]
-                      const selected = step === 4
-                        ? answers.bloqueios.includes(option)
-                        : answers[key] === option
+                    {question.options.map((option) => {
+                      const selected = question.multiple
+                        ? answers[question.column].includes(option)
+                        : answers[question.column] === option
                       return (
                         <button
                           key={String(option)}
                           type="button"
-                          onClick={() => choose(key, option, step === 4)}
+                          disabled={saving}
+                          onClick={() => choose(step, option)}
                           aria-pressed={selected}
                           className={`rounded-lg border-3 px-4 py-3 text-left text-sm font-bold transition ${
                             selected
@@ -335,6 +352,12 @@ export default function Onboarding() {
                       )
                     })}
                   </div>
+                )}
+
+                {saveError && (
+                  <p role="alert" className="ml-13 rounded-lg border border-red-300 bg-red-50 p-3 text-sm font-semibold text-red-800">
+                    {saveError}
+                  </p>
                 )}
 
                 {step === 8 && (

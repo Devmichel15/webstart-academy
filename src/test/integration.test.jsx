@@ -44,6 +44,60 @@ describe('integração do novo onboarding e plano', () => {
     expect(row.passo_atual).toBe(3)
   })
 
+  it('grava null para respostas de texto ainda não respondidas', async () => {
+    const onboardingService = await import('../services/onboardingService.js')
+    await onboardingService.saveOnboardingProgress(AUTH_UID, {
+      display_name: 'Maria',
+      objetivo: '',
+      nivel: '',
+      bloqueios: 'Há conteúdo demais e confundo-me',
+      tempo_diario: '',
+      hora_estudo: '',
+      foguinho_dias: null,
+      status: 'in_progress',
+      passo_atual: 1,
+      completed_at: null,
+    })
+
+    const row = await onboardingService.getOnboardingStatus(AUTH_UID)
+    expect(row.objetivo).toBeNull()
+    expect(row.nivel).toBeNull()
+    expect(row.bloqueios).toEqual(['Há conteúdo demais e confundo-me'])
+    expect(row.tempo_diario).toBeNull()
+    expect(row.hora_estudo).toBeNull()
+    expect(row.foguinho_dias).toBeNull()
+  })
+
+  it('mantém bloqueios como array para string, array e respostas vazias', async () => {
+    const onboardingService = await import('../services/onboardingService.js')
+    const cases = [
+      ['Não sei por onde começar', ['Não sei por onde começar']],
+      [['Falta de tempo', 'Falta de disciplina'], ['Falta de tempo', 'Falta de disciplina']],
+      ['', []],
+      [null, []],
+    ]
+
+    for (const [bloqueios, expected] of cases) {
+      await onboardingService.saveOnboardingProgress(AUTH_UID, {
+        bloqueios,
+        status: 'in_progress',
+        passo_atual: 1,
+      })
+      const row = await onboardingService.getOnboardingStatus(AUTH_UID)
+      expect(Array.isArray(row.bloqueios)).toBe(true)
+      expect(row.bloqueios).toEqual(expected)
+    }
+  })
+
+  it('rejeita respostas que não respeitam o CHECK de nivel antes do upsert', async () => {
+    const onboardingService = await import('../services/onboardingService.js')
+    await expect(onboardingService.saveOnboardingProgress(AUTH_UID, {
+      nivel: 'Não sei por onde começar',
+      status: 'in_progress',
+      passo_atual: 3,
+    })).rejects.toThrow('Valor inválido para "nivel"')
+  })
+
   it('guarda um plano persistido com dias e itens', async () => {
     const planService = await import('../services/studyPlanService.js')
     const onboardingService = await import('../services/onboardingService.js')
