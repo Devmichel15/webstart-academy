@@ -35,10 +35,10 @@ export default function ForgotPassword() {
     <AuthLayout title="Recuperar senha" subtitle="Enviaremos um link para redefinir sua senha.">
       {sent ? (
         <div className="text-center">
-          <p className="mb-4 text-sm text-brand-700 dark:text-brand-300">
+          <p className="mb-4 text-sm text-secondary">
             Verifique sua caixa de entrada em <strong>{email}</strong>.
           </p>
-          <Link to="/login" className="font-bold text-brand-600 hover:underline">
+          <Link to="/login" className="font-bold text-accent hover:underline">
             Voltar ao login
           </Link>
         </div>
@@ -52,7 +52,7 @@ export default function ForgotPassword() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border-3 border-brand-800 bg-white px-3 py-2 text-sm dark:border-brand-400 dark:bg-brand-950"
+              className="w-full rounded-lg border-2 border-border-strong bg-surface px-3 py-2 text-primary dark:bg-surface-muted"
             />
           </div>
 
@@ -61,7 +61,7 @@ export default function ForgotPassword() {
           </Button>
 
           <p className="text-center text-sm">
-            <Link to="/login" className="font-bold text-brand-600 hover:underline">
+            <Link to="/login" className="font-bold text-accent hover:underline">
               Voltar ao login
             </Link>
           </p>

@@ -98,7 +98,7 @@ function InstallAction() {
         type="button"
         onClick={handleInstall}
         disabled={busy}
-        className="brutal-btn inline-flex items-center justify-center gap-2 bg-brand-500 px-5 py-3 font-black text-white disabled:opacity-60"
+        className="inline-flex items-center justify-center gap-2 rounded-[var(--radius-md)] border-2 border-border-strong bg-brand-500 px-5 py-3 font-black text-white shadow-[3px_3px_0_0_var(--shadow-color)] transition hover:-translate-y-0.5 disabled:opacity-60"
       >
         <Download size={19} />
         Instalar agora
@@ -119,7 +119,7 @@ function InstallAction() {
       <button
         type="button"
         disabled
-        className="brutal-btn inline-flex items-center justify-center gap-2 bg-brand-500 px-5 py-3 font-black text-white opacity-60"
+        className="inline-flex items-center justify-center gap-2 rounded-[var(--radius-md)] border-2 border-border-strong bg-brand-500 px-5 py-3 font-black text-white shadow-[3px_3px_0_0_var(--shadow-color)] opacity-60"
       >
         <Download size={19} />
         A preparar instalação...
@@ -135,7 +135,7 @@ function InstallAction() {
       <button
         type="button"
         onClick={scrollToGuide}
-        className="brutal-btn inline-flex items-center justify-center gap-2 bg-brand-500 px-5 py-3 font-black text-white"
+        className="inline-flex items-center justify-center gap-2 rounded-[var(--radius-md)] border-2 border-border-strong bg-brand-500 px-5 py-3 font-black text-white shadow-[3px_3px_0_0_var(--shadow-color)] transition hover:-translate-y-0.5"
       >
         <Download size={19} />
         Ver passos manuais
@@ -156,11 +156,11 @@ function DeviceBadge({ active }) {
 export default function InstallApp() {
   const { device, installed, openWelcome } = useInstall();
   const androidCardClass = device.android
-    ? "border-3 border-brand-500"
+    ? "border-2 border-accent"
     : "";
-  const iosCardClass = device.ios ? "border-3 border-brand-500" : "";
+  const iosCardClass = device.ios ? "border-2 border-accent" : "";
   const desktopCardClass = device.desktop
-    ? "border-3 border-brand-500"
+    ? "border-2 border-accent"
     : "";
   return (
     <>
@@ -176,7 +176,7 @@ export default function InstallApp() {
         />
 
         {!installed && (
-          <div className="mb-6 flex flex-col items-start gap-3 border-3 border-strong bg-surface p-4 shadow-brutal sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-6 flex flex-col items-start gap-3 border-2 border-border-strong bg-surface p-4 shadow-[4px_4px_0_0_var(--shadow-color)] sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm leading-6 text-reading">
               Ainda não instalaste? Vê o convite de boas-vindas e decide com
               calma.
@@ -184,7 +184,7 @@ export default function InstallApp() {
             <button
               type="button"
               onClick={openWelcome}
-              className="brutal-btn inline-flex shrink-0 items-center gap-2 bg-brand-500 px-4 py-2 text-sm font-black text-white"
+              className="inline-flex shrink-0 items-center gap-2 rounded-[var(--radius-md)] border-2 border-border-strong bg-brand-500 px-4 py-2 text-sm font-black text-white shadow-[3px_3px_0_0_var(--shadow-color)]"
             >
               <Sparkles size={16} />
               Ver o convite
@@ -192,10 +192,10 @@ export default function InstallApp() {
           </div>
         )}
 
-        <section className="mb-8 border-3 border-strong bg-brand-50 dark:bg-brand-900/40 p-5 shadow-brutal md:p-7">
+        <section className="mb-8 border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40 p-5 shadow-[4px_4px_0_0_var(--shadow-color)] md:p-7">
           <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center border-3 border-strong bg-brand-500 text-white">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center border-2 border-border-strong bg-brand-500 text-white">
                 <Smartphone size={28} />
               </div>
               <div>

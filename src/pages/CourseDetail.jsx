@@ -98,7 +98,7 @@ export default function CourseDetail() {
       />
 
       {isOfficialTrail(trail) && (
-        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border-2 border-brand-800 bg-white p-3 dark:border-border-strong dark:bg-brand-950">
+        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border-2 border-border-strong bg-surface p-3 dark:bg-surface-muted shadow-[3px_3px_0_0_var(--shadow-color)]">
           <WebStartOfficialBadge trail={trail} />
           {trail.instructor && (
             <span className="text-xs font-bold text-secondary">

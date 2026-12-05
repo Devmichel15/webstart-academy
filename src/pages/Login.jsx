@@ -79,7 +79,7 @@ export default function Login() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border-3 border-brand-800 bg-white px-3 py-2 text-lg text-black dark:border-brand-400 dark:bg-brand-950 "
+            className="w-full rounded-lg border-2 border-border-strong bg-surface px-3 py-2 text-primary dark:bg-surface-muted "
           />
         </div>
 
@@ -94,14 +94,14 @@ export default function Login() {
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border-3 border-brand-800 text-lg text-black bg-white px-3 py-2 dark:border-brand-400 dark:bg-brand-950"
+            className="w-full rounded-lg border-2 border-border-strong bg-surface px-3 py-2 text-primary dark:bg-surface-muted"
           />
         </div>
 
         <div className="text-right">
           <Link
             to="/recuperar-senha"
-            className="text-sm font-bold text-brand-600 hover:underline"
+            className="text-sm font-bold text-accent hover:underline"
           >
             Esqueceu a senha?
           </Link>
@@ -114,7 +114,7 @@ export default function Login() {
 
       <div className="my-4 flex items-center gap-3">
         <div className="h-px flex-1 bg-brand-200 dark:bg-brand-700" />
-        <span className="text-xs font-bold text-brand-600">OU</span>
+        <span className="text-xs font-bold text-accent">OU</span>
         <div className="h-px flex-1 bg-brand-200 dark:bg-brand-700" />
       </div>
 
@@ -136,7 +136,7 @@ export default function Login() {
         Não tem conta?{" "}
         <Link
           to="/registro"
-          className="font-bold text-brand-600 hover:underline"
+          className="font-bold text-accent hover:underline"
         >
           Criar conta
         </Link>

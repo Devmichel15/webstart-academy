@@ -40,8 +40,8 @@ export default function Register() {
     setGoogleLoading(true)
 
     try {
-      // O id da conta só se sabe depois do redireccionamento do Google, por
-      // isso o convite fica associado a "qualquer conta nova" — a data de
+      // O id da conta só se sabe depois do redirecionamento do Google, por
+      // isso o convite fica associado a "qualquer conta nova" ? a data de
       // criação é o que separa uma conta nova de uma conta que já existia.
       markRegistrationPending(null)
       await loginWithGoogle()
@@ -72,7 +72,7 @@ export default function Register() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-lg border-3 border-brand-800 text-lg text-black bg-white px-3 py-2 text-sm dark:border-brand-400 dark:bg-brand-950"
+            className="w-full rounded-lg border-2 border-border-strong bg-surface px-3 py-2 text-primary dark:bg-surface-muted"
           />
         </div>
 
@@ -86,7 +86,7 @@ export default function Register() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border-3 border-brand-800 text-lg text-black bg-white px-3 py-2 dark:border-brand-400 dark:bg-brand-950"
+            className="w-full rounded-lg border-2 border-border-strong bg-surface px-3 py-2 text-primary dark:bg-surface-muted"
           />
         </div>
 
@@ -101,7 +101,7 @@ export default function Register() {
             minLength={6}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-lg border-3 border-brand-800 text-lg text-black bg-white px-3 py-2 dark:border-brand-400 dark:bg-brand-950"
+            className="w-full rounded-lg border-2 border-border-strong bg-surface px-3 py-2 text-primary dark:bg-surface-muted"
           />
         </div>
 
@@ -116,7 +116,7 @@ export default function Register() {
 
       <div className="my-4 flex items-center gap-3">
         <div className="h-px flex-1 bg-brand-200 dark:bg-brand-700" />
-        <span className="text-xs font-bold text-brand-600">OU</span>
+        <span className="text-xs font-bold text-accent">OU</span>
         <div className="h-px flex-1 bg-brand-200 dark:bg-brand-700" />
       </div>
 
@@ -136,7 +136,7 @@ export default function Register() {
 
       <p className="mt-6 text-center text-sm">
         Já tem conta?{" "}
-        <Link to="/login" className="font-bold text-brand-600 hover:underline">
+        <Link to="/login" className="font-bold text-accent hover:underline">
           Entrar
         </Link>
       </p>

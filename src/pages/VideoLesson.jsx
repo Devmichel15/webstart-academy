@@ -167,7 +167,7 @@ export default function VideoLesson() {
           <p className="max-w-2xl text-white/90">{lesson.description}</p>
         </motion.section>
 
-        <div className="mb-4 h-2 overflow-hidden rounded-full border-2 border-brand-800 bg-surface-hover dark:bg-surface-muted">
+        <div className="mb-4 h-2 overflow-hidden rounded-full border-2 border-border-strong bg-surface-hover dark:bg-surface-muted">
           <div
             className="h-full bg-brand-500 transition-all duration-500"
             style={{ width: `${courseProgress}%` }}

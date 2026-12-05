@@ -45,7 +45,7 @@ export default function CourseCompletion() {
         <p className="text-brand-100">Complete a trilha e desbloqueie a conclusão</p>
       </motion.section>
 
-      <div className="mb-4 h-2 overflow-hidden rounded-full border-2 border-brand-800 bg-surface-hover dark:bg-surface-muted">
+      <div className="mb-4 h-2 overflow-hidden rounded-full border-2 border-border-strong bg-surface-hover dark:bg-surface-muted">
         <div className="h-full bg-brand-500 transition-all" style={{ width: `${progress}%` }} />
       </div>
       <p className="mb-6 text-sm font-bold text-secondary">{progress}% completo</p>
@@ -54,7 +54,7 @@ export default function CourseCompletion() {
         {completion?.finalProject && (
           <Card className="!border-border-strong">
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-brand">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-[3px_3px_0_0_var(--shadow-color)]">
                 <Trophy size={20} />
               </div>
               <h2 className="text-lg font-black">Projeto Final</h2>

@@ -31,9 +31,9 @@ export default function PrimeirosPassos() {
       description="Inicia a tua jornada de programação com Lógica de Programação na WebStart Academy."
       url="/primeiros-passos"
     />
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-950 via-brand-900 to-brand-950 p-4">
-      <div className="brutal-card w-full max-w-lg rounded-2xl p-8 text-center">
-        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border-3 border-accent bg-accent/15">
+    <div className="flex min-h-screen items-center justify-center bg-brand-900 p-4">
+      <div className="w-full max-w-lg rounded-2xl border-2 border-border-strong bg-surface p-8 text-center shadow-[6px_6px_0_0_var(--shadow-color)]">
+        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-border-strong bg-brand-100 shadow-[3px_3px_0_0_var(--shadow-color)]">
           <Cpu size={40} className="text-accent" />
         </div>
 
@@ -46,7 +46,7 @@ export default function PrimeirosPassos() {
 
         <Card className="mb-8 text-left">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-strong bg-accent text-white">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-border-strong bg-accent text-white shadow-[2px_2px_0_0_var(--shadow-color)]">
               <Cpu size={24} />
             </div>
             <div className="flex-1">
@@ -61,7 +61,7 @@ export default function PrimeirosPassos() {
                 <span className="flex items-center gap-1 text-secondary">
                   <Zap size={14} /> ~6 horas
                 </span>
-                <span className="rounded-full bg-brand-50 dark:bg-brand-900/40 px-2 py-0.5 text-brand-600 dark:text-brand-300">
+                <span className="rounded-full bg-brand-100 dark:bg-surface-muted px-2 py-0.5 text-secondary">
                   Iniciante
                 </span>
               </div>
