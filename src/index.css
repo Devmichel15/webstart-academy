@@ -2,6 +2,69 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-elevated: var(--bg-elevated);
+
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-reading: var(--text-reading);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-lilac: var(--lilac);
+  --color-lilac-soft: var(--lilac-soft);
+  --color-lilac-hover: var(--lilac-hover);
+
+  --color-brand-50: #ebf7f3;
+  --color-brand-100: #d7eee7;
+  --color-brand-200: #afddcf;
+  --color-brand-300: #82cbb4;
+  --color-brand-400: #4bb393;
+  --color-brand-500: #059669;
+  --color-brand-600: #047e58;
+  --color-brand-700: #036647;
+  --color-brand-800: #034e37;
+  --color-brand-900: #023626;
+  --color-brand-950: #01241a;
+
+  --color-vscode-bg: #1e1e1e;
+  --color-vscode-bg-secondary: #252526;
+  --color-vscode-sidebar: #181818;
+  --color-vscode-text: #d4d4d4;
+  --color-vscode-text-secondary: #9da5b4;
+  --color-vscode-link: #4fc1ff;
+  --color-vscode-success: #4ec9b0;
+  --color-vscode-error: #f14c4c;
+  --color-vscode-html: #e34c26;
+  --color-vscode-css: #1572b6;
+  --color-vscode-js: #f7df1e;
+
+  --font-display: "Segoe UI", system-ui, sans-serif;
+  --font-body: "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Fira Code", "JetBrains Mono", "Consolas", monospace;
+
+  --shadow-hard: 5px 5px 0 0 var(--shadow-color);
+  --shadow-hard-sm: 3px 3px 0 0 var(--shadow-color);
+  --shadow-hard-md: 5px 5px 0 0 var(--shadow-color);
+  --shadow-hard-lg: 8px 8px 0 0 var(--shadow-color);
+  --shadow-brand-xs: 2px 2px 0 0 var(--shadow-brand-color);
+  --shadow-brand: 3px 3px 0 0 var(--shadow-brand-color);
+  --shadow-brand-md: 4px 4px 0 0 var(--shadow-brand-color);
+  --shadow-brand-lg: 6px 6px 0 0 var(--shadow-brand-color);
+  --shadow-brand-pressed: 1px 1px 0 0 var(--shadow-brand-color);
+  --radius-hard: 14px;
+}
+
 /* ------------------------------------------------------------
    Design Tokens - Light Mode (60% verde / 30% preto-branco / 10% lilas)
    ------------------------------------------------------------ */
@@ -22,6 +85,7 @@
   --bg-canvas: #f6fcf9;
   --bg-surface: #ffffff;
   --bg-surface-hover: #ebf7f3;
+  --bg-surface-muted: #eef7f2;
   --bg-elevated: #ffffff;
 
   --text-primary: #023626;
@@ -61,6 +125,10 @@
 
   /* Sombras duras - blur 0, apenas baixo-direita.
      sm: botoes/itens | md: cards/paineis | lg: modais/blocos decorativos */
+  --shadow-color: #0e0e12;
+  --shadow-brand-color: #034e37;
+  --shadow-accent-color: #047e58;
+  --shadow-lilac-color: #5f3f82;
   --shadow-hard: 5px 5px 0 0 var(--shadow-color);
   --shadow-hard-sm: 3px 3px 0 0 var(--shadow-color);
   --shadow-hard-md: 5px 5px 0 0 var(--shadow-color);
@@ -1283,6 +1351,36 @@ body.drawer-open {
   width: 100%;
 }
 
+
+.dark {
+  --bg-canvas: #16161e;
+  --bg-surface: #1e1e24;
+  --bg-surface-hover: #26262e;
+  --bg-surface-muted: #1a1a22;
+  --bg-elevated: #2a2a32;
+
+  --text-primary: #e8e8e8;
+  --text-secondary: #a0a0b0;
+  --text-muted: #8a8a98;
+  --text-reading: #f3f4f6;
+
+  --border: #3c3c44;
+  --border-strong: #5a5a6a;
+
+  --accent: #4bb393;
+  --accent-hover: #82cbb4;
+  --accent-soft: #10382d;
+  --accent-contrast: #16161e;
+
+  --lilac: #a984c9;
+  --lilac-soft: #2a2036;
+  --lilac-hover: #bd9dd8;
+
+  --shadow-color: #0a0a0e;
+  --shadow-brand-color: #4bb393;
+  --shadow-accent-color: #059669;
+  --shadow-lilac-color: #5f3f82;
+}
 /* ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
    Landing em "/" (visitantes) ÔÇö escopo .ws-landing
    Espelha landing/styles/landing.css sem afetar o app:
