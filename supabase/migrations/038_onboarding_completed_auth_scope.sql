@@ -1,4 +1,7 @@
 -- The onboarding gate may only reveal the caller's own completion status.
+
+BEGIN;
+
 create or replace function public.onboarding_completed(p_profile_id uuid)
 returns boolean
 language sql
@@ -18,3 +21,5 @@ $$;
 
 revoke all on function public.onboarding_completed(uuid) from public, anon;
 grant execute on function public.onboarding_completed(uuid) to authenticated;
+
+COMMIT;

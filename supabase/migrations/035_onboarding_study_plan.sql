@@ -1,5 +1,7 @@
 -- Etapa 1: onboarding obrigatório, plano persistido e reforço de RLS.
 
+BEGIN;
+
 create table if not exists public.onboarding (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null unique references public.profiles(id) on delete cascade,
@@ -174,3 +176,5 @@ create policy "ccourse_own"
     public.user_is_profile_owner(user_id)
     and public.onboarding_completed(user_id)
   );
+
+COMMIT;
