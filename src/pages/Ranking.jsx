@@ -5,7 +5,7 @@ import { Header } from '../components/layout/Header.jsx'
 import { Card } from '../components/ui/Card.jsx'
 import { SEO } from '../components/seo/SEO.jsx'
 import { Skeleton } from '../components/ui/Skeleton.jsx'
-import { getTop10Users } from '../services/rankingService.js'
+import { getWeeklyRanking } from '../services/rankingService.js'
 
 const MEDALS = [Trophy, Medal, Medal, Crown]
 
@@ -16,7 +16,7 @@ export default function Ranking() {
 
   useEffect(() => {
     let active = true
-    getTop10Users()
+    getWeeklyRanking(10)
       .then((users) => {
         if (active) {
           setTopUsers(users)
@@ -39,8 +39,8 @@ export default function Ranking() {
 
   return (
     <>
-      <SEO title="Ranking" description="Top 10 dos alunos com mais XP na WebStart Academy." url="/ranking" keywords="ranking, top, xp, classificacao" />
-      <Header title="Ranking" subtitle="Os 10 melhores jogadores da WebStart" />
+      <SEO title="Ranking semanal" description="Top 10 dos alunos que mais evoluíram esta semana na WebStart Academy." url="/ranking" keywords="ranking, top, xp, classificacao, semanal" />
+      <Header title="Ranking semanal" subtitle="Os 10 melhores da semana na WebStart" />
 
       {loading && (
         <div className="space-y-3">
@@ -58,20 +58,20 @@ export default function Ranking() {
 
       {!loading && !error && topUsers.length === 0 && (
         <Card className="p-6 text-center">
-          <p className="text-secondary">Ainda não há dados suficientes para o ranking.</p>
+          <p className="text-secondary">Ainda não há dados suficientes para o ranking desta semana.</p>
         </Card>
       )}
 
       {!loading && !error && topUsers.length > 0 && (
         <div className="space-y-3">
-          {topUsers.map((user, index) => {
-            const position = index + 1
-            const MedalIcon = MEDALS[index] || Medal
-            const medalColor = index === 0 ? 'text-yellow-500' : index === 1 ? 'text-gray-400' : index === 2 ? 'text-orange-500' : 'text-accent'
-            const name = user.name || user.username || 'Aluno'
-            const username = user.username
+          {topUsers.map((user) => {
+            const position = Number(user.rank)
+            const MedalIcon = MEDALS[position - 1] || Medal
+            const medalColor = position === 1 ? 'text-yellow-500' : position === 2 ? 'text-gray-400' : position === 3 ? 'text-orange-500' : 'text-accent'
+            const name = user.name || user.username || 'Aluno anónimo'
+            const username = user.has_public_profile ? user.username : null
             return (
-              <Card key={user.id} className="flex items-center justify-between p-4">
+              <Card key={user.rank} className="flex items-center justify-between p-4">
                 <div className="flex items-center gap-3 sm:gap-4">
                   <div className="flex w-10 items-center justify-center">
                     {position <= 3 ? (
@@ -80,7 +80,7 @@ export default function Ranking() {
                       <span className="text-lg font-black text-secondary">#{position}</span>
                     )}
                   </div>
-                  {user.photo_url ? (
+                  {username && user.photo_url ? (
                     <img
                       src={user.photo_url}
                       alt={name}
@@ -103,8 +103,10 @@ export default function Ranking() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-lg font-black text-accent">{user.xp} XP</p>
-                  <p className="text-xs text-secondary">Nível {user.level}</p>
+                  <p className="text-lg font-black text-accent">{user.points} pts</p>
+                  <p className="text-xs text-secondary">
+                    {user.lessons_completed} aulas • {user.streak} dias
+                  </p>
                 </div>
               </Card>
             )

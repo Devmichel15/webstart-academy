@@ -15,34 +15,45 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-describe("getTop10Users", () => {
-  it("returns public profiles ordered by XP, limited to ten", async () => {
-    fake.db.profiles.push(
-      makeProfile({ name: "Private", xp: 999, is_public: false }),
-      makeProfile({ name: "Second", xp: 200 }),
-      makeProfile({ name: "First", xp: 500 }),
+describe("getWeeklyRanking", () => {
+  it("requests the weekly RPC and returns the top profiles of this week", async () => {
+    const first = makeProfile({ name: "First", username: "first" });
+    const second = makeProfile({ name: "Second", username: "second" });
+    const hidden = makeProfile({
+      name: "Private",
+      is_public: false,
+      auth_user_id: "99999999-9999-4999-8999-999999999999",
+    });
+
+    const now = new Date().toISOString();
+    fake.db.profiles.push(first, second, hidden);
+    fake.db.lesson_progress.push(
+      { user_id: first.id, lesson_id: "l1", completed: true, completed_at: now },
+      { user_id: first.id, lesson_id: "l2", completed: true, completed_at: now },
+      { user_id: second.id, lesson_id: "l1", completed: true, completed_at: now },
+      { user_id: hidden.id, lesson_id: "l1", completed: true, completed_at: now },
     );
 
-    const users = await rankingService.getTop10Users();
+    const users = await rankingService.getWeeklyRanking(10);
 
     expect(users.map((user) => user.name)).toEqual(["First", "Second"]);
     expect(users[0]).toMatchObject({
-      name: "First",
-      xp: 500,
-      level: 1,
-      username: expect.any(String),
+      rank: 1,
+      username: "first",
+      lessons_completed: 2,
+      points: 20,
+      has_public_profile: true,
     });
-    expect(fake.queries.at(-1)).toMatchObject({
-      table: "profiles",
-      operation: "select",
-      filters: [{ kind: "eq", column: "is_public", value: true }],
+    expect(fake.rpcCalls.at(-1)).toMatchObject({
+      fnName: "get_weekly_ranking",
+      args: { p_limit: 10 },
     });
   });
 
-  it("propagates query errors", async () => {
-    fake.injectedError = { message: "Database unavailable" };
+  it("propagates RPC errors", async () => {
+    fake.failRpc("get_weekly_ranking", new Error("Database unavailable"));
 
-    await expect(rankingService.getTop10Users()).rejects.toThrow(
+    await expect(rankingService.getWeeklyRanking()).rejects.toThrow(
       "Database unavailable",
     );
   });
