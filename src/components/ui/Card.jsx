@@ -7,7 +7,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-[14px] border-2 border-border-strong bg-surface p-5 shadow-hard ${variant === 'onboarding' ? 'ob-card' : ''} ${hover ? 'transition-transform duration-150 hover:-translate-y-0.5' : ''} ${className}`}
+      className={`rounded-[14px] border-2 border-border-strong bg-surface p-5 shadow-[4px_4px_0_0_var(--shadow-color)] ${variant === 'onboarding' ? 'ob-card' : ''} ${hover ? 'transition-transform duration-150 hover:-translate-y-0.5' : ''} ${className}`}
       {...props}
     >
       {children}

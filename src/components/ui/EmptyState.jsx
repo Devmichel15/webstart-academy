@@ -1,6 +1,6 @@
 export function EmptyState({ title, description, action, icon, className = '' }) {
   return (
-    <div className={`rounded-[14px] border-2 border-dashed border-border-strong bg-surface p-8 text-center shadow-hard-sm ${className}`}>
+    <div className={`rounded-[14px] border-2 border-dashed border-border-strong bg-surface p-8 text-center shadow-[3px_3px_0_0_var(--shadow-color)] ${className}`}>
       <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[10px] border-2 border-border-strong bg-lilac-soft text-lilac shadow-[3px_3px_0_0_var(--shadow-color)]" aria-hidden="true">
         {icon || (
           <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2">

@@ -9,7 +9,7 @@ export function Skeleton({ className = '' }) {
 
 export function CardSkeleton({ className = '' }) {
   return (
-    <div className={`rounded-[14px] border-2 border-border-strong bg-surface p-6 shadow-hard-sm ${className}`}>
+    <div className={`rounded-[14px] border-2 border-border-strong bg-surface p-6 shadow-[3px_3px_0_0_var(--shadow-color)] ${className}`}>
       <Skeleton className="mb-4 h-10 w-10" />
       <Skeleton className="mb-2 h-4 w-24" />
       <Skeleton className="h-8 w-16" />

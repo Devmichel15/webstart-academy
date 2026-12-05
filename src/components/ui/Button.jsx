@@ -1,8 +1,8 @@
 const variants = {
-  primary: 'bg-lilac text-white border-border-strong shadow-hard-sm hover:bg-lilac-hover',
-  secondary: 'bg-surface text-primary border-border-strong shadow-hard-sm hover:bg-surface-hover dark:bg-surface',
+  primary: 'bg-lilac text-white border-border-strong shadow-[3px_3px_0_0_var(--shadow-color)] hover:bg-lilac-hover',
+  secondary: 'bg-surface text-primary border-border-strong shadow-[3px_3px_0_0_var(--shadow-color)] hover:bg-surface-hover dark:bg-surface',
   ghost: 'bg-transparent text-primary border-transparent shadow-none hover:bg-surface-hover',
-  danger: 'bg-red-600 text-white border-border-strong shadow-hard-sm hover:bg-red-700',
+  danger: 'bg-red-600 text-white border-border-strong shadow-[3px_3px_0_0_var(--shadow-color)] hover:bg-red-700',
 }
 
 const sizes = {
