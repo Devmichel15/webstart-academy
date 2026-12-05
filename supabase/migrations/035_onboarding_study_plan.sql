@@ -17,6 +17,9 @@ create table if not exists public.onboarding (
   updated_at timestamptz not null default now()
 );
 
+alter table public.onboarding
+  add column if not exists timezone text not null default 'Africa/Luanda';
+
 create table if not exists public.plano_estudos (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles(id) on delete cascade,

@@ -1,5 +1,7 @@
 -- Metadados do mini-desafio e reconciliação do progresso legado por aula.
 alter table public.plano_itens
+  add column if not exists aula_titulo text,
+  add column if not exists curso text,
   add column if not exists descricao text,
   add column if not exists review_required boolean not null default false;
 
