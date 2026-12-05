@@ -69,7 +69,7 @@ describe('erros ao guardar o onboarding', () => {
       </MemoryRouter>,
     )
 
-    await user.type(await screen.findByLabelText('Como te chamamos'), 'Maria')
+    await user.type(await screen.findByLabelText('O teu nome'), 'Maria')
     await user.click(screen.getByRole('button', { name: 'Continuar' }))
 
     expect((await screen.findByRole('alert')).textContent).toContain(
@@ -78,6 +78,7 @@ describe('erros ao guardar o onboarding', () => {
     expect(screen.getByText('Passo 1 de 9')).toBeTruthy()
     expect(upsertPayloads).toHaveLength(1)
     expect(upsertError.code).toBe('22P02')
+    expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
     expect(consoleError).toHaveBeenCalledWith(JSON.stringify(upsertError, null, 2))
 
     upsertError = null
@@ -131,7 +132,7 @@ describe('erros ao guardar o onboarding', () => {
 
     expect(await screen.findByText('Passo 9 de 9')).toBeTruthy()
     expect(screen.queryByText('Qual curso queres fazer?')).toBeNull()
-    expect(screen.getByText('Não definido')).toBeTruthy()
+    expect(screen.getAllByText('Não definido').length).toBeGreaterThan(0)
     expect(screen.getByRole('button', { name: 'Gerar o meu plano' })).toBeTruthy()
   })
 })

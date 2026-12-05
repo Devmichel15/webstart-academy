@@ -42,7 +42,7 @@ export function SelectCard({
         className={`ob-select-indicator ${multiple ? 'is-checkbox' : 'is-radio'} inline-flex h-5 w-5 shrink-0 items-center justify-center border-2 border-border-strong bg-surface ${multiple ? 'rounded-[4px]' : 'rounded-full'} ${selected ? 'bg-lilac text-white' : ''}`}
         aria-hidden="true"
       >
-        {selected ? <span className="ob-select-check text-[11px] font-black leading-none">?</span> : null}
+        {selected ? <span className="ob-select-check text-[11px] font-black leading-none">✓</span> : null}
       </span>
       {children || <span className="ob-select-label text-sm font-semibold">{label}</span>}
     </button>

@@ -1470,3 +1470,856 @@ body.drawer-open {
     transition-duration: 0.01ms !important;
   }
 }
+
+.ws-onboarding {
+  --color-brand-500: var(--color-500);
+  --color-brand-600: var(--color-600);
+  --color-brand-900: var(--color-900);
+  --color-brand-950: var(--color-950);
+  --lilac: #865baa;
+  --lilac-soft: #f1eaf7;
+  --lilac-hover: #6f4a8f;
+  --ob-bg: var(--color-brand-900);
+  --ob-bg-dot: var(--color-brand-600);
+  --ob-bg-track: var(--color-brand-950);
+  --ob-panel: var(--color-brand-500);
+  --ob-card: #f6fcf9;
+  --ob-ink: #0e0e12;
+  --ob-muted: #3a3a44;
+  --ob-lilac: var(--lilac);
+  --ob-lilac-soft: var(--lilac-soft);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: clip;
+  padding: 4.5rem 1.25rem 3rem;
+  background-color: var(--ob-bg);
+  background-image: radial-gradient(var(--ob-bg-dot) 1.5px, transparent 1.6px);
+  background-size: 26px 26px;
+  color: var(--ob-ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.ws-onboarding *,
+.ws-onboarding *::before,
+.ws-onboarding *::after {
+  box-sizing: border-box;
+}
+
+.ws-onboarding ::selection {
+  background: var(--ob-lilac);
+  color: #fff;
+}
+
+.ws-onboarding :focus-visible {
+  outline: 3px solid var(--ob-lilac);
+  outline-offset: 3px;
+}
+
+.ws-onboarding .ob-progress {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  background: var(--ob-bg-track);
+}
+
+.ws-onboarding .ob-progress-fill {
+  height: 100%;
+  background: var(--ob-lilac);
+  transition: width 250ms ease;
+}
+
+.ws-onboarding .ob-stage {
+  position: relative;
+  display: grid;
+  width: min(100%, 1040px);
+  min-height: min(740px, calc(100vh - 7.5rem));
+  margin-inline: auto;
+  align-items: center;
+}
+
+.ws-onboarding .ob-stage.is-course {
+  width: min(100%, 1088px);
+}
+
+.ws-onboarding .ob-card-back {
+  position: absolute;
+  z-index: 0;
+  inset: 3px 4px 0;
+  min-height: 100%;
+  border: 3px solid var(--ob-ink);
+  border-radius: 14px;
+  background: var(--ob-lilac);
+  pointer-events: none;
+  transform: rotate(-1.6deg);
+}
+
+.ws-onboarding .ob-card-back::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 3px solid var(--ob-ink);
+  border-radius: 14px;
+  background: var(--ob-panel);
+  content: "";
+  transform: rotate(2.8deg);
+}
+
+.ws-onboarding .ob-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 0;
+  min-height: 540px;
+  padding: 0;
+  border: 3px solid var(--ob-ink);
+  border-radius: 14px;
+  background: var(--ob-card);
+  box-shadow: 8px 8px 0 var(--ob-ink);
+}
+
+.ws-onboarding .ob-card.ob-card-course {
+  display: block;
+  min-height: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.ws-onboarding .ob-card.ob-loading-card {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 220px;
+  place-content: center;
+  padding: 2rem;
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+
+.ws-onboarding .ob-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+.ws-onboarding .ob-card-course .ob-main {
+  padding: 0;
+}
+
+.ws-onboarding .ob-step-chip {
+  align-self: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.ws-onboarding .ob-chip {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.8rem;
+  border: 2px solid var(--ob-ink);
+  border-radius: 999px;
+  background: var(--ob-lilac);
+  box-shadow: 2px 2px 0 var(--ob-ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ws-onboarding .ob-heading {
+  margin: 0;
+  color: var(--ob-ink);
+  font-size: clamp(2rem, 4vw, 2.625rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.ws-onboarding .ob-support {
+  margin: 0.75rem 0 1.75rem;
+  color: var(--ob-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.ws-onboarding .ob-control {
+  width: 100%;
+}
+
+.ws-onboarding .ob-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: 0.25rem 1.5rem;
+}
+
+.ws-onboarding .ob-options[role="radiogroup"],
+.ws-onboarding .ob-options[role="group"] {
+  outline: none;
+}
+
+.ws-onboarding .ob-input-wrap {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.ws-onboarding .ob-input-label {
+  color: var(--ob-ink);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.ws-onboarding .ob-input {
+  width: 100%;
+  height: 54px;
+  padding: 0 1rem;
+  border: 2px solid var(--ob-ink);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ob-lilac);
+  color: var(--ob-ink);
+  font: inherit;
+}
+
+.ws-onboarding .ob-input::placeholder {
+  color: #55545f;
+  opacity: 1;
+}
+
+.ws-onboarding .ob-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.ws-onboarding .ob-select-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 56px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid var(--ob-ink);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--ob-ink);
+  color: var(--ob-ink);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.ws-onboarding .ob-select-card:hover {
+  transform: translate(-1px, -1px);
+}
+
+.ws-onboarding .ob-select-card.is-selected {
+  background: var(--ob-lilac-soft);
+  box-shadow: 4px 4px 0 var(--ob-lilac);
+}
+
+.ws-onboarding .ob-select-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+
+.ws-onboarding .ob-select-indicator {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+  border: 2px solid var(--ob-ink);
+  background: #fff;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.ws-onboarding .ob-select-indicator.is-checkbox {
+  border-radius: 5px;
+}
+
+.ws-onboarding .ob-select-indicator.is-radio {
+  border-radius: 50%;
+}
+
+.ws-onboarding .ob-select-card.is-selected .ob-select-indicator {
+  border-color: var(--ob-lilac);
+  background: var(--ob-lilac);
+}
+
+.ws-onboarding .ob-select-check {
+  transform: translateY(-1px);
+}
+
+.ws-onboarding .ob-select-label {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ws-onboarding .ob-course-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.5rem;
+}
+
+.ws-onboarding .ob-course-card {
+  min-height: 150px;
+  align-items: flex-start;
+  padding: 1rem;
+}
+
+.ws-onboarding .ob-course-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border: 2px solid var(--ob-ink);
+  border-radius: 9px;
+  background: var(--ob-panel);
+  color: var(--ob-ink);
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.ws-onboarding .ob-course-title {
+  display: block;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.ws-onboarding .ob-course-meta {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--ob-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ws-onboarding .ob-course-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.ws-onboarding .ob-filter {
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border: 2px solid var(--ob-ink);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ob-ink);
+  color: var(--ob-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.ws-onboarding .ob-filter[aria-pressed="true"] {
+  background: var(--ob-lilac);
+  color: #fff;
+}
+
+.ws-onboarding .ob-course-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.ws-onboarding .ob-course-header-copy {
+  max-width: 32rem;
+}
+
+.ws-onboarding .ob-course-header .ob-support {
+  margin-bottom: 0;
+}
+
+.ws-onboarding .ob-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.ws-onboarding .ob-button {
+  min-height: 48px;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--ob-ink);
+  border-radius: 10px;
+  background: var(--ob-lilac);
+  box-shadow: 4px 4px 0 var(--ob-ink);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease;
+}
+
+.ws-onboarding .ob-button:hover:not(:disabled) {
+  background: var(--lilac-hover);
+}
+
+.ws-onboarding .ob-button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ob-ink);
+}
+
+.ws-onboarding .ob-button:disabled,
+.ws-onboarding .ob-button[aria-disabled="true"] {
+  border-style: dashed;
+  background: #e8e3ee;
+  box-shadow: none;
+  color: #4a4a55;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.ws-onboarding .ob-button-ghost {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ob-muted);
+  text-decoration: none;
+}
+
+.ws-onboarding .ob-button-ghost:hover:not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+}
+
+.ws-onboarding .ob-button-ghost:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+.ws-onboarding .ob-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--ob-ink);
+  border-radius: 10px;
+  background: #fff0ef;
+  box-shadow: 3px 3px 0 var(--ob-ink);
+  color: #64221f;
+}
+
+.ws-onboarding .ob-error p {
+  margin: 0;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.ws-onboarding .ob-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  border-left: 3px solid var(--ob-ink);
+  border-radius: 0 11px 11px 0;
+  background: var(--ob-panel);
+  color: var(--ob-ink);
+}
+
+.ws-onboarding .ob-illustration {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.25rem;
+  border: 2px solid var(--ob-ink);
+  border-radius: 12px;
+  background: var(--ob-card);
+  box-shadow: 5px 5px 0 var(--ob-ink);
+}
+
+.ws-onboarding .ob-illustration-title {
+  margin: 0 0 0.2rem;
+  font-weight: 850;
+}
+
+.ws-onboarding .ob-illustration-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ob-muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.ws-onboarding .ob-illustration-row.is-done {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.ws-onboarding .ob-illustration-check {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  place-items: center;
+  border: 2px solid var(--ob-ink);
+  border-radius: 5px;
+  background: var(--ob-panel);
+  color: var(--ob-ink);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.ws-onboarding .ob-seal {
+  align-self: flex-end;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--ob-ink);
+  border-radius: 9px;
+  background: var(--ob-lilac);
+  box-shadow: 3px 3px 0 var(--ob-ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 850;
+  transform: rotate(-4deg);
+}
+
+.ws-onboarding .ob-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+}
+
+.ws-onboarding .ob-ticket {
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 3px solid var(--ob-ink);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--ob-ink);
+  color: var(--ob-ink);
+}
+
+.ws-onboarding .ob-ticket.is-lilac {
+  background: var(--ob-lilac-soft);
+}
+
+.ws-onboarding .ob-ticket-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #4a4a55;
+  font-size: 0.68rem;
+  font-weight: 850;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.ws-onboarding .ob-ticket-value {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.ws-onboarding .ob-checklist {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ws-onboarding .ob-checklist li {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 0.7rem;
+  color: #13382b;
+  line-height: 1.35;
+}
+
+.ws-onboarding .ob-checklist li.is-active {
+  font-weight: 850;
+}
+
+.ws-onboarding .ob-checklist li.is-complete > span:last-child {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.ws-onboarding .ob-checklist-icon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+}
+
+.ws-onboarding .ob-checklist-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.ws-onboarding .ob-checklist li.is-complete .ob-checklist-icon {
+  border: 2px solid #0b573b;
+  border-radius: 5px;
+  background: #b7edcf;
+  color: #0b573b;
+}
+
+.ws-onboarding .ob-checklist-spinner {
+  color: var(--ob-lilac);
+  animation: ob-spin 850ms linear infinite;
+}
+
+.ws-onboarding .ob-checklist-spinner circle {
+  stroke: #c9c3cf;
+}
+
+.ws-onboarding .ob-checklist-spinner path {
+  stroke: var(--ob-lilac);
+}
+
+.ws-onboarding .ob-checklist-pending {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #52645c;
+  border-radius: 50%;
+}
+
+@keyframes ob-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ws-onboarding .ob-plan-stage {
+  min-height: min(860px, calc(100vh - 7.5rem));
+}
+
+.ws-onboarding .ob-plan-card {
+  grid-template-columns: minmax(0, 1fr) 400px;
+  min-height: min(720px, calc(100vh - 9rem));
+}
+
+.ws-onboarding .ob-plan-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ws-onboarding .ob-plan-lead {
+  margin: 0.85rem 0 1.25rem;
+  color: var(--ob-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ws-onboarding .ob-plan-action {
+  margin-bottom: 1.25rem;
+}
+
+.ws-onboarding .ob-plan-panel {
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.ws-onboarding .ob-plan-days {
+  display: grid;
+  gap: 0.75rem;
+  overflow-y: auto;
+  max-height: min(580px, calc(100vh - 12rem));
+  padding: 0.25rem 0.4rem 0.75rem 0.15rem;
+}
+
+.ws-onboarding .ob-plan-day {
+  padding: 0.85rem;
+  border: 2px solid var(--ob-ink);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--ob-ink);
+  color: var(--ob-ink);
+}
+
+.ws-onboarding .ob-plan-day.is-first {
+  background: var(--ob-lilac);
+  box-shadow: 4px 4px 0 var(--ob-lilac);
+  color: #fff;
+}
+
+.ws-onboarding .ob-plan-day.is-first .ob-plan-item {
+  border-color: #d9cbe5;
+}
+
+.ws-onboarding .ob-plan-day h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+.ws-onboarding .ob-plan-item {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid #9aaca3;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.ws-onboarding .ob-plan-item + .ob-plan-item {
+  margin-top: 0.55rem;
+}
+
+.ws-onboarding .ob-plan-item-title {
+  font-weight: 750;
+}
+
+.ws-onboarding .ob-plan-item-meta {
+  color: #42424c;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.ws-onboarding .ob-plan-day.is-first .ob-plan-item-meta,
+.ws-onboarding .ob-plan-day.is-first .ob-empty-plan {
+  color: #fff;
+}
+
+.ws-onboarding .ob-empty-plan {
+  margin: 0;
+  color: var(--ob-muted);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 1200px) {
+  .ws-onboarding .ob-card-back::after {
+    transform: rotate(2.8deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .ws-onboarding .ob-course-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ws-onboarding .ob-course-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .ws-onboarding {
+    padding: 3.5rem 1rem 2rem;
+  }
+
+  .ws-onboarding .ob-stage,
+  .ws-onboarding .ob-plan-stage {
+    min-height: calc(100vh - 5.5rem);
+  }
+
+  .ws-onboarding .ob-card,
+  .ws-onboarding .ob-plan-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ws-onboarding .ob-main {
+    padding: 1.4rem;
+  }
+
+  .ws-onboarding .ob-card-course .ob-main {
+    padding: 0;
+  }
+
+  .ws-onboarding .ob-panel {
+    border-top: 3px solid var(--ob-ink);
+    border-left: 0;
+    border-radius: 0 0 11px 11px;
+    padding: 1.25rem;
+  }
+
+  .ws-onboarding .ob-illustration {
+    padding: 0.9rem;
+  }
+
+  .ws-onboarding .ob-course-options,
+  .ws-onboarding .ob-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ws-onboarding .ob-course-card {
+    min-height: 100px;
+  }
+
+  .ws-onboarding .ob-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .ws-onboarding .ob-actions > * {
+    width: 100%;
+  }
+
+  .ws-onboarding .ob-button,
+  .ws-onboarding .ob-button-ghost {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .ws-onboarding .ob-error {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ws-onboarding .ob-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ws-onboarding .ob-plan-main {
+    padding-bottom: 1.5rem;
+  }
+
+  .ws-onboarding .ob-plan-days {
+    max-height: 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-onboarding *,
+  .ws-onboarding *::before,
+  .ws-onboarding *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .ws-onboarding .ob-card-back,
+  .ws-onboarding .ob-seal,
+  .ws-onboarding .ob-select-card:hover {
+    transform: none;
+  }
+
+  .ws-onboarding .ob-checklist-spinner {
+    animation: none;
+  }
+}

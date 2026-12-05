@@ -201,7 +201,7 @@ describe('fluxo real do onboarding e schema das migrações 035 e 040', () => {
       </MemoryRouter>,
     )
 
-    const nameInput = await screen.findByLabelText('Como te chamamos')
+    const nameInput = await screen.findByLabelText('O teu nome')
     await user.type(nameInput, 'Maria')
     await user.tab()
     const continueButton = screen.getByRole('button', { name: 'Continuar' })
@@ -209,19 +209,19 @@ describe('fluxo real do onboarding e schema das migrações 035 e 040', () => {
     await user.click(continueButton)
 
     async function selectAndContinue(option, nextQuestion) {
-      await user.click(await screen.findByRole('button', { name: option }))
+      await user.click(await screen.findByRole('radio', { name: option }))
       await waitFor(() => expect(screen.getByRole('button', { name: 'Continuar' }).disabled).toBe(false))
       await user.click(screen.getByRole('button', { name: 'Continuar' }))
       await screen.findByText(nextQuestion)
     }
 
     await selectAndContinue('Desenvolvimento Web', 'Qual curso queres fazer?')
-    await selectAndContinue('ReactJS para Iniciantes', 'Qual é o teu nível hoje?')
+    await selectAndContinue(/^ReactJS para Iniciantes,/, 'Qual é o teu nível hoje?')
     await selectAndContinue('Estou iniciando', 'O que mais te impede de estudar?')
 
-    await user.click(screen.getByRole('button', { name: 'Há conteúdo demais e confundo-me' }))
+    await user.click(screen.getByRole('checkbox', { name: 'Há conteúdo demais e confundo-me' }))
     await waitFor(() => expect(screen.getByRole('button', { name: 'Continuar' }).disabled).toBe(false))
-    await user.click(screen.getByRole('button', { name: 'Falta de disciplina' }))
+    await user.click(screen.getByRole('checkbox', { name: 'Falta de disciplina' }))
     await waitFor(() => expect(screen.getByRole('button', { name: 'Continuar' }).disabled).toBe(false))
     await user.click(screen.getByRole('button', { name: 'Continuar' }))
     await screen.findByText('Quanto tempo tens por dia?')
@@ -229,6 +229,8 @@ describe('fluxo real do onboarding e schema das migrações 035 e 040', () => {
     await selectAndContinue('1 hora', 'Quando preferes estudar?')
     await selectAndContinue('18:00', 'Escolhe o teu foguinho')
     await selectAndContinue('14 dias', 'O teu plano está pronto para nascer')
+    expect(screen.getAllByText('Bloqueios').length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Há conteúdo demais e confundo-me/).length).toBeGreaterThan(0)
     await user.click(screen.getByRole('button', { name: 'Gerar o meu plano' }))
     await waitFor(
       () => expect(upsertPayloads.some((payload) => payload.status === 'completed')).toBe(true),
