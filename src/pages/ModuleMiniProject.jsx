@@ -20,7 +20,7 @@ export default function ModuleMiniProject() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Mini Projeto não encontrado</h1>
-        <Link to={`/cursos/${courseId}/modulo/${moduleId}`} className="mt-4 inline-block font-bold text-brand-600 underline">
+        <Link to={`/cursos/${courseId}/modulo/${moduleId}`} className="mt-4 inline-block font-bold text-accent underline">
           Voltar ao módulo
         </Link>
       </div>
@@ -38,7 +38,7 @@ export default function ModuleMiniProject() {
     <>
     <SEO title={mod ? `Mini Projeto: ${mod.title}` : 'Mini Projeto'} description={`Desenvolva um mini projeto prático de ${mod ? mod.title : 'desenvolvimento web'} para consolidar seus conhecimentos.`} url={`/cursos/${courseId}/modulo/${moduleId}/mini-projeto`} />
     <div>
-      <Link to={`/cursos/${courseId}/modulo/${moduleId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline">
+      <Link to={`/cursos/${courseId}/modulo/${moduleId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline">
         <ArrowLeft size={16} />
         Voltar para {mod.title}
       </Link>
@@ -79,7 +79,7 @@ export default function ModuleMiniProject() {
               Concluir projeto (+300 XP)
             </Button>
           )}
-          {done && <span className="self-center text-sm font-bold text-brand-600">Projeto concluído!</span>}
+          {done && <span className="self-center text-sm font-bold text-secondary">Projeto concluído!</span>}
         </div>
 
         {showRubric && project.rubric && (

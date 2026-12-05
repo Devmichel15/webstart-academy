@@ -16,7 +16,7 @@ export default function ModuleQuiz() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Quiz não encontrado</h1>
-        <Link to={`/cursos/${courseId}/modulo/${moduleId}`} className="mt-4 inline-block font-bold text-brand-600 underline">
+        <Link to={`/cursos/${courseId}/modulo/${moduleId}`} className="mt-4 inline-block font-bold text-accent underline">
           Voltar ao módulo
         </Link>
       </div>
@@ -32,7 +32,7 @@ export default function ModuleQuiz() {
     <>
     <SEO title={mod ? `Quiz: ${mod.title}` : 'Quiz'} description={`Teste seus conhecimentos em ${mod ? mod.title : 'desenvolvimento web'} com este quiz interativo.`} url={`/cursos/${courseId}/modulo/${moduleId}/quiz`} />
     <div>
-      <Link to={`/cursos/${courseId}/modulo/${moduleId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline">
+      <Link to={`/cursos/${courseId}/modulo/${moduleId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline">
         <ArrowLeft size={16} />
         Voltar para {mod.title}
       </Link>

@@ -98,7 +98,7 @@ export default function CourseDetail() {
       />
 
       {isOfficialTrail(trail) && (
-        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border-2 border-brand-800 bg-white p-3 dark:border-brand-300 dark:bg-brand-950">
+        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border-2 border-brand-800 bg-white p-3 dark:border-border-strong dark:bg-brand-950">
           <WebStartOfficialBadge trail={trail} />
           {trail.instructor && (
             <span className="text-xs font-bold text-secondary">
@@ -117,18 +117,18 @@ export default function CourseDetail() {
       )}
 
       {trail.status === 'building' && (
-        <div className="mb-4 rounded-xl border-3 border-yellow-500 bg-yellow-50 p-3 text-sm font-semibold text-yellow-700 dark:border-yellow-400 dark:bg-yellow-950 dark:text-yellow-300">
+        <div className="mb-4 rounded-xl border-2 border-yellow-500 bg-yellow-50 p-3 text-sm font-semibold text-yellow-700 dark:border-yellow-400 dark:bg-yellow-950 dark:text-yellow-300">
           Esta trilha está em construção. Novos módulos serão adicionados em breve.
         </div>
       )}
 
       {totalLessons > 0 && (
-        <div className="mb-6 rounded-xl border-3 border-strong bg-brand-50 dark:bg-brand-900/40 p-4">
+        <div className="mb-6 rounded-xl border-2 border-border-strong bg-brand-50 dark:bg-brand-900/40 p-4">
           <div className="mb-2 flex items-center justify-between">
             <p className="text-sm font-bold">Progresso da trilha</p>
             <span className="text-sm font-bold text-secondary">{completedLessons}/{totalLessons} aulas</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full border-2 border-strong bg-surface-hover">
+          <div className="h-2 overflow-hidden rounded-full border-2 border-border-strong bg-surface-hover">
             <div className="h-full bg-brand-500 transition-all" style={{ width: `${progress}%` }} />
           </div>
         </div>
@@ -143,10 +143,10 @@ export default function CourseDetail() {
             transition={{ delay: modIndex * 0.08 }}
           >
             <Card className="!p-0 overflow-hidden">
-              <div className="border-b-3 border-strong bg-gradient-to-r from-brand-500 to-brand-600 p-4 text-white">
-                <Badge className="mb-2 !border-white/30 !bg-white/20 !text-white">Módulo {modIndex + 1}</Badge>
+              <div className="border-b-2 border-border-strong bg-brand-600 p-4 text-white">
+                <Badge variant="accent" className="mb-2">Módulo {modIndex + 1}</Badge>
                 <h2 className="text-lg font-black">{mod.title}</h2>
-                <p className="text-sm text-brand-100">{mod.description}</p>
+                <p className="text-sm text-white/90">{mod.description}</p>
               </div>
 
               <div className="p-4">
@@ -167,7 +167,7 @@ export default function CourseDetail() {
                           : completed
                             ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/40'
                             : unlocked
-                              ? 'border hover:border-strong'
+                              ? 'border hover:border-accent'
                               : 'border bg-surface-hover opacity-60'
                       } ${isBuilding ? '' : ''}`}>
                         <div className="flex items-center gap-3">
@@ -219,7 +219,7 @@ export default function CourseDetail() {
 
                 <div className="mt-4 grid grid-cols-3 gap-2">
                   {mod.quiz && (trail.status === 'building' ? (
-                    <div className="flex cursor-not-allowed flex-col items-center gap-1 rounded-lg border-2 border bg-surface p-2 text-center text-xs font-bold text-muted opacity-60">
+                    <div className="flex cursor-not-allowed flex-col items-center gap-1 rounded-lg border-2 border-border bg-surface p-2 text-center text-xs font-bold text-muted opacity-60">
                       <HelpCircle size={16} />
                       Quiz
                     </div>
@@ -232,7 +232,7 @@ export default function CourseDetail() {
                     </Link>
                   ))}
                   {mod.miniProject && (trail.status === 'building' ? (
-                    <div className="flex cursor-not-allowed flex-col items-center gap-1 rounded-lg border-2 border bg-surface p-2 text-center text-xs font-bold text-muted opacity-60">
+                    <div className="flex cursor-not-allowed flex-col items-center gap-1 rounded-lg border-2 border-border bg-surface p-2 text-center text-xs font-bold text-muted opacity-60">
                       <Trophy size={16} />
                       Projeto
                     </div>

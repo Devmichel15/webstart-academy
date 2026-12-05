@@ -60,7 +60,7 @@ export default function Lesson() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Aula não encontrada</h1>
-        <Link to="/cursos" className="mt-4 inline-block font-bold text-brand-600 underline">
+        <Link to="/cursos" className="mt-4 inline-block font-bold text-accent underline">
           Voltar aos cursos
         </Link>
       </div>
@@ -93,11 +93,11 @@ export default function Lesson() {
       <motion.section
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-8 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-8 text-white shadow-brand-lg dark:border-brand-400"
+        className="mb-8 overflow-hidden rounded-2xl border-2 border-border-strong bg-gradient-to-br from-brand-500 to-brand-700 p-8 text-white shadow-[6px_6px_0_0_var(--shadow-color)] dark:border-brand-400"
       >
-        <Badge className="mb-4 !border-white/30 !bg-white/20 !text-white">{course?.title}</Badge>
+        <Badge variant="accent" className="mb-4">{course?.title}</Badge>
         <h1 className="mb-2 text-3xl font-black md:text-4xl">{lesson.hero?.title || lesson.title}</h1>
-        <p className="max-w-2xl text-brand-100">{lesson.hero?.subtitle || lesson.description}</p>
+        <p className="max-w-2xl text-white/90">{lesson.hero?.subtitle || lesson.description}</p>
       </motion.section>
 
       <LessonRenderer lesson={lesson} />

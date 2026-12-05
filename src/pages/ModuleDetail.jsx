@@ -52,7 +52,7 @@ export default function ModuleDetail() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Módulo não encontrado</h1>
-        <Link to="/cursos" className="mt-4 inline-block font-bold text-brand-600 underline">Voltar aos cursos</Link>
+        <Link to="/cursos" className="mt-4 inline-block font-bold text-accent underline">Voltar aos cursos</Link>
       </div>
     )
   }
@@ -67,7 +67,7 @@ export default function ModuleDetail() {
     <>
     <SEO title={module.title} description={`Módulo ${module.title} do curso ${course.title}. Aprenda ${module.title} na WebStart Academy.`} url={`/cursos/${courseId}/modulo/${moduleId}`} />
     <div>
-      <Link to={`/cursos/${courseId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline">
+      <Link to={`/cursos/${courseId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline">
         <ArrowLeft size={16} />
         Voltar para {course.title}
       </Link>
@@ -75,16 +75,16 @@ export default function ModuleDetail() {
       <motion.section
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-6 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-6 text-white shadow-brand-lg dark:border-brand-400"
+        className="mb-6 overflow-hidden rounded-2xl border-2 border-border-strong bg-brand-600 p-6 text-white shadow-[6px_6px_0_0_var(--shadow-color)] dark:border-brand-300"
       >
-        <Badge className="mb-3 !border-white/30 !bg-white/20 !text-white">Módulo {module.order}</Badge>
+        <Badge variant="accent" className="mb-3">Módulo {module.order}</Badge>
         <h1 className="mb-2 text-2xl font-black md:text-3xl">{module.title}</h1>
-        <p className="max-w-2xl text-brand-100">{module.description}</p>
+        <p className="max-w-2xl text-white/90">{module.description}</p>
       </motion.section>
 
-      <div className="mb-6 rounded-2xl border-2 border-brand-200 bg-brand-50 p-4 dark:border-brand-700 dark:bg-brand-900/50">
+      <div className="mb-6 rounded-2xl border-2 border-border bg-brand-50 p-4 dark:border-border-strong dark:bg-brand-900/50">
         <div className="mb-3 flex items-center justify-between">
-          <span className="text-sm font-black text-brand-700 dark:text-brand-300">
+          <span className="text-sm font-black text-primary">
             {moduleDone ? 'Módulo concluído' : 'Progresso do módulo'}
           </span>
           {moduleDone ? (
@@ -92,11 +92,11 @@ export default function ModuleDetail() {
               <CheckCircle2 size={14} /> +{XP_MODULE} XP ganho
             </span>
           ) : (
-            <span className="text-xs font-bold text-brand-500">{progress}%</span>
+            <span className="text-xs font-bold text-secondary">{progress}%</span>
           )}
         </div>
 
-        <div className="mb-3 h-2 overflow-hidden rounded-full border border-brand-300 bg-brand-100 dark:border-brand-600 dark:bg-brand-800">
+        <div className="mb-3 h-2 overflow-hidden rounded-full border border-border-strong bg-brand-100 dark:border-border-strong dark:bg-brand-800">
           <div
             className={`h-full transition-all duration-500 ${moduleDone ? 'bg-green-500' : 'bg-brand-500'}`}
             style={{ width: `${moduleDone ? 100 : progress}%` }}
@@ -104,7 +104,7 @@ export default function ModuleDetail() {
         </div>
 
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold">
-          <span className={completedLessonsFiltered.length === lessons.length ? 'text-green-600 dark:text-green-400' : 'text-brand-600 dark:text-brand-400'}>
+          <span className={completedLessonsFiltered.length === lessons.length ? 'text-green-600 dark:text-green-400' : 'text-secondary'}>
             {completedLessonsFiltered.length}/{lessons.length} aulas
           </span>
           {module.quiz && (
@@ -139,22 +139,22 @@ export default function ModuleDetail() {
                   <div>
                     <div className="mb-1 flex flex-wrap items-center gap-2">
                       {lesson.type === 'videoLesson' ? (
-                        <span className="flex items-center gap-1 text-xs font-semibold text-brand-600">
+                        <span className="flex items-center gap-1 text-xs font-semibold text-secondary">
                           <PlayCircle size={12} />
                           Vídeo
                         </span>
                       ) : (
-                        <span className="flex items-center gap-1 text-xs font-semibold text-brand-600">
+                        <span className="flex items-center gap-1 text-xs font-semibold text-secondary">
                           <Clock size={12} />
                           {formatLessonDuration(lesson.duration)}
                         </span>
                       )}
-                      <span className="text-xs font-semibold text-brand-600">+{XP_LESSON} XP</span>
+                      <span className="text-xs font-semibold text-muted">+{XP_LESSON} XP</span>
                     </div>
                     <h3 className="font-black">{lesson.title}</h3>
-                    <p className="text-sm text-brand-700 dark:text-brand-300">{lesson.description}</p>
+                    <p className="text-sm text-secondary">{lesson.description}</p>
                     {!unlocked && (
-                      <p className="mt-1 text-xs font-semibold text-brand-500">
+                      <p className="mt-1 text-xs font-semibold text-muted">
                         Conclua as aulas anteriores para desbloquear.
                       </p>
                     )}
@@ -194,14 +194,14 @@ export default function ModuleDetail() {
       <div className="grid gap-4 sm:grid-cols-3">
         {module.quiz && (
           <Link to={`/cursos/${courseId}/modulo/${moduleId}/quiz`}>
-            <Card hover className={`h-full ${quizCompleted ? '!border-green-500' : '!border-amber-500 dark:!border-amber-400'}`}>
+            <Card hover className={`h-full ${quizCompleted ? '!border-green-500' : '!border-border-strong'}`}>
               <div className="flex flex-col items-center gap-3 text-center">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-[3px_3px_0_0_#92400e] ${quizCompleted ? 'bg-gradient-to-br from-green-500 to-green-700 shadow-[3px_3px_0_0_#166534]' : 'bg-gradient-to-br from-amber-500 to-amber-700'}`}>
+                <div className={`flex h-12 w-12 items-center justify-center rounded-xl text-white shadow-[3px_3px_0_0_var(--shadow-color)] ${quizCompleted ? 'bg-gradient-to-br from-green-500 to-green-700 shadow-[3px_3px_0_0_var(--shadow-color)]' : 'bg-gradient-to-br from-amber-500 to-amber-700'}`}>
                   {quizCompleted ? <CheckCircle2 size={24} /> : <HelpCircle size={24} />}
                 </div>
                 <div>
                   <h3 className="font-black">Quiz</h3>
-                  <p className="text-sm text-brand-700 dark:text-brand-300">{quizCompleted ? 'Concluído' : `${module.quiz.questions.length} questões`}</p>
+                  <p className="text-sm text-secondary">{quizCompleted ? 'Concluído' : `${module.quiz.questions.length} questões`}</p>
                 </div>
               </div>
             </Card>
@@ -210,9 +210,9 @@ export default function ModuleDetail() {
 
         {module.miniProject && (
           <Link to={`/cursos/${courseId}/modulo/${moduleId}/mini-projeto`}>
-            <Card hover className="h-full !border-accent">
+            <Card hover className="h-full !border-border-strong">
               <div className="flex flex-col items-center gap-3 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-hover text-white shadow-accent">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-hover text-white shadow-[3px_3px_0_0_var(--shadow-color)]">
                   <Trophy size={24} />
                 </div>
                 <div>

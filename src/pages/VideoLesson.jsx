@@ -96,7 +96,7 @@ export default function VideoLesson() {
     return (
       <div className="text-center">
         <h1 className="text-2xl font-black">Aula não encontrada</h1>
-        <Link to="/cursos" className="mt-4 inline-block font-bold text-brand-600 underline">
+        <Link to="/cursos" className="mt-4 inline-block font-bold text-accent underline">
           Voltar aos cursos
         </Link>
       </div>
@@ -148,7 +148,7 @@ export default function VideoLesson() {
       <div>
         <Link
           to={`/cursos/${course?.id}/modulo/${module?.id}`}
-          className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-brand-600 hover:underline"
+          className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-accent hover:underline"
         >
           <ArrowLeft size={16} />
           Voltar para {module?.title}
@@ -157,23 +157,23 @@ export default function VideoLesson() {
         <motion.section
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6 overflow-hidden rounded-2xl border-3 border-brand-800 bg-gradient-to-br from-brand-500 to-brand-700 p-6 text-white shadow-brand-lg dark:border-brand-400"
+          className="mb-6 overflow-hidden rounded-2xl border-2 border-border-strong bg-brand-600 p-6 text-white shadow-[6px_6px_0_0_var(--shadow-color)] dark:border-brand-300"
         >
-          <Badge className="mb-3 !border-white/30 !bg-white/20 !text-white">
+          <Badge variant="accent" className="mb-3">
             <PlayCircle size={12} className="mr-1" />
             Exercício em Vídeo
           </Badge>
           <h1 className="mb-2 text-2xl font-black md:text-3xl">{lesson.title}</h1>
-          <p className="max-w-2xl text-brand-100">{lesson.description}</p>
+          <p className="max-w-2xl text-white/90">{lesson.description}</p>
         </motion.section>
 
-        <div className="mb-4 h-2 overflow-hidden rounded-full border-2 border-brand-800 bg-brand-100 dark:bg-brand-900">
+        <div className="mb-4 h-2 overflow-hidden rounded-full border-2 border-brand-800 bg-surface-hover dark:bg-surface-muted">
           <div
             className="h-full bg-brand-500 transition-all duration-500"
             style={{ width: `${courseProgress}%` }}
           />
         </div>
-        <p className="mb-6 text-sm font-bold text-brand-600">
+        <p className="mb-6 text-sm font-bold text-secondary">
           {completedCount}/{course?.modules?.length || 0} módulos concluídos
         </p>
 
@@ -204,7 +204,7 @@ export default function VideoLesson() {
           >
             <Card>
               <h2 className="mb-2 text-lg font-black">{lesson.title}</h2>
-              <p className="text-brand-700 dark:text-brand-300">{lesson.description}</p>
+              <p className="text-secondary">{lesson.description}</p>
             </Card>
           </motion.div>
 
@@ -216,13 +216,13 @@ export default function VideoLesson() {
             >
               <Card>
                 <div className="mb-3 flex items-center gap-2">
-                  <BookOpen size={20} className="text-brand-500" />
+                  <BookOpen size={20} className="text-muted" />
                   <h3 className="font-black">O que você irá aprender</h3>
                 </div>
                 <ul className="space-y-2">
                   {lesson.objectives.map((obj, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-brand-700 dark:text-brand-300">
-                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-brand-500" />
+                    <li key={i} className="flex items-start gap-2 text-sm text-secondary">
+                      <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-muted" />
                       {obj}
                     </li>
                   ))}
@@ -239,12 +239,12 @@ export default function VideoLesson() {
             >
               <Card>
                 <div className="mb-3 flex items-center gap-2">
-                  <Wrench size={20} className="text-brand-500" />
+                  <Wrench size={20} className="text-muted" />
                   <h3 className="font-black">Materiais da aula</h3>
                 </div>
                 <ul className="space-y-2">
                   {lesson.materials.map((mat, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-brand-700 dark:text-brand-300">
+                    <li key={i} className="flex items-start gap-2 text-sm text-secondary">
                       <Circle size={8} className="mt-1.5 shrink-0 text-brand-400" />
                       {mat}
                     </li>
